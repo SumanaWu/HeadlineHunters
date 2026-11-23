@@ -1,12 +1,12 @@
 # HeadlineHunters · CIS 5190 Project B
 
-小组 **HeadlineHunters**，Group ID **151595**。代码仓库：[SumanaWu/HeadlineHunters](https://github.com/SumanaWu/HeadlineHunters)（私有，需先获得仓库访问权限）。本项目根据新闻 URL 的标题部分，判断来源是 **FoxNews** 还是 **NBC**。完整优化计划见 [Plan.md](Plan.md)；老师的原始代码、接口说明和本地评测器位于 `Final Proj B/`。
+小组 **HeadlineHunters**，Group ID **151595**。代码仓库：[SumanaWu/HeadlineHunters](https://github.com/SumanaWu/HeadlineHunters)。本项目根据新闻 URL 的标题部分，判断来源是 **FoxNews** 还是 **NBC**。完整优化计划见 [Plan.md](Plan.md)；教授的原始代码、接口说明和本地评测器位于 `Final Proj B/`。
 
 ## 项目要求与输入
 
 模型只接收 URL 最后一段标题：去掉域名、栏目路径和文件后缀，解码后按连字符或下划线分词，删除所有含数字的词。例如 `/politics/2024-elections/new-york-district-3-results` 变为 `/new-york-district-results`。训练和推理使用相同规则，不能把域名或栏目作为输入特征。
 
-老师最初提供 4,800 条链接，**额外采集 Fox 与 NBC 链接是项目要求的一部分**。训练可以使用 GPU；最终提交在老师的 **CPU** 环境运行，使用 PyTorch **2.9.1**，限时 **7 分钟**。因此，可以在 Windows RTX 4090 上训练、调参，然后导出在 CPU 上运行的模型。提交时必须保持 CSV 行数与预测顺序一致。
+教授最初提供 4,800 条链接，**额外采集 Fox 与 NBC 链接是项目要求的一部分**。训练可以使用 GPU；最终提交在教授的 **CPU** 环境运行，使用 PyTorch **2.9.1**，限时 **7 分钟**。因此，可以在 Windows RTX 4090 上训练、调参，然后导出在 CPU 上运行的模型。提交时必须保持 CSV 行数与预测顺序一致。
 
 ## 当前成果
 
@@ -27,11 +27,11 @@
 
 公开数据集：[SumanaWu/headlinehunters-cis5190-news-source-fall2026](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026)。冻结版本为 `7ee0fe847f6dd983d550b51ea9a5fe02d4970939`。
 
-数据合并了老师提供的链接与我们从两家新闻网站 sitemap 等公开入口采集的链接。去重并隔离 **37 个来源标签冲突的标题**后，共 **221,667 条**：FoxNews 114,708 条，NBC 106,959 条。模型输入仅使用清洗后的标题，来源域名只用于生成标签；没有把新闻正文作为模型输入。
+数据合并了教授提供的链接与我们从两家新闻网站 sitemap 等公开入口采集的链接。去重并隔离 **37 个来源标签冲突的标题**后，共 **221,667 条**：FoxNews 114,708 条，NBC 106,959 条。模型输入仅使用清洗后的标题，来源域名只用于生成标签；没有把新闻正文作为模型输入。
 
 上传内容包括 `train.csv`、`dev.csv`、`test.csv`、记录行数和 SHA-256 的 `manifest.json`、冲突标题清单 `quarantined_headlines.json`，以及说明采集和使用方法的数据集卡片。CSV 保留 URL、标题、标签及可获得的采集来源和时间元数据。sitemap 的 `lastmod` 表示修改时间，不能当作已核实的发表时间。
 
-相同清洗标题始终分到同一组，使用固定 SHA-256 规则划分：训练 **155,453**、开发 **33,012**、内部测试 **33,202**。上传是为了满足数据采集交付要求、固定实验数据版本并方便组员复现。**这个数据集是我们收集的数据，不是老师的隐藏测试集；它也不包含训练后的最佳模型权重。**
+相同清洗标题始终分到同一组，使用固定 SHA-256 规则划分：训练 **155,453**、开发 **33,012**、内部测试 **33,202**。上传是为了满足数据采集交付要求、固定实验数据版本并方便组员复现。**这个数据集是我们收集的数据，不是教授的隐藏测试集；它也不包含训练后的最佳模型权重。**
 
 ## 所用方法与经验
 
@@ -75,7 +75,15 @@ py -3.13 -m venv .venv
 
 这条训练命令合并公开文件后按相同规则恢复划分，只用训练分组训练，并在固定抽取的 3,000 条开发样本上选择 epoch；内部测试分组不参与训练。每 500 步保存恢复点，使用同一实验名会检查数据指纹并续训。更换数据或实验设置时使用新名字。当前 CUDA 路径已加入脚本，但尚未在你的 4090 实机验证。
 
-导出新的神经网络候选模型并使用老师的 **CPU** 评测器验证：
+也可以**从现有微调权重继续训练**，不必从预训练模型重新开始。将本机 `results/distilbert_v2/` 中的 `best.pt`、`config.json` 和整个 `tokenizer/` 文件夹复制到 Windows 仓库的相同路径；这些大文件不随 Git 仓库提供。然后使用新的实验名和 `--initialize`：
+
+```powershell
+.\.venv\Scripts\python.exe -u pipeline/train_distilbert.py --device cuda --name distilbert_4090_continue --initialize results/distilbert_v2/best.pt --max-train 999999999 --epochs 3 data/published/train.csv data/published/dev.csv data/published/test.csv
+```
+
+这会以现有第 2 个 epoch 的神经网络权重为起点，重新开始优化器和学习率计划，属于继续微调；使用新实验名可避免误读旧恢复点。`results/distilbert_full/best.pt` 是全量训练后的神经网络权重，也可按同样方式连同其配置和 tokenizer 复制后初始化，但它已经看过整个公开数据集（包括内部开发和测试集），因此不能再用这些划分声称独立验证。`submission/final/model.pt` 是融合模型的推理权重，不能直接作为上述训练脚本的初始化文件；继续训练神经网络后还须重新构建或校准融合模型、检查 CPU 性能并与现有最佳版本比较。Windows CUDA 训练尚未在 4090 实机验证。
+
+导出新的神经网络候选模型并使用教授的 **CPU** 评测器验证：
 
 ```powershell
 .\.venv\Scripts\python.exe pipeline/export_distilbert.py results/distilbert_4090_v3 submission/distilbert_4090_v3
@@ -96,7 +104,7 @@ py -3.13 -m venv .venv
 
 ## 如何提交当前最佳模型参加比拼
 
-1. 打开老师的 [NewsHeadlineClassifier Space](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)，进入 **Student Submissions**。
+1. 打开教授的 [NewsHeadlineClassifier Space](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)，进入 **Student Submissions**。
 2. Group ID 填 **151595**，Alias 填 **HeadlineHunters**。沿用同一 Group ID，便于追踪本组历史成绩。
 3. 分别上传 `submission/final/model.py`、`submission/final/preprocess.py`、`submission/final/model.pt`。三份文件必须来自同一版本。若使用 `output/Leaderboard_Submission.zip`，先解压再分别上传。
 4. 点击 **Upload and Queue Evaluation**，记下队列或提交时间。无需上传训练数据、README 或整个代码仓库。
