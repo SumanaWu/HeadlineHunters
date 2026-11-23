@@ -54,24 +54,27 @@
 | `requirements.txt` | 跨平台直接依赖；先按硬件安装 PyTorch |
 | `requirements.lock.txt` | 本次 Mac 实验环境完整依赖快照 |
 
-Git 仓库保存代码、说明和小型实验记录；公开数据通过 Hugging Face 下载。大型 `.pt`、`.joblib` 权重、原始采集缓存、虚拟环境和 ZIP 不进入普通 Git 提交。本机已有的最佳权重在 `submission/final/model.pt`，也包含在 `output/Leaderboard_Submission.zip`；队友可从下方 GitHub Release 下载权重。部分历史实验脚本依赖本机的冻结原始快照或已有中间产物；公开数据下载流程支持开始新的 v3 实验，不会自动恢复这些历史产物。
+Git 仓库保存代码、说明和小型实验记录；公开数据通过 Hugging Face 下载。三个指定的 `.pt` 权重通过 Git LFS 与源码一起管理；其他大型权重、原始采集缓存、虚拟环境和 ZIP 不进入普通 Git 提交。本机已有的最佳权重在 `submission/final/model.pt`，也包含在 `output/Leaderboard_Submission.zip`；组员安装 Git LFS 后克隆即可获取权重，也可从 GitHub Release 单独下载。部分历史实验脚本依赖本机的冻结原始快照或已有中间产物；公开数据下载流程支持开始新的 v3 实验，不会自动恢复这些历史产物。
 
 ### 下载训练权重与最佳模型
 
-组员可在 [GitHub Release：weights-20261123](https://github.com/SumanaWu/HeadlineHunters/releases/tag/weights-20261123) 下载：
+三个权重位于仓库内：`results/distilbert_v2/best.pt`、`results/distilbert_full/best.pt`、`submission/final/model.pt`。它们使用 Git LFS 存储；安装 Git LFS 后执行 `git lfs install`，再克隆仓库（已克隆则执行 `git lfs pull`）。首次下载约 0.76 GiB。Git LFS 存储和下载使用仓库所有者的额度，更新大文件会产生新的存储用量。
+
+组员也可在 [GitHub Release：weights-20261123](https://github.com/SumanaWu/HeadlineHunters/releases/tag/weights-20261123) 下载：
 
 - `distilbert_v2.zip`：第 2 个 epoch 的神经网络训练权重、配置和 tokenizer，适合继续微调并保留原内部测试集的独立性。
 - `distilbert_full.zip`：最新全量训练后的神经网络权重、配置和 tokenizer，已使用全部公开数据，内部开发集和测试集不再独立。
 - `Leaderboard_Submission.zip`：当前 89.5% 榜单模型的 `model.py`、`preprocess.py`、`model.pt`，用于 CPU 推理与提交。
-- `SHA256SUMS.txt`：上述文件的 SHA-256 校验值。权重不放在普通 Git 历史中，克隆仓库后需从 Release 单独下载；下载后在仓库根目录解压训练权重包即可恢复对应目录。
+- `SHA256SUMS.txt`：上述文件的 SHA-256 校验值。下载 Release 后在仓库根目录解压训练权重包即可恢复对应目录。
 
 最新版本以 [Releases 页面](https://github.com/SumanaWu/HeadlineHunters/releases) 中的最新发布及其说明为准。训练权重包仅包含模型参数，不包含优化器状态；从中继续训练会重新初始化优化器。
 
 ### Windows RTX 4090：开始新的实验
 
-安装 Git、Python 3.13 和适配的 NVIDIA 驱动，在仓库根目录使用 PowerShell。先安装 CUDA 版 PyTorch，再安装其余依赖；[PyTorch 官方安装说明](https://pytorch.org/get-started/previous-versions/)列出了 2.9.1 的 CUDA 12.8 版本。
+安装 Git、Git LFS、Python 3.13 和适配的 NVIDIA 驱动，在仓库根目录使用 PowerShell。先安装 CUDA 版 PyTorch，再安装其余依赖；[PyTorch 官方安装说明](https://pytorch.org/get-started/previous-versions/)列出了 2.9.1 的 CUDA 12.8 版本。
 
 ```powershell
+git lfs install
 git clone https://github.com/SumanaWu/HeadlineHunters.git
 cd HeadlineHunters
 $env:PYTHONUTF8 = "1"
@@ -87,7 +90,7 @@ py -3.13 -m venv .venv
 
 这条训练命令合并公开文件后按相同规则恢复划分，只用训练分组训练，并在固定抽取的 3,000 条开发样本上选择 epoch；内部测试分组不参与训练。每 500 步保存恢复点，使用同一实验名会检查数据指纹并续训。更换数据或实验设置时使用新名字。当前 CUDA 路径已加入脚本，但尚未在你的 4090 实机验证。
 
-也可以**从现有微调权重继续训练**，不必从预训练模型重新开始。从上方 GitHub Release 下载 `distilbert_v2.zip`，在仓库根目录解压，得到 `results/distilbert_v2/` 中的 `best.pt`、`config.json` 和 `tokenizer/`。然后使用新的实验名和 `--initialize`：
+也可以**从现有微调权重继续训练**，不必从预训练模型重新开始。使用 Git LFS 获取仓库内的 `results/distilbert_v2/best.pt`、`config.json` 和 `tokenizer/`；也可从上方 Release 下载并解压 `distilbert_v2.zip`。然后使用新的实验名和 `--initialize`：
 
 ```powershell
 .\.venv\Scripts\python.exe -u pipeline/train_distilbert.py --device cuda --name distilbert_4090_continue --initialize results/distilbert_v2/best.pt --max-train 999999999 --epochs 3 data/published/train.csv data/published/dev.csv data/published/test.csv
