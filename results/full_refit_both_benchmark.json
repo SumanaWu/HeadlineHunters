@@ -1,0 +1,14 @@
+[
+  {
+    "scope": "training-seen runtime-only inputs",
+    "rows": 8000,
+    "cold_process_s": 18.690889208111912,
+    "evaluator_output": "num_examples: 8000\navg_infer_ms: 2.016\ntotal_infer_s: 16.131\naccuracy: 0.938750\n"
+  },
+  {
+    "scope": "training-seen runtime-only inputs",
+    "rows": 16000,
+    "cold_process_s": 34.477315542055294,
+    "evaluator_output": "num_examples: 16000\navg_infer_ms: 1.964\ntotal_infer_s: 31.430\naccuracy: 0.943875\n"
+  }
+]

@@ -10,18 +10,19 @@
 
 ## 当前成果
 
-截至 2026-11-23，目前已确认的最佳课程榜单准确率为 **85.525%**，高于课程基线 **75.5%**。该次 8,000 条输入的官方推理总耗时约 **54.43 秒**。最新可信结果以 [`results/best_submission.json`](results/best_submission.json) 和 `submission/final/provenance.json` 为准，后续训练可能更新它们。
+截至 2026-11-23，目前已确认的最佳课程榜单准确率为 **89.5%**，高于课程基线 **75.5%**。该次 8,000 条输入的官方推理总耗时约 **53.86 秒**。最新可信结果以 [`results/best_submission.json`](results/best_submission.json) 和 `submission/final/provenance.json` 为准，后续训练可能更新它们。
 
 | 阶段 | 课程榜单准确率 | 说明 |
 | --- | ---: | --- |
 | 课程基线 | 75.5% | 初始提交 |
 | 加权词级 TF-IDF + 线性 SVM | 84.0625% | 提高原始训练数据的样本权重 |
 | DistilBERT 与线性模型融合 | 85.0125% | 两个分支的分数经逻辑回归融合 |
-| 全量数据重训线性分支后融合 | **85.525%** | 当前已确认最佳版本 |
+| 全量数据重训线性分支后融合 | 85.525% | 神经网络保持原权重 |
+| 全量数据继续训练神经网络与重训线性分支后融合 | **89.5%** | 当前已确认最佳版本 |
 
 锁定的、全量重训前的融合模型，在独立内部测试集 **33,202 条**上达到 **88.29%**。它和课程隐藏评测集不同，不能直接比较两个百分比。记录独立测试后，我们开始用全部公开数据重训；当前最佳版本已使用内部划分中的数据，因此 **88.29% 不能作为当前全量版本的独立测试成绩**。
 
-已经完成全量 221,667 条数据的预处理一致性检查、输入行数与顺序检查、权重恢复及预测一致性检查，以及 CPU 运行验证。全量神经网络继续训练的任务已在本机启动；状态见 `results/full_refit_pipeline_status.json`，日志见 `results/distilbert_full.log`。启动新任务前先检查状态，避免重复运行。
+已经完成全量 221,667 条数据的预处理一致性检查、输入行数与顺序检查、权重恢复及预测一致性检查，以及 CPU 运行验证。全量神经网络训练及课程榜单评测已完成；状态见 `results/full_refit_pipeline_status.json`，日志见 `results/distilbert_full.log`。启动新任务前先检查状态，避免重复运行。
 
 ## 数据集：上传了什么，为什么上传
 
@@ -53,7 +54,18 @@
 | `requirements.txt` | 跨平台直接依赖；先按硬件安装 PyTorch |
 | `requirements.lock.txt` | 本次 Mac 实验环境完整依赖快照 |
 
-Git 仓库保存代码、说明和小型实验记录；公开数据通过 Hugging Face 下载。大型 `.pt`、`.joblib` 权重、原始采集缓存、虚拟环境和 ZIP 不进入普通 Git 提交。本机已有的最佳权重在 `submission/final/model.pt`，也包含在 `output/Leaderboard_Submission.zip`；队友克隆代码后需另外取得这份权重，或重新训练导出。部分历史实验脚本依赖本机的冻结原始快照或已有中间产物；公开数据下载流程支持开始新的 v3 实验，不会自动恢复这些历史产物。
+Git 仓库保存代码、说明和小型实验记录；公开数据通过 Hugging Face 下载。大型 `.pt`、`.joblib` 权重、原始采集缓存、虚拟环境和 ZIP 不进入普通 Git 提交。本机已有的最佳权重在 `submission/final/model.pt`，也包含在 `output/Leaderboard_Submission.zip`；队友可从下方 GitHub Release 下载权重。部分历史实验脚本依赖本机的冻结原始快照或已有中间产物；公开数据下载流程支持开始新的 v3 实验，不会自动恢复这些历史产物。
+
+### 下载训练权重与最佳模型
+
+组员可在 [GitHub Release：weights-20261123](https://github.com/SumanaWu/HeadlineHunters/releases/tag/weights-20261123) 下载：
+
+- `distilbert_v2.zip`：第 2 个 epoch 的神经网络训练权重、配置和 tokenizer，适合继续微调并保留原内部测试集的独立性。
+- `distilbert_full.zip`：最新全量训练后的神经网络权重、配置和 tokenizer，已使用全部公开数据，内部开发集和测试集不再独立。
+- `Leaderboard_Submission.zip`：当前 89.5% 榜单模型的 `model.py`、`preprocess.py`、`model.pt`，用于 CPU 推理与提交。
+- `SHA256SUMS.txt`：上述文件的 SHA-256 校验值。权重不放在普通 Git 历史中，克隆仓库后需从 Release 单独下载；下载后在仓库根目录解压训练权重包即可恢复对应目录。
+
+最新版本以 [Releases 页面](https://github.com/SumanaWu/HeadlineHunters/releases) 中的最新发布及其说明为准。训练权重包仅包含模型参数，不包含优化器状态；从中继续训练会重新初始化优化器。
 
 ### Windows RTX 4090：开始新的实验
 
@@ -75,7 +87,7 @@ py -3.13 -m venv .venv
 
 这条训练命令合并公开文件后按相同规则恢复划分，只用训练分组训练，并在固定抽取的 3,000 条开发样本上选择 epoch；内部测试分组不参与训练。每 500 步保存恢复点，使用同一实验名会检查数据指纹并续训。更换数据或实验设置时使用新名字。当前 CUDA 路径已加入脚本，但尚未在你的 4090 实机验证。
 
-也可以**从现有微调权重继续训练**，不必从预训练模型重新开始。将本机 `results/distilbert_v2/` 中的 `best.pt`、`config.json` 和整个 `tokenizer/` 文件夹复制到 Windows 仓库的相同路径；这些大文件不随 Git 仓库提供。然后使用新的实验名和 `--initialize`：
+也可以**从现有微调权重继续训练**，不必从预训练模型重新开始。从上方 GitHub Release 下载 `distilbert_v2.zip`，在仓库根目录解压，得到 `results/distilbert_v2/` 中的 `best.pt`、`config.json` 和 `tokenizer/`。然后使用新的实验名和 `--initialize`：
 
 ```powershell
 .\.venv\Scripts\python.exe -u pipeline/train_distilbert.py --device cuda --name distilbert_4090_continue --initialize results/distilbert_v2/best.pt --max-train 999999999 --epochs 3 data/published/train.csv data/published/dev.csv data/published/test.csv

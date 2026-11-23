@@ -1,9 +1,25 @@
 {
-  "stage": "all-public-data neural fit",
-  "updated_at": "2026-11-23T18:25:58.313927+00:00",
-  "rows": 221667,
-  "epochs": 1,
-  "initialization": "selected epoch-2 checkpoint",
-  "log": "results/distilbert_full.log",
-  "note": "No independent internal holdout remains for this refitted version"
+  "stage": "complete",
+  "updated_at": "2026-11-23T19:10:26.354682+00:00",
+  "best": {
+    "accuracy": 0.895,
+    "timestamp": "20261123T190822Z",
+    "dataset": "url_val16k",
+    "avg_infer_ms": 6.732764354994288,
+    "total_infer_s": 53.8621148399543,
+    "source": "submission/full_refit_both",
+    "sha256": {
+      "model.pt": "db29cbd0830084a90e2be3bd4540ea14f98b00014db57d2118944dda4a075c60",
+      "model.py": "2d9fb532f8d080c53da87a465ef6d301f499a2e71ae2c3dcea2fd34bb7cef49f",
+      "preprocess.py": "bee9b0d0e15ebd86b095908e0245bcac33061bd2a8f009dbde37b15e61576271"
+    },
+    "dataset_url": "https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026",
+    "independent_test_applies_to": "submission/neural_fusion before all-data refits"
+  },
+  "remaining_human_items": [
+    "real member details/contributions",
+    "official report template check",
+    "record video with all team members",
+    "final Gradescope submission"
+  ]
 }
