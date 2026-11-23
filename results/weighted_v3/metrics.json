@@ -1,0 +1,137 @@
+[
+  {
+    "anchor_dev_accuracy": 0.8071748878923767,
+    "feature": "word",
+    "classifier": "logistic",
+    "C": 0.25,
+    "dev_accuracy": 0.7977705076941718,
+    "features": 177789,
+    "elapsed_s": 5.985314207850024
+  },
+  {
+    "anchor_dev_accuracy": 0.8191330343796711,
+    "feature": "word",
+    "classifier": "logistic",
+    "C": 1.0,
+    "dev_accuracy": 0.8172785653701684,
+    "features": 177789,
+    "elapsed_s": 9.428967542015016
+  },
+  {
+    "anchor_dev_accuracy": 0.8221225710014948,
+    "feature": "word",
+    "classifier": "logistic",
+    "C": 4.0,
+    "dev_accuracy": 0.8294862474251787,
+    "features": 177789,
+    "elapsed_s": 12.988151124911383
+  },
+  {
+    "anchor_dev_accuracy": 0.8221225710014948,
+    "feature": "word",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.829425663395129,
+    "features": 177789,
+    "elapsed_s": 18.83150124992244
+  },
+  {
+    "anchor_dev_accuracy": 0.820627802690583,
+    "feature": "word",
+    "classifier": "svm",
+    "C": 1.0,
+    "dev_accuracy": 0.831879316612141,
+    "features": 177789,
+    "elapsed_s": 30.030411124927923
+  },
+  {
+    "anchor_dev_accuracy": 0.8071748878923767,
+    "feature": "word",
+    "classifier": "svm",
+    "C": 4.0,
+    "dev_accuracy": 0.8235490124803102,
+    "features": 177789,
+    "elapsed_s": 77.4404717918951
+  },
+  {
+    "anchor_dev_accuracy": 0.8161434977578476,
+    "feature": "char",
+    "classifier": "logistic",
+    "C": 0.25,
+    "dev_accuracy": 0.7939840058160669,
+    "features": 99301,
+    "elapsed_s": 27.10954241710715
+  },
+  {
+    "anchor_dev_accuracy": 0.8221225710014948,
+    "feature": "char",
+    "classifier": "logistic",
+    "C": 1.0,
+    "dev_accuracy": 0.8083424209378408,
+    "features": 99301,
+    "elapsed_s": 31.807136417133734
+  },
+  {
+    "anchor_dev_accuracy": 0.8191330343796711,
+    "feature": "char",
+    "classifier": "logistic",
+    "C": 4.0,
+    "dev_accuracy": 0.8164606809644978,
+    "features": 99301,
+    "elapsed_s": 39.15566758392379
+  },
+  {
+    "anchor_dev_accuracy": 0.8161434977578476,
+    "feature": "char",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.8147037440930571,
+    "features": 99301,
+    "elapsed_s": 45.32034324994311
+  },
+  {
+    "anchor_dev_accuracy": 0.8146487294469357,
+    "feature": "char",
+    "classifier": "svm",
+    "C": 1.0,
+    "dev_accuracy": 0.8170968132800194,
+    "features": 99301,
+    "elapsed_s": 55.57938562496565
+  },
+  {
+    "anchor_dev_accuracy": 0.8146487294469357,
+    "feature": "char",
+    "classifier": "svm",
+    "C": 4.0,
+    "dev_accuracy": 0.8129770992366412,
+    "features": 99301,
+    "elapsed_s": 75.04299595905468
+  },
+  {
+    "anchor_dev_accuracy": 0.8071748878923767,
+    "feature": "nb",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.8303950078759239,
+    "features": 177789,
+    "elapsed_s": 30.954747499898076
+  },
+  {
+    "anchor_dev_accuracy": 0.8026905829596412,
+    "feature": "nb",
+    "classifier": "svm",
+    "C": 1.0,
+    "dev_accuracy": 0.8173997334302677,
+    "features": 177789,
+    "elapsed_s": 97.00692466692999
+  },
+  {
+    "anchor_dev_accuracy": 0.7892376681614349,
+    "feature": "nb",
+    "classifier": "svm",
+    "C": 4.0,
+    "dev_accuracy": 0.7984369320247183,
+    "features": 177789,
+    "elapsed_s": 151.85392891685478
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "feature": "word",
+    "classifier": "logistic",
+    "C": 0.25,
+    "dev_accuracy": 0.801583904109589,
+    "features": 176981,
+    "elapsed_s": 4.587395249865949
+  },
+  {
+    "feature": "word",
+    "classifier": "logistic",
+    "C": 1.0,
+    "dev_accuracy": 0.8218260763209393,
+    "features": 176981,
+    "elapsed_s": 7.538401375059038
+  },
+  {
+    "feature": "word",
+    "classifier": "logistic",
+    "C": 4.0,
+    "dev_accuracy": 0.8329256360078278,
+    "features": 176981,
+    "elapsed_s": 10.77524466603063
+  },
+  {
+    "feature": "word",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.8325892857142857,
+    "features": 176981,
+    "elapsed_s": 14.16677474998869
+  },
+  {
+    "feature": "word",
+    "classifier": "svm",
+    "C": 1.0,
+    "dev_accuracy": 0.833567759295499,
+    "features": 176981,
+    "elapsed_s": 16.808375499909744
+  },
+  {
+    "feature": "word",
+    "classifier": "svm",
+    "C": 4.0,
+    "dev_accuracy": 0.8264432485322897,
+    "features": 176981,
+    "elapsed_s": 22.694706958020106
+  },
+  {
+    "feature": "char",
+    "classifier": "logistic",
+    "C": 0.25,
+    "dev_accuracy": 0.7972725048923679,
+    "features": 99072,
+    "elapsed_s": 12.033685500035062
+  },
+  {
+    "feature": "char",
+    "classifier": "logistic",
+    "C": 1.0,
+    "dev_accuracy": 0.8131421232876712,
+    "features": 99072,
+    "elapsed_s": 15.098468207987025
+  },
+  {
+    "feature": "char",
+    "classifier": "logistic",
+    "C": 4.0,
+    "dev_accuracy": 0.8210616438356164,
+    "features": 99072,
+    "elapsed_s": 19.8030749168247
+  },
+  {
+    "feature": "char",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.8199302837573386,
+    "features": 99072,
+    "elapsed_s": 23.262308291858062
+  },
+  {
+    "feature": "char",
+    "classifier": "svm",
+    "C": 1.0,
+    "dev_accuracy": 0.8228962818003914,
+    "features": 99072,
+    "elapsed_s": 29.035027166828513
+  },
+  {
+    "feature": "char",
+    "classifier": "svm",
+    "C": 4.0,
+    "dev_accuracy": 0.8187377690802349,
+    "features": 99072,
+    "elapsed_s": 40.526363832876086
+  },
+  {
+    "feature": "nb",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.8338429549902152,
+    "features": 176981,
+    "elapsed_s": 9.97792208311148
+  },
+  {
+    "feature": "nb",
+    "classifier": "svm",
+    "C": 1.0,
+    "dev_accuracy": 0.8199914383561644,
+    "features": 176981,
+    "elapsed_s": 25.519895791076124
+  },
+  {
+    "feature": "nb",
+    "classifier": "svm",
+    "C": 4.0,
+    "dev_accuracy": 0.8017367906066536,
+    "features": 176981,
+    "elapsed_s": 86.31288804113865
+  }
+]

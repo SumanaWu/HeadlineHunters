@@ -1,0 +1,7 @@
+{
+  "dev_accuracy": 0.7443946188340808,
+  "epochs": 5,
+  "seed": 42,
+  "train_rows": 3305,
+  "dev_rows": 669
+}

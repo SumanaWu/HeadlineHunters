@@ -1,0 +1,55 @@
+[
+  {
+    "experiment": "starter",
+    "fixed_starter_dev_accuracy": 0.7982062780269058,
+    "rows": 669,
+    "model": {
+      "feature": "char",
+      "classifier": "svm",
+      "C": 0.25,
+      "dev_accuracy": 0.7982062780269058,
+      "features": 26351,
+      "elapsed_s": 1.0180872089695185
+    }
+  },
+  {
+    "experiment": "expanded_v1",
+    "fixed_starter_dev_accuracy": 0.6591928251121076,
+    "rows": 669,
+    "model": {
+      "feature": "word",
+      "classifier": "svm",
+      "C": 0.25,
+      "dev_accuracy": 0.9097906238225955,
+      "features": 101850,
+      "elapsed_s": 6.88609916693531
+    }
+  },
+  {
+    "experiment": "expanded_v2",
+    "fixed_starter_dev_accuracy": 0.8011958146487295,
+    "rows": 669,
+    "model": {
+      "feature": "nb",
+      "classifier": "svm",
+      "C": 0.25,
+      "dev_accuracy": 0.8338429549902152,
+      "features": 176981,
+      "elapsed_s": 9.97792208311148
+    }
+  },
+  {
+    "experiment": "weighted_v2",
+    "fixed_starter_dev_accuracy": 0.8221225710014948,
+    "rows": 669,
+    "model": {
+      "anchor_dev_accuracy": 0.8221225710014948,
+      "feature": "word",
+      "classifier": "svm",
+      "C": 0.25,
+      "dev_accuracy": 0.8289505870841487,
+      "features": 176981,
+      "elapsed_s": 18.472880707820877
+    }
+  }
+]

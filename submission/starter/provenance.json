@@ -1,0 +1,11 @@
+{
+  "artifact": "results/starter/best.joblib",
+  "model": {
+    "feature": "char",
+    "classifier": "svm",
+    "C": 0.25,
+    "dev_accuracy": 0.7982062780269058,
+    "features": 26351,
+    "elapsed_s": 1.0180872089695185
+  }
+}

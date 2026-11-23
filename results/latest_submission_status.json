@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-11-23T18:33:30.337749+00:00",
+  "cached": false,
+  "lines": [
+    "event: complete",
+    "data: [\"**Total successful submissions**: 4\\n\\nMost recent submission appears first.\", {\"headers\": [\"Alias\", \"Timestamp\", \"Dataset\", \"Accuracy\", \"Avg infer (ms)\", \"Total infer (s)\"], \"data\": [[\"HeadlineHunters\", \"20261123T183000Z\", \"url_val16k\", 0.85525, 6.8038660454622, 54.4309283636976], [\"HeadlineHunters\", \"20261123T181547Z\", \"url_val16k\", 0.850125, 6.707803445897298, 53.66242756717838], [\"HeadlineHunters\", \"20261123T174246Z\", \"url_val16k\", 0.840625, 0.049560257932171226, 0.3964820634573698], [\"HeadlineHunters\", \"20261029T190503Z\", \"url_val16k\", 0.755, 0.01847536730929278, 0.14780293847434223]], \"metadata\": null}, \"No failed submissions found for Group ID `151595`. \\ud83c\\udf89\", {\"headers\": [\"1\", \"2\", \"3\"], \"data\": [], \"metadata\": null}]"
+  ]
+}

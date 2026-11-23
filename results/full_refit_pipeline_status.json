@@ -1,0 +1,9 @@
+{
+  "stage": "all-public-data neural fit",
+  "updated_at": "2026-11-23T18:25:58.313927+00:00",
+  "rows": 221667,
+  "epochs": 1,
+  "initialization": "selected epoch-2 checkpoint",
+  "log": "results/distilbert_full.log",
+  "note": "No independent internal holdout remains for this refitted version"
+}

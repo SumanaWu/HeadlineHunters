@@ -1,0 +1,30 @@
+# Environments, caches, credentials and OS files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.cache/
+# Public dataset lives on Hugging Face; retain small manifests only
+data/*
+!data/v2/
+!data/v3/
+data/v2/*
+data/v3/*
+!data/v2/manifest.json
+!data/v3/manifest.json
+# Large fitted artifacts and delivery archives
+*.pt
+*.pth
+*.joblib
+*.zip
+*.tmp
+# Generated row-level predictions and continuously updated logs
+results/**/*.csv
+results/**/*.npz
+results/**/*.log
+results/mpl_cache/
+results/*benchmark_*.csv
+output/dataset/
+submission/submitted_versions/

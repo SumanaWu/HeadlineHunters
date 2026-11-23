@@ -1,0 +1,11 @@
+{
+  "fingerprint": "77bd0e149e1303f038cafa06cc3efbf07c5d93b57726dfb075e4f71148ea37e2",
+  "sources": [
+    "Final Proj B/url_train.csv",
+    "data/v3/FoxNews.csv",
+    "data/v3/NBC.csv",
+    "data/v3/NBC_targeted.csv"
+  ],
+  "train_rows": 221667,
+  "dev_rows": 0
+}

@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.85525,
+  "timestamp": "20261123T183000Z",
+  "dataset": "url_val16k",
+  "avg_infer_ms": 6.8038660454622,
+  "total_infer_s": 54.4309283636976,
+  "source": "submission/full_refit",
+  "sha256": {
+    "model.pt": "44358171dbbc52e32549eae38c258ebbd798f0a8c5c64cb40e786e1c47a38198",
+    "model.py": "2d9fb532f8d080c53da87a465ef6d301f499a2e71ae2c3dcea2fd34bb7cef49f",
+    "preprocess.py": "bee9b0d0e15ebd86b095908e0245bcac33061bd2a8f009dbde37b15e61576271"
+  },
+  "dataset_url": "https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026",
+  "independent_test_applies_to": "submission/neural_fusion before all-data refits"
+}

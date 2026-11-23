@@ -1,0 +1,31 @@
+{
+  "sources": [
+    {
+      "path": "Final Proj B/url_train.csv",
+      "sha256": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a"
+    },
+    {
+      "path": "data/v3/FoxNews.csv",
+      "sha256": "46a043df9be79122f155a062c061b27a502553561cb08a73c2a5f58c6e5ba057"
+    },
+    {
+      "path": "data/v3/NBC.csv",
+      "sha256": "7800170cbfdd4d4abb7a7c5b78e2598546e033fdb526a7e043b481969a19ad39"
+    },
+    {
+      "path": "data/v3/NBC_targeted.csv",
+      "sha256": "c6620822385db75e0c65eb8d1951a390521c3d70e3cc17224adc75f08770554c"
+    }
+  ],
+  "unique": 221667,
+  "conflict_count": 37,
+  "labels": {
+    "FoxNews": 114708,
+    "NBC": 106959
+  },
+  "splits": {
+    "train": 155453,
+    "test": 33202,
+    "dev": 33012
+  }
+}

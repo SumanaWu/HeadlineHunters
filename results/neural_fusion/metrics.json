@@ -1,0 +1,28 @@
+{
+  "calibration_rows": 10000,
+  "neural_train_disjoint": true,
+  "linear_folds": 3,
+  "results": {
+    "anchor": {
+      "rows": 669,
+      "neural_accuracy": 0.8236173393124065,
+      "linear_accuracy": 0.8221225710014948,
+      "fusion_accuracy": 0.8325859491778774
+    },
+    "expanded": {
+      "rows": 3000,
+      "neural_accuracy": 0.8743333333333333,
+      "linear_accuracy": 0.825,
+      "fusion_accuracy": 0.884
+    }
+  },
+  "coef": [
+    [
+      0.4941066421129633,
+      1.5148036041119972
+    ]
+  ],
+  "intercept": [
+    -0.09454473022973853
+  ]
+}

@@ -1,0 +1,92 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\newcommand{\inputbox}[2]{%
+    \fbox{\rule{0pt}{#1}\hspace{#2}}%
+}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries CIS 4190/5190: Applied Machine Learning}\\[4pt]
+    {\large Fall 2026 Final Project}\\[10pt]
+    {\large\bfseries Team Information and Project Selection}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{center}
+    \textcolor{red}{\textbf{Important: The student submitting this form
+    must also ensure that all group members are added to the
+    corresponding Gradescope group.}}
+\end{center}
+
+\vspace{0.5em}
+
+\noindent\textbf{Instructions:} Each team must consist of 2--3 students.
+Enter the name and Penn ID of each team member and select exactly one
+project track. Listing team members on this form does not automatically
+add them to your Gradescope group.
+
+\vspace{1em}
+
+\noindent\textbf{Team Members}
+
+\vspace{0.5em}
+
+\begin{enumerate}[label=\textbf{Member \arabic*:}, itemsep=1em]
+
+\item
+Name: \inputbox{0.6cm}{10cm}
+% Example: Name: Alex Smith
+
+\vspace{0.5em}
+Penn ID: \inputbox{0.6cm}{9.8cm}
+% Example: Penn ID: 12345678
+
+\item
+Name: \inputbox{0.6cm}{10cm}
+% Example: Name: Jamie Lee
+
+\vspace{0.5em}
+Penn ID: \inputbox{0.6cm}{9.8cm}
+% Example: Penn ID: 23456789
+
+\item
+Name: \inputbox{0.6cm}{10cm}
+% Example: Name: Taylor Brown
+
+\vspace{0.5em}
+Penn ID: \inputbox{0.6cm}{9.8cm}
+% Example: Penn ID: 34567890
+
+\end{enumerate}
+
+\vspace{1em}
+
+\noindent\textbf{Project Selection}
+
+\vspace{0.5em}
+
+Enter the number corresponding to your chosen project in the box below.
+
+\begin{itemize}[itemsep=0.3em]
+    \item \textbf{1 -- Image2GPS:} Predicting the camera's
+    geographic location from an input image.
+    \item \textbf{2 -- News Source Classification:} Classifying
+    the source of a news article based on its headline.
+\end{itemize}
+
+\vspace{0.5em}
+
+\noindent\textbf{Selected Project Number:}
+\inputbox{0.8cm}{2cm}
+% Example: 1 (Image2GPS) or 2 (News Source Classification)
+
+\vspace{1em}
+
+\end{document}

@@ -1,0 +1,51 @@
+{
+  "unique": 221667,
+  "conflicts": [
+    "amazon-baby-sale",
+    "amazon-big-spring-sale",
+    "amazon-holiday-beauty-event",
+    "amazon-october-prime-day-dates",
+    "amazon-prime-big-deal-days",
+    "amazon-prime-day-biggest-discounts",
+    "amazon-prime-day-dates",
+    "amazon-prime-day-home-deals",
+    "amazon-prime-day-tech-deals",
+    "amazon-prime-day-under",
+    "amazon-spring-sale-tech-deals",
+    "amazon-summer-beauty-event",
+    "americas-most-endangered-historic-places",
+    "best-amazon-prime-day-deals",
+    "best-apple-deals",
+    "best-black-friday-tech-deals",
+    "best-cyber-monday-tech-deals",
+    "best-espresso-machines",
+    "best-gifts-under",
+    "best-nordstrom-deals",
+    "black-friday-beauty-deals",
+    "black-friday-deals-under",
+    "black-friday-vacuum-deals",
+    "cozy-earth-sale",
+    "former-first-lady-barbara-bush",
+    "former-syrian-president-assad-sentenced-death-absentia",
+    "global-warming",
+    "levis-sale",
+    "michigan-church-shooting",
+    "nordstrom-anniversary-sale",
+    "presidents-day-sales",
+    "rei-july-fourth-deals",
+    "super-tuesday",
+    "walmart-black-friday-deals",
+    "walmart-prime-day-deals",
+    "wayfair-memorial-day-sale",
+    "wayfair-warehouse-clearout-sale"
+  ],
+  "split_counts": {
+    "train": 155453,
+    "dev": 33012,
+    "test": 33202
+  },
+  "labels": {
+    "FoxNews": 114708,
+    "NBC": 106959
+  }
+}

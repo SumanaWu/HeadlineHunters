@@ -1,0 +1,31 @@
+{
+  "group": "151595",
+  "alias": "HeadlineHunters",
+  "directory": "submission/neural_fusion",
+  "sha256": {
+    "model.pt": "61f1a0dc7005221974d68a07eb755084d110404063d274bb23ced69b76d01787",
+    "model.py": "0328fb1194c3108914faa68209638567e0cea843ba19e767d75e0a2940e28c50",
+    "preprocess.py": "bee9b0d0e15ebd86b095908e0245bcac33061bd2a8f009dbde37b15e61576271"
+  },
+  "events": [
+    "event: generating",
+    "data: [\"\\u23f3 **Processing...** Uploading files and queueing evaluation. Please wait.\"]",
+    "event: generating",
+    "data: [\"\\u2705 **Submission queued!** Waiting for evaluation worker...\\n\\nSubmission queued for Group '151595' at 20261123T181547Z. Your model will be evaluated shortly.\"]",
+    "event: generating",
+    "data: [\"\\u23f3 **Evaluating...** Status: `PENDING` | Elapsed: 0m 0s\\n\\nSubmission queued for Group '151595' at 20261123T181547Z. Your model will be evaluated shortly.\"]",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null"
+  ],
+  "event_id": "bd7ca9ac613d4943b60e240482eec09e",
+  "stream_error": "Response ended prematurely",
+  "archive_directory": "submission/submitted_versions/21628f6cdf498868"
+}

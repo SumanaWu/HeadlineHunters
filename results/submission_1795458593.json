@@ -1,0 +1,34 @@
+{
+  "group": "151595",
+  "alias": "HeadlineHunters",
+  "directory": "submission/full_refit",
+  "sha256": {
+    "model.pt": "44358171dbbc52e32549eae38c258ebbd798f0a8c5c64cb40e786e1c47a38198",
+    "model.py": "2d9fb532f8d080c53da87a465ef6d301f499a2e71ae2c3dcea2fd34bb7cef49f",
+    "preprocess.py": "bee9b0d0e15ebd86b095908e0245bcac33061bd2a8f009dbde37b15e61576271"
+  },
+  "events": [
+    "event: generating",
+    "data: [\"\\u23f3 **Processing...** Uploading files and queueing evaluation. Please wait.\"]",
+    "event: generating",
+    "data: [\"\\u2705 **Submission queued!** Waiting for evaluation worker...\\n\\nSubmission queued for Group '151595' at 20261123T183000Z. Your model will be evaluated shortly.\"]",
+    "event: generating",
+    "data: [\"\\u23f3 **Evaluating...** Status: `PENDING` | Elapsed: 0m 0s\\n\\nSubmission queued for Group '151595' at 20261123T183000Z. Your model will be evaluated shortly.\"]",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null"
+  ],
+  "archive_directory": "submission/submitted_versions/77ceda6b3b4e4398",
+  "event_id": "0a0c45b99914490ea9ae77af70eac5e1",
+  "queued_timestamp": "20261123T183000Z",
+  "stream_error": "Response ended prematurely"
+}

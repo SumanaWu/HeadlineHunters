@@ -1,0 +1,32 @@
+{
+  "group": "151595",
+  "alias": "HeadlineHunters",
+  "directory": "submission/weighted_v2",
+  "sha256": {
+    "model.pt": "06d3e55bdde0af09c6891c019f9df485813f2e5883c8f051bcde4e41c8c7b2f3",
+    "model.py": "7529fee76ca3d901564426335162a311c2c285594e93c72c2d58dad96eb3ad54",
+    "preprocess.py": "bee9b0d0e15ebd86b095908e0245bcac33061bd2a8f009dbde37b15e61576271"
+  },
+  "events": [
+    "event: generating",
+    "data: [\"\\u23f3 **Processing...** Uploading files and queueing evaluation. Please wait.\"]",
+    "event: generating",
+    "data: [\"\\u2705 **Submission queued!** Waiting for evaluation worker...\\n\\nSubmission queued for Group '151595' at 20261123T174246Z. Your model will be evaluated shortly.\"]",
+    "event: generating",
+    "data: [\"\\u23f3 **Evaluating...** Status: `PENDING` | Elapsed: 0m 0s\\n\\nSubmission queued for Group '151595' at 20261123T174246Z. Your model will be evaluated shortly.\"]",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null",
+    "event: heartbeat",
+    "data: null"
+  ],
+  "event_id": "ac1ee9cb860543f4b61090cec7fef33b",
+  "archive_directory": "submission/submitted_versions/8336b0ebe97b63f4"
+}
