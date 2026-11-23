@@ -1,6 +1,6 @@
 # HeadlineHunters · CIS 5190 Project B
 
-小组 **HeadlineHunters**，Group ID **151595**。本项目根据新闻 URL 的标题部分，判断来源是 **FoxNews** 还是 **NBC**。完整优化计划见 [Plan.md](Plan.md)；老师的原始代码、接口说明和本地评测器位于 `Final Proj B/`。
+小组 **HeadlineHunters**，Group ID **151595**。代码仓库：[SumanaWu/HeadlineHunters](https://github.com/SumanaWu/HeadlineHunters)（私有，需先获得仓库访问权限）。本项目根据新闻 URL 的标题部分，判断来源是 **FoxNews** 还是 **NBC**。完整优化计划见 [Plan.md](Plan.md)；老师的原始代码、接口说明和本地评测器位于 `Final Proj B/`。
 
 ## 项目要求与输入
 
@@ -60,6 +60,8 @@ Git 仓库保存代码、说明和小型实验记录；公开数据通过 Huggin
 安装 Git、Python 3.13 和适配的 NVIDIA 驱动，在仓库根目录使用 PowerShell。先安装 CUDA 版 PyTorch，再安装其余依赖；[PyTorch 官方安装说明](https://pytorch.org/get-started/previous-versions/)列出了 2.9.1 的 CUDA 12.8 版本。
 
 ```powershell
+git clone https://github.com/SumanaWu/HeadlineHunters.git
+cd HeadlineHunters
 $env:PYTHONUTF8 = "1"
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip

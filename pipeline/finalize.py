@@ -37,7 +37,7 @@ def finalize():
  output=ROOT/'output';output.mkdir(exist_ok=True)
  with zipfile.ZipFile(output/'Leaderboard_Submission.zip','w',compression=zipfile.ZIP_STORED) as z:
   for name in ('model.py','preprocess.py','model.pt'):z.write(destination/name,name)
- paths=[ROOT/'Plan.md',ROOT/'README.md',ROOT/'requirements.lock.txt',ROOT/'requirements.txt',ROOT/'.gitignore']
+ paths=[ROOT/'Plan.md',ROOT/'README.md',ROOT/'requirements.lock.txt',ROOT/'requirements.txt',ROOT/'.gitignore',ROOT/'.gitattributes']
  for folder in ('pipeline','tests','Final Proj B','data/v2','data/v3','results','output/figures','output/report','output/video'):
   for path in (ROOT/folder).rglob('*'):
    if not path.is_file() or '__pycache__' in path.parts:continue
