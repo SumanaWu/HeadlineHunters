@@ -1,0 +1,27 @@
+{
+  "fingerprint": "1b2c8243318bc1feae22223ef8db471b8d199a4a252b61fc7c4973b1a3d34334",
+  "sources": [
+    "data/v4/train.csv",
+    "data/v4/dev.csv"
+  ],
+  "train_rows": 714852,
+  "dev_rows": 3000,
+  "settings": {
+    "device": "cuda",
+    "full_refit": false,
+    "initialize": null,
+    "max_train": 999999999,
+    "epochs": 3,
+    "explicit_splits": true,
+    "teacher": "results/v4_teacher_full/best.pt",
+    "balanced": true,
+    "model_id": "google-bert/bert-base-uncased",
+    "lr": 1e-05,
+    "batch_size": 32,
+    "max_length": 64,
+    "bf16": true,
+    "anchor_weight": 5.0,
+    "patience": 2,
+    "teacher_sha256": "959262899a6b118fe3e37427cc0c438bb34356b8f86b6c88c9d948b552d0786c"
+  }
+}

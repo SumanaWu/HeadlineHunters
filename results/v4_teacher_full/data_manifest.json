@@ -1,0 +1,27 @@
+{
+  "fingerprint": "8cd35ec8a0f3384d61c5fa57b8c166016a22938d72e4c510fe7852a370ab236d",
+  "sources": [
+    "data/v4/train.csv",
+    "data/v4/dev.csv"
+  ],
+  "train_rows": 714852,
+  "dev_rows": 3000,
+  "settings": {
+    "device": "cuda",
+    "full_refit": false,
+    "initialize": "results/v4_deberta_1e-5/best.pt",
+    "max_train": 999999999,
+    "epochs": 3,
+    "explicit_splits": true,
+    "teacher": null,
+    "balanced": true,
+    "model_id": "distilbert/distilbert-base-uncased",
+    "lr": 1e-05,
+    "batch_size": 32,
+    "max_length": 96,
+    "bf16": true,
+    "anchor_weight": 5.0,
+    "patience": 2,
+    "initialize_sha256": "26c9585ef1f3fe374b3d058f69d9fbbbfbba5c0bc3541ffb24d79bbe72887329"
+  }
+}

@@ -1,15 +1,18 @@
 {
-  "accuracy": 0.895,
-  "timestamp": "20261123T190822Z",
+  "accuracy": 0.9735,
+  "timestamp": "20261124T015040Z",
   "dataset": "url_val16k",
-  "avg_infer_ms": 6.732764354994288,
-  "total_infer_s": 53.8621148399543,
-  "source": "submission/full_refit_both",
+  "avg_infer_ms": 1.747131544194417,
+  "total_infer_s": 13.977052353555337,
+  "source": "submission\\v4_candidate",
   "sha256": {
-    "model.pt": "db29cbd0830084a90e2be3bd4540ea14f98b00014db57d2118944dda4a075c60",
-    "model.py": "2d9fb532f8d080c53da87a465ef6d301f499a2e71ae2c3dcea2fd34bb7cef49f",
-    "preprocess.py": "bee9b0d0e15ebd86b095908e0245bcac33061bd2a8f009dbde37b15e61576271"
+    "model.pt": "c6f1c6aced45d38c8dd4208b3acb0ced68d6c5001174ff4d3d2a1255e857a753",
+    "model.py": "2ca2701cbc7aba81b803a8ff9876e83c190151161dafe06b44ecb608f3065742",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
   },
   "dataset_url": "https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026",
-  "independent_test_applies_to": "submission/neural_fusion before all-data refits"
+  "independent_test_applies_to": "submission/neural_fusion before all-data refits",
+  "v4_data_manifest": "data/v4/manifest.json",
+  "v4_data_manifest_sha256": "cc0a7006de441e62827a340dab92220522f2d2efb43cae5efe571cd6bd79a6e4",
+  "v4_dataset_publication": "Prepared locally under output/dataset_v4; not yet published. dataset_url above identifies the historical v3 corpus."
 }

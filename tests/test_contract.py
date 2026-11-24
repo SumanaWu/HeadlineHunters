@@ -20,14 +20,18 @@ class ContractTests(unittest.TestCase):
     def test_rows_and_order(self):
         spec=importlib.util.spec_from_file_location('submission_preprocess',ROOT/'submission/weighted_v2/preprocess.py')
         mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-        with tempfile.NamedTemporaryFile('w',newline='',suffix='.csv') as f:
-            w=csv.writer(f);w.writerow(['url']);w.writerows([['/first'],['/2024'],['/first'],['/last']]);f.flush()
-            x,y=mod.prepare_data(f.name)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'rows.csv'
+            with path.open('w',newline='',encoding='utf-8') as f:
+                w=csv.writer(f);w.writerow(['url']);w.writerows([['/first'],['/2024'],['/first'],['/last']])
+            x,y=mod.prepare_data(path)
         self.assertEqual(x,['first','','first','last']);self.assertEqual(y,[])
     def test_conflict_quarantine(self):
-        with tempfile.NamedTemporaryFile('w',newline='',suffix='.csv') as f:
-            w=csv.writer(f);w.writerow(['url']);w.writerows([['https://www.foxnews.com/a/same-title'],['https://www.nbcnews.com/b/same-title']]);f.flush()
-            rows,conflicts=corpus([f.name])
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'conflicts.csv'
+            with path.open('w',newline='',encoding='utf-8') as f:
+                w=csv.writer(f);w.writerow(['url']);w.writerows([['https://www.foxnews.com/a/same-title'],['https://www.nbcnews.com/b/same-title']])
+            rows,conflicts=corpus([path])
         self.assertEqual(rows,[]);self.assertEqual(conflicts,['same-title'])
 
 if __name__=='__main__':unittest.main()

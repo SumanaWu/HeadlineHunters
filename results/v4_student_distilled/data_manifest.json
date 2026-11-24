@@ -1,0 +1,28 @@
+{
+  "fingerprint": "2f6a9ecf6f7e8b1b21359d6f65944782b29befd38f5d7a8776609677bd3d5871",
+  "sources": [
+    "data/v4/train.csv",
+    "data/v4/dev.csv"
+  ],
+  "train_rows": 714852,
+  "dev_rows": 3000,
+  "settings": {
+    "device": "cuda",
+    "full_refit": false,
+    "initialize": "results/distilbert_v2/best.pt",
+    "max_train": 999999999,
+    "epochs": 3,
+    "explicit_splits": true,
+    "teacher": "results/v4_teacher_full/best.pt",
+    "balanced": true,
+    "model_id": "distilbert/distilbert-base-uncased",
+    "lr": 1e-05,
+    "batch_size": 32,
+    "max_length": 64,
+    "bf16": true,
+    "anchor_weight": 5.0,
+    "patience": 2,
+    "initialize_sha256": "d54f68d1ffac84fc73d679d0243c31317baef53fe8db1a722b9c9e4a46c1b3b6",
+    "teacher_sha256": "959262899a6b118fe3e37427cc0c438bb34356b8f86b6c88c9d948b552d0786c"
+  }
+}

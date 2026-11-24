@@ -1,0 +1,26 @@
+{
+  "started_at": 1795464293.391539,
+  "completed": [
+    "lookup_baseline",
+    "lookup_dev",
+    "student_supervised",
+    "v4_deberta_5e-6",
+    "v4_deberta_1e-5",
+    "v4_roberta_5e-6",
+    "v4_roberta_1e-5",
+    "teacher_full",
+    "student_distilled",
+    "bert_student",
+    "export_student",
+    "verify_export",
+    "fit_fusion",
+    "export_fusion",
+    "export_candidate",
+    "candidate_dev"
+  ],
+  "stage": "verification and report finished",
+  "status": "complete",
+  "updated_at": 1795485104.885658,
+  "teacher": "v4_deberta_1e-5",
+  "student": "v4_bert_student"
+}

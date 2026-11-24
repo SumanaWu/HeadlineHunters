@@ -1,5 +1,5 @@
 # Environments, caches, credentials and OS files
-.venv/
+.venv*/
 __pycache__/
 *.py[cod]
 .DS_Store
@@ -28,3 +28,28 @@ results/mpl_cache/
 results/*benchmark_*.csv
 output/dataset/
 submission/submitted_versions/
+
+# Local report QA renders
+tmp/
+
+# Frozen v4 manifest; bulk dataset is distributed separately
+!data/v4/
+data/v4/*
+!data/v4/manifest.json
+output/dataset_v4/
+
+# Share the final student checkpoint and fitted fusion through Git LFS
+!results/v4_bert_student/best.pt
+!results/v4_fusion/fusion.joblib
+# Machine-specific process identifier
+results/*.pid
+
+# Generated candidate exports; final submission is tracked separately
+submission/distilbert_4090_v4_warm/
+submission/lookup_v4/
+submission/lookup_v4_int8/
+submission/v4_candidate/
+submission/v4_candidate_int8/
+submission/v4_fusion/
+submission/v4_student/
+submission/verified_895/

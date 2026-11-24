@@ -13,7 +13,7 @@ state.update({'linear_metadata':torch.tensor(list(encoded),dtype=torch.uint8),
  'linear_coef':torch.tensor(clf.coef_.ravel(),dtype=torch.float32),'linear_idf':torch.tensor(vec.idf_,dtype=torch.float32),
  'linear_intercept':torch.tensor(clf.intercept_,dtype=torch.float32),'mix_weight':torch.tensor(meta.coef_.ravel(),dtype=torch.float32),
  'mix_intercept':torch.tensor(meta.intercept_,dtype=torch.float32)})
-runtime=(ROOT/'pipeline/distilbert_runtime.py').read_text().replace('class Model(nn.Module):','class NeuralModel(nn.Module):').replace('def get_model():return Model()','')
+runtime=(ROOT/args.neural_source/'model.py').read_text(encoding='utf-8').replace('class Model(nn.Module):','class NeuralModel(nn.Module):').replace('def get_model():return Model()','')
 outer='''
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -47,6 +47,6 @@ def get_model():return Model()
 '''
 out=ROOT/args.destination;out.mkdir(parents=True,exist_ok=True)
 (out/'model.py').write_text(f'VOCABULARY_BYTES={base["vocabulary"].numel()}\nLINEAR_METADATA_BYTES={len(encoded)}\nLINEAR_FEATURES={len(vec.vocabulary_)}\n'+runtime+outer)
-(out/'preprocess.py').write_text(PREPROCESS);torch.save(state,out/'model.pt')
+(out/'preprocess.py').write_text(PREPROCESS,encoding='utf-8');torch.save(state,out/'model.pt')
 (out/'provenance.json').write_text(json.dumps({'development_metrics_before_refit':a['results'],'refit':dict(a.get('refit') or {},neural_component=args.neural_source),'neural_source':args.neural_source},indent=2))
 print('EXPORTED',out)

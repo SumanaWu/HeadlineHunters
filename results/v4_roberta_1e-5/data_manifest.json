@@ -1,0 +1,26 @@
+{
+  "fingerprint": "f327b817309d7e92bdeec21b1690cf7f177a759b0dcf5b1ef64193f9d2d7ec4f",
+  "sources": [
+    "data/v4/train.csv",
+    "data/v4/dev.csv"
+  ],
+  "train_rows": 40000,
+  "dev_rows": 3000,
+  "settings": {
+    "device": "cuda",
+    "full_refit": false,
+    "initialize": null,
+    "max_train": 40000,
+    "epochs": 1,
+    "explicit_splits": true,
+    "teacher": null,
+    "balanced": true,
+    "model_id": "FacebookAI/roberta-large",
+    "lr": 1e-05,
+    "batch_size": 32,
+    "max_length": 96,
+    "bf16": true,
+    "anchor_weight": 5.0,
+    "patience": 2
+  }
+}

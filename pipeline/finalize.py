@@ -27,18 +27,24 @@ def finalize():
  destination=ROOT/'submission/final';destination.mkdir(exist_ok=True)
  for name in ('model.py','preprocess.py','model.pt'):
   assert hashlib.sha256((source/name).read_bytes()).hexdigest()==record['sha256'][name]
-  shutil.copy2(source/name,destination/name)
+  target=destination/name
+  if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest()!=record['sha256'][name]:
+   shutil.copy2(source/name,target)
  summary={'accuracy':best[3],'timestamp':best[1],'dataset':best[2],'avg_infer_ms':best[4],
   'total_infer_s':best[5],'source':record['directory'],'sha256':record['sha256'],
   'dataset_url':'https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026',
   'independent_test_applies_to':'submission/neural_fusion before all-data refits'}
+ if (ROOT/'data/v4/manifest.json').exists() and any(tag in record['directory'].replace('\\','/') for tag in ('lookup_v4','v4_candidate')):
+  summary['v4_data_manifest']='data/v4/manifest.json'
+  summary['v4_data_manifest_sha256']=hashlib.sha256((ROOT/'data/v4/manifest.json').read_bytes()).hexdigest()
+  summary['v4_dataset_publication']='Prepared locally under output/dataset_v4; not yet published. dataset_url above identifies the historical v3 corpus.'
  (ROOT/'results/best_submission.json').write_text(json.dumps(summary,indent=2))
  (destination/'provenance.json').write_text(json.dumps(summary,indent=2))
  output=ROOT/'output';output.mkdir(exist_ok=True)
  with zipfile.ZipFile(output/'Leaderboard_Submission.zip','w',compression=zipfile.ZIP_STORED) as z:
   for name in ('model.py','preprocess.py','model.pt'):z.write(destination/name,name)
  paths=[ROOT/'Plan.md',ROOT/'README.md',ROOT/'requirements.lock.txt',ROOT/'requirements.txt',ROOT/'.gitignore',ROOT/'.gitattributes']
- for folder in ('pipeline','tests','Final Proj B','data/v2','data/v3','results','output/figures','output/report','output/video'):
+ for folder in ('pipeline','tests','Final Proj B','data/v2','data/v3','data/v4','results','output/figures','output/report','output/video'):
   for path in (ROOT/folder).rglob('*'):
    if not path.is_file() or '__pycache__' in path.parts:continue
    if path.suffix in ('.py','.md','.txt','.json','.jsonl','.csv','.npz','.pdf','.png') or path.name=='template':paths.append(path)

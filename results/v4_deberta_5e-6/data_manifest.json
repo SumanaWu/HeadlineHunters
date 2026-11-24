@@ -1,0 +1,26 @@
+{
+  "fingerprint": "3eeec78d8ce9ba89a0f9ad1e803702734215df57c86719ae3d647de473d7dfa6",
+  "sources": [
+    "data/v4/train.csv",
+    "data/v4/dev.csv"
+  ],
+  "train_rows": 40000,
+  "dev_rows": 3000,
+  "settings": {
+    "device": "cuda",
+    "full_refit": false,
+    "initialize": null,
+    "max_train": 40000,
+    "epochs": 1,
+    "explicit_splits": true,
+    "teacher": null,
+    "balanced": true,
+    "model_id": "microsoft/deberta-v3-large",
+    "lr": 5e-06,
+    "batch_size": 32,
+    "max_length": 96,
+    "bf16": true,
+    "anchor_weight": 5.0,
+    "patience": 2
+  }
+}

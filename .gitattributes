@@ -3,3 +3,5 @@
 results/distilbert_v2/best.pt filter=lfs diff=lfs merge=lfs -text
 results/distilbert_full/best.pt filter=lfs diff=lfs merge=lfs -text
 submission/final/model.pt filter=lfs diff=lfs merge=lfs -text
+results/v4_bert_student/best.pt filter=lfs diff=lfs merge=lfs -text
+results/v4_fusion/fusion.joblib filter=lfs diff=lfs merge=lfs -text
