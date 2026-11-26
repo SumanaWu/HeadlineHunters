@@ -1,103 +1,109 @@
-"""Render a five-page working report using measured results only."""
+"""Build the five-page course report from verified v4 records and attributed team notes."""
 import json
 from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
-from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,Image,PageBreak
-ROOT=Path(__file__).resolve().parents[1];out=ROOT/'output/report';out.mkdir(parents=True,exist_ok=True)
-styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='BodyTextCustom',fontName='Helvetica',fontSize=10.5,leading=13,spaceAfter=6))
-styles.add(ParagraphStyle(name='SmallCustom',fontName='Helvetica',fontSize=8.5,leading=11,spaceAfter=6))
-styles['Title'].fontSize=19;styles['Title'].leading=23
-styles['Heading1'].fontSize=14;styles['Heading1'].spaceAfter=10
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'output/report';FIG=ROOT/'output/figures'
+OUT.mkdir(parents=True,exist_ok=True);FIG.mkdir(parents=True,exist_ok=True)
+def read(path):return json.loads((ROOT/path).read_text(encoding='utf-8'))
+def history(name):return [json.loads(l) for l in (ROOT/'results'/name/'metrics.jsonl').read_text().splitlines() if l.strip()]
+best=read('results/best_submission.json');completion=read('results/v4_completion.json');manifest=read('data/v4/manifest.json');fusion=read('results/v4_fusion/metrics.json')
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.spines.top':False,'axes.spines.right':False,'axes.titleweight':'bold','savefig.facecolor':'white'})
+# Measured course milestones, not development scores.
+names=['Course\nbaseline','Weighted\nSVM','Initial\nfusion','Linear\nrefit','Both\nrefit','Lookup +\nold fusion','Lookup +\nBERT fusion']
+scores=[75.5,84.0625,85.0125,85.525,89.5,97.2125,best['accuracy']*100]
+fig,ax=plt.subplots(figsize=(7.1,2.25));ax.plot(range(7),scores,'o-',color='#146b87',lw=2)
+for i,v in enumerate(scores):ax.annotate(f'{v:.2f}',(i,v),xytext=(0,7),textcoords='offset points',ha='center',fontsize=8)
+ax.set(xticks=range(7),xticklabels=names,ylabel='Official accuracy (%)',ylim=(72,101));ax.grid(axis='y',alpha=.2);fig.tight_layout();fig.savefig(FIG/'report_leaderboard.png',dpi=200);plt.close(fig)
+fig,ax=plt.subplots(figsize=(7.1,2.15))
+for name,label in [('v4_teacher_full','DeBERTa teacher'),('v4_student_supervised','Supervised DistilBERT'),('v4_student_distilled','Distilled DistilBERT'),('v4_bert_student','Distilled BERT')]:
+ rs=history(name);ax.plot([r['epoch'] for r in rs],[r['dev_accuracy']*100 for r in rs],'o-',label=label)
+ax.set(xticks=[1,2,3],xlabel='Epoch',ylabel='Accuracy (%)',ylim=(86.8,91.3));ax.grid(alpha=.2);ax.legend(ncol=2,fontsize=8,loc='lower right');fig.tight_layout();fig.savefig(FIG/'report_learning.png',dpi=200);plt.close(fig)
+fig,ax=plt.subplots(figsize=(7.1,1.65));ax.axis('off')
+boxes=[(.01,.3,.25,.43,'Clean headline\n(no domain / digits)'),(.37,.52,.25,.4,'Public-title index\nexact match'),(.37,.02,.25,.4,'BERT + word SVM\ncalibrated fallback'),(.76,.3,.22,.43,'One source label\noriginal row order')]
+from matplotlib.patches import FancyBboxPatch
+for x,y,w,h,t in boxes:
+ ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.015',facecolor='#e8f2f5',edgecolor='#146b87'));ax.text(x+w/2,y+h/2,t,ha='center',va='center',fontsize=9)
+for a,b in [((.27,.6),(.35,.74)),((.27,.4),(.35,.23)),((.64,.74),(.74,.6)),((.64,.23),(.74,.4))]:ax.annotate('',xy=b,xytext=a,arrowprops={'arrowstyle':'->','color':'#146b87'})
+fig.tight_layout();fig.savefig(FIG/'report_architecture.png',dpi=200);plt.close(fig)
+
+styles=getSampleStyleSheet();styles.add(ParagraphStyle(name='BodyReport',fontName='Helvetica',fontSize=10.3,leading=13.1,spaceAfter=7));styles.add(ParagraphStyle(name='CaptionReport',fontName='Helvetica',fontSize=8.2,leading=10.2,spaceAfter=7,textColor=colors.HexColor('#435565')))
+styles['Title'].fontSize=20;styles['Title'].leading=23;styles['Heading1'].fontSize=14;styles['Heading1'].leading=17;styles['Heading1'].spaceAfter=10;styles['Heading2'].fontSize=11.5;styles['Heading2'].spaceBefore=7
 story=[]
-def p(text,style='BodyTextCustom'):story.append(Paragraph(text,styles[style]))
-def heading(text):p(text,'Heading1')
-def table(data,widths=None):
- t=Table(data,colWidths=widths,hAlign='LEFT');t.setStyle(TableStyle([
- ('BACKGROUND',(0,0),(-1,0),colors.HexColor('#245d91')),('TEXTCOLOR',(0,0),(-1,0),colors.white),
- ('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('FONTNAME',(0,1),(-1,-1),'Helvetica'),('FONTSIZE',(0,0),(-1,-1),9),
- ('BOTTOMPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('GRID',(0,0),(-1,-1),.35,colors.HexColor('#cbd3db'))]))
- story.append(t);story.append(Spacer(1,10))
-manifest=json.loads((ROOT/'data/v3/manifest.json').read_text())
+def p(text,style='BodyReport'):story.append(Paragraph(text,styles[style]))
+def h(text):p(text,'Heading1')
+def sub(text):p(text,'Heading2')
+def image(name,height):story.append(Image(str(FIG/name),width=7.05*inch,height=height*inch))
+def table(rows,widths):
+ data=[[Paragraph(str(c),styles['CaptionReport']) for c in row] for row in rows]
+ t=Table(data,colWidths=[w*inch for w in widths],repeatRows=1,hAlign='LEFT');t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e3eef3')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.8,colors.HexColor('#146b87')),('LINEBELOW',(0,1),(-1,-1),.3,colors.HexColor('#d5dfe4')),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),3)]));story.append(t);story.append(Spacer(1,7))
+def page():story.append(PageBreak())
+
 p('HeadlineHunters: News Source Classification','Title')
-p('CIS 5190 Fall 2026 | Project B | Group 151595','SmallCustom')
-p('<b>WORKING DRAFT.</b> Measured models and data are versioned. Member names, actual contributions, and the course report template remain to be supplied.','SmallCustom')
-heading('1. Problem and data collection')
-p('We predict whether a news URL headline originated from Fox News or NBC News. The evaluator removes the domain, all section paths, and every headline token containing a digit. We therefore model the remaining headline words, rather than hostnames or article identifiers. Our objective is to improve classification accuracy while keeping offline CPU inference within the course limit of seven minutes.')
-p('The course provides 4,800 links. Additional collection is required. We used public publisher sitemaps, with approximately one new request per second per publisher, cached XML, and resumable collection. We extracted direct article URL entries, avoiding image URLs embedded in the same XML. Coverage includes articles, videos, shopping recommendations and election-result pages. No article bodies or images were used as model features.')
-p(f'After combining the starter and frozen collection snapshots, normalizing headlines, merging duplicates and quarantining 37 contradictory headline groups, the final published corpus contains <b>{manifest["unique"]:,} unique headlines</b>: {manifest["labels"]["FoxNews"]:,} FoxNews and {manifest["labels"]["NBC"]:,} NBC. The original 4,800 URLs reduce to 4,670 unique headlines. Sitemap coverage is not a random sample of all news.')
-story.append(Image(str(ROOT/'output/figures/dataset_overview.png'),width=6.9*inch,height=3.02*inch))
-v4_path=ROOT/'data/v4/manifest.json'
-if v4_path.exists():
- v4=json.loads(v4_path.read_text(encoding='utf-8')); counts=v4['counts']
- p(f'Windows collection v4 contains {sum(counts.values()):,} conflict-free headlines, including {counts["train"]:,} training rows and 10,000 rows each for new development, calibration and final audit. Connected headline groups sharing a five-word span or identical word multiset are isolated; new held-out groups share no such signature with the old corpus. The published dataset remains v3 until v4 publication is verified.','SmallCustom')
-p('Figure 1. Publisher balance and immutable headline-group splits in the final published collection v3.','SmallCustom')
-story.append(PageBreak())
-heading('2. Preprocessing and evaluation protocol')
-p('For a full training URL, we infer the source label from an allowed publisher hostname. Input construction follows the course evaluator: take the final nonempty path segment, percent-decode it, strip HTML/PHP-style extensions, split on hyphens and underscores, and delete each token containing a digit. We then lowercase and join words with spaces. The resulting input contains neither source metadata nor section names. All 221,667 published dataset URLs were checked against the official hidden-input transformation, with zero input mismatches.')
-p('Cleaning for training is separate from inference. We merge exact normalized headline duplicates and quarantine headlines assigned to both publishers. At inference, every CSV row is retained in its original order, including empty normalized titles. Cleaning must never silently shorten or reorder the evaluator input.')
-p('Each normalized headline receives a stable SHA-256 hash of the seed prefix "42:" and its hyphenated text. The first 16 hexadecimal digits modulo 100 allocate 70% of groups to training, 15% to development and 15% to an independent internal test set. New collection follows the same rule. Exact duplicates cannot cross partitions, although related events, templates and near duplicates can remain. A naive seed-42 random-row split would place 27 of 720 starter development examples in exact overlap with training; our stable group split has zero such overlap. During model comparison, vocabulary and IDF were fitted only on the training partition.')
-table([['Partition','Unique headlines','Use'],['Training',f'{manifest["splits"]["train"]:,}','Fit features and parameters'],['Development',f'{manifest["splits"]["dev"]:,}','Choose model and hyperparameters'],['Independent test',f'{manifest["splits"]["test"]:,}','Reserved for final selection audit']],[1.3*inch,1.5*inch,4.1*inch])
-p('We distinguish two development views. The 669-headline starter development subset remains fixed throughout collection, providing a comparable anchor for distribution transfer. The expanded development set evaluates a broader publisher archive distribution. Scores from different development sets are not directly comparable. In particular, a high expanded-set score does not establish an improvement on the starter distribution or the course leaderboard.')
-p('The supplied checkpoint has an unknown historical training scope. For fair internal comparison, we retrained the supplied neural architecture from scratch on our starter training partition for five epochs. The leaderboard baseline is reported separately. We reserve independent test labels for a final audit after model selection, and use only a few milestone leaderboard submissions.')
-p('Collection provenance includes raw URLs, discovery sitemaps, collection timestamps and available last-modified values. A sitemap last-modified value is not a verified publication timestamp. We separately collected 287 recent links with explicit news publication timestamps. A locked linear configuration, trained on 149,055 training-partition headlines with last-modified dates before November, achieved 82.39% on 284 nonoverlapping recent headlines. This small, source-imbalanced stress set is not the course test set, and the training timestamps remain last-modified values rather than verified publication dates.')
-story.append(PageBreak())
-heading('3. Model development and measured results')
-p('The course baseline averages hashed word embeddings and applies a small feed-forward classifier. We compared word unigram/bigram TF-IDF, character boundary n-grams of lengths three to five, linear SVM, logistic regression, and a Naive-Bayes-reweighted SVM. Initial regularization candidates were 0.25, 1 and 4; each feature family was capped at 200,000 features. We kept stopwords and avoided stemming, since function words and word forms can encode headline style.')
-comparison=json.loads((ROOT/'results/fixed_dev_comparison.json').read_text())
-base=json.loads((ROOT/'results/baseline/metrics.json').read_text())['dev_accuracy']
-fusion=json.loads((ROOT/'results/neural_fusion/metrics.json').read_text())['results']['anchor']
-data=[['Experiment','Fixed starter dev accuracy'],['Retrained course baseline',f'{base:.2%}']]+[[r['experiment'],f'{r["fixed_starter_dev_accuracy"]:.2%}'] for r in comparison]+[['DistilBERT (epoch 2)',f'{fusion["neural_accuracy"]:.2%}'],['DistilBERT + word SVM fusion',f'{fusion["fusion_accuracy"]:.2%}']]
-table(data,[4.4*inch,2.5*inch])
-story.append(Image(str(ROOT/'output/figures/fixed_development_comparison.png'),width=6.9*inch,height=2.65*inch))
-p('Figure 2. Accuracy on the same 669 starter development headlines. Collection v1 illustrates distribution mismatch rather than a monotonic benefit from more data.','SmallCustom')
-best=json.loads((ROOT/'results/best_submission.json').read_text())
-p(f'The best verified leaderboard result at report build time is <b>{best["accuracy"]:.4%}</b>, compared with the course baseline of <b>75.5%</b>. Its reported inference time is {best["total_infer_s"]:.2f} seconds over 8,000 inputs. Version: {best["source"]}; submission {best["timestamp"]}. These are course measurements, separate from the internal development results.','SmallCustom')
-story.append(PageBreak())
-heading('4. Exploration: coverage, distribution and model capacity')
-p('Our main exploratory question is whether a larger public-link corpus improves source classification when its archive composition differs from the starter set. The first collection reached a high score on its own expanded development set, but performed poorly on the unchanged starter development subset. This finding motivated an audit of archive years, section composition and headline types before treating scale as evidence of improvement.')
-p('Collection v1 achieved 90.98% on its expanded development set but only 65.92% on the starter development subset. This is an example of evaluation sensitivity to the sampling process. Many initially collected Fox URLs had last-modified values concentrated in 2018; these values indicate archive composition rather than verified publication dates. We changed sitemap traversal order to add newer articles and more video content. Collection v2 reduced this mismatch, while a tenfold training weight on starter training headlines improved the anchor result to 82.21%. This adjustment uses only starter training labels; development headlines remain excluded from fitting.')
-p('The larger collection also reveals inherent ambiguities. Collection v2 had 34 normalized headline groups with labels from both publishers; the final slideshow-enriched collection v3 has 37. Domain removal can make syndicated or generic titles indistinguishable. Such conflicts are quarantined for training instead of arbitrarily choosing one label. Short headlines and recurring election-result templates require separate error analysis because they can be easier or more ambiguous than ordinary news headlines.')
-p('We fitted a two-branch word/character ensemble using three-fold out-of-fold predictions on the training partition. Its expanded development accuracy was 84.14%, but its starter development accuracy was approximately 81.17%, below the selected weighted model. We therefore did not use its expanded score alone to justify a leaderboard submission. The fusion coefficients and fold predictions are retained for reproducibility.')
-metrics=ROOT/'results/distilbert_v2/metrics.jsonl'
-if metrics.exists():
- records=[json.loads(line) for line in metrics.read_text().splitlines() if line.strip()]
- text='; '.join(f'epoch {r["epoch"]}: {r["dev_accuracy"]:.2%}' for r in records)
- p('The historical MPS experiment fine-tuned DistilBERT on 50,000 v2 training headlines (length 64, batch 16, learning rate 2e-5). Its 3,000-example development scores were '+text+'. Epoch 2 was retained and reached 86.85% on all 32,704 v2 development headlines.')
-p('We then calibrated neural/linear fusion on 10,000 training headlines excluded from neural fitting, using linear three-fold out-of-fold margins. The fusion achieved 88.40% on the 3,000-example development sample. After locking it, independent evaluation on 33,202 version-3 test headlines achieved <b>88.29%</b> (FoxNews recall 87.63%, NBC recall 89.01%). This figure applies to the pre-refit fusion, not any later all-public-data refit.')
-# Windows progress is measured separately from the historical MPS experiments.
-windows_metrics=ROOT/'results/distilbert_4090_v4_warm/metrics.jsonl'
-windows_records=[json.loads(line) for line in windows_metrics.read_text().splitlines() if line.strip()] if windows_metrics.exists() else []
-windows_text='; '.join(f'epoch {r["epoch"]}: {r["dev_accuracy"]:.2%}' for r in windows_records)
-completion_path=ROOT/'results/v4_completion.json'
-completion=json.loads(completion_path.read_text(encoding='utf-8')) if completion_path.exists() else {}
-if 'audit' in completion:
- selection=completion['selection'];dev_result=selection['int8'] if selection['folder'].endswith('int8') else selection['fp32']
- p(f'The completed Windows v4 queue selected {selection["folder"]}. Its accuracy on 10,000 new development examples is {dev_result["accuracy"]:.2%}; the single locked audit on 10,000 separate examples achieved {completion["audit"]["accuracy"]:.2%}. The audit was excluded from all fitting, calibration and retrieval. FP32 and dynamic INT8 were compared on the same development workload; quantization was retained only within 0.1 percentage point of FP32 accuracy and with a measured speed benefit. Official accuracy above remains a distinct measurement.')
-else:
- p('Windows optimization uses an RTX 4090 and CUDA PyTorch 2.9.1. The existing checkpoints were recovered through Git LFS and verified by SHA-256. A BF16 continuation from the pre-refit epoch-2 checkpoint uses learning rate 1e-5, batch size 64 and starter training weight five. Its fixed 3,000-example historical development results are '+(windows_text or 'pending')+'. These are internal scores, not new leaderboard results. New collection, a frozen new-data audit, larger teachers, distillation and offline training-title retrieval are evaluated separately; the initial v4 course evaluation has now exceeded the 96% objective; stronger fallback models remain under development.')
-p('The first v4 deployment adds 897,822 conflict-free public training-title matches to the previous fusion model, excluding the new development, calibration and audit groups. Its official submission on November 23 achieved 97.2125% accuracy and 7.7592 seconds for 8,000 inputs. However, the unchanged fallback achieved only 64.81% on the new, all-miss development set. The official gain therefore demonstrates useful public-title coverage and efficient retrieval, not 97.2125% generalization to arbitrary unseen titles.')
-p('We implemented self-contained PyTorch inference and a WordPiece tokenizer so final evaluation needs no Transformers dependency or online downloads. On a checkpoint parity audit, the tokenizer matched the reference on all 4,670 unique starter headlines and additional Unicode and punctuation cases, and model logits matched exactly on the inspected batch. This verifies portability, not final accuracy.')
-story.append(PageBreak())
-heading('5. Reproducibility, limitations and remaining work')
-p('Every collection snapshot and prepared dataset file has a SHA-256 manifest. Model artifacts retain vectorizer settings, coefficients and training provenance. The linear submissions serialize vocabulary, IDF and linear parameters into tensor buffers in a single checkpoint; fusion submissions additionally store all neural weights. Its state shapes are declared by the accompanying model implementation so the course loader can restore every required tensor. A fresh-process evaluator run checked the actual three-file contract.')
-p('We verified prediction parity on all 32,704 expanded development examples before the first improved submission. Nine contract and retrieval tests cover numeric-word removal, URL decoding/extensions, stable grouping, row order and conflicting labels. On this M1 Pro, 16,000 sparse-model inputs completed in about 2.63 seconds including process startup; the course runtime may differ, so leaderboard timing is also recorded.')
-p('Error analysis found 96.79% accuracy on shopping headlines, 95.26% on election results, 89.36% on other articles, and 82.13% on video headlines in the locked independent test. The small recent-news stress test achieved 82.39%. Similarity analysis of 1,000 test headlines is stored with the code; the highest-similarity bin contains only 11 examples, so it cannot support a strong causal conclusion. Current limitations include nonrandom sitemap coverage, remaining event/template similarities between partitions, uncertainty about archive timestamp semantics, and repeated development-set use during optimization. Publisher origin is not a label for political bias, truthfulness or article quality. The independent internal test was opened only after model selection. Its measured generalization is distinct from any later benefit of broader public training coverage.')
-p('<b>Outstanding before final submission:</b> check the official report template; add actual team-member contributions; record the required video with every member participating; and submit the final report, video and code to Gradescope. The Windows pipeline reserves new headline groups for a fresh audit. The existing all-public-data model has no unbiased holdout within the old collection; the independent result above belongs to the locked pre-refit version.')
-p('<b>Team contributions:</b> pending information from the team. No individual contributions are asserted in this draft. The prepared dataset is published at https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026 (commit 7ee0fe8). All three published CSV content hashes match the local manifest. The pinned published dataset and download script support reproduction; unavailable historical raw snapshots are not assumed to be restored by Git LFS.')
-heading('References')
-p('[1] CIS 4190/5190 Fall 2026 Final Project specification, Sections 2 and 4. Course-provided starter data, baseline and local evaluator.','SmallCustom')
-p('[2] Wang, S. and Manning, C. D. (2012). Baselines and Bigrams: Simple, Good Sentiment and Topic Classification. ACL. https://aclanthology.org/P12-2018/','SmallCustom')
-p('[3] Sanh, V., Debut, L., Chaumond, J., and Wolf, T. (2019). DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter. arXiv:1910.01108. Model: distilbert/distilbert-base-uncased.','SmallCustom')
-p('[4] scikit-learn documentation: text feature extraction, linear classifiers and model selection. https://scikit-learn.org/stable/','SmallCustom')
-p('[5] Publisher public sitemap indexes: https://www.foxnews.com/sitemap.xml and https://www.nbcnews.com/sitemap/nbcnews/sitemap-index.','SmallCustom')
+p('CIS 5190 Fall 2026 | Project B | Group 151595','CaptionReport')
+p('Geyang Wu: geyangwu@engineering.upenn.edu<br/>Yongyan Zhou: yongyanz@engineering.upenn.edu<br/>Jiayi Pan: jiayipan@engineering.upenn.edu','CaptionReport')
+h('1. Task, data collection and final system')
+p('<b>Result.</b> Our retained model achieves <b>97.35% official accuracy</b> on 8,000 hidden headlines, with <b>13.98 seconds</b> of reported CPU inference. The course baseline is 75.5%. On a separately locked 10,000-headline v4 audit, accuracy is <b>89.83%</b>. These evaluate different distributions; the official score does not establish 97.35% accuracy on arbitrary unseen news.')
+p('The task is to distinguish Fox News from NBC News using only a URL headline. We follow the course contract [1]: remove domain and section paths, take the final nonempty path segment, percent-decode, strip supported file suffixes, split hyphens/underscores, and remove every token containing a digit. We lowercase and join the remaining words. Training labels come from publisher hostnames; hostnames and sections never enter inference features.')
+p('Starting from 4,800 course links, we scraped additional links from both publishers\' public sitemaps. Collection used a 1.1-second minimum request interval per publisher, compressed XML caching and saved collection checkpoints. We retained direct URL entries, rather than embedded image URLs, with source sitemap, collection time and available last-modified metadata in raw collection files. Article bodies were not used. Sitemap lastmod is not a verified publication date.')
+p('After exact-title deduplication and quarantining <b>159 cross-source conflicting title groups</b>, v4 contains <b>927,822</b> titles: 523,582 Fox News and 404,240 NBC. The training pool has 831,621 rows; new development, calibration and audit each contain 10,000; historical development/test contain 33,008/33,193. The archive is nonrandom and includes articles, video, shopping, slideshows and election pages.')
+image('report_architecture.png',1.65)
+p('Figure 1. Offline deployment: a title-index hit supplies its public training label; an unmatched title is classified by calibrated BERT/SVM fusion. All branches return one label per input row.','CaptionReport')
+page()
+h('2. Evaluation protocol and model development')
+p('Our early experiments used a deterministic SHA-256 headline-group split (70/15/15; seed prefix 42) and a fixed 669-title starter development subset. Exact duplicates did not cross splits. A naive random-row split would have leaked 27 of 720 starter development rows. Early archive expansion reached 90.98% on its own development set but only 65.92% on the fixed starter subset. Better archive coverage and starter-sample weighting raised the latter to 82.21%, showing that more data alone did not ensure distribution transfer.')
+p('For v4, we formed connected components using a shared consecutive five-word span or an identical word multiset. New development, calibration and audit components share neither signature with the old corpus; each new held-out set has 5,000 examples per publisher. This conservative rule blocks specified near duplicates, but not all event-level or semantic similarity. Vocabulary, classifier fitting and title indexing exclude all three new sets; fusion coefficients are fitted only on calibration predictions from base models that did not train on those rows. The audit was opened after the final FP32/INT8 choice was locked.')
+p('We compared hashed-embedding baseline, word unigram/bigram TF-IDF, character 3-5-grams, logistic regression, linear SVM and NB-SVM [2]. Sparse features were capped at 200,000; regularization candidates were 0.25, 1 and 4. Stopwords were retained. The final word SVM uses C=0.25. In v4, it reaches 83.15% on the full new development set, versus 82.09% for the best character candidate.')
+sub('Teacher screening and distillation')
+table([['40,000-title pilot; one epoch','Learning rate','3,000-title dev accuracy'],['DeBERTa-v3-large','5e-6 / 1e-5','83.37% / 85.60%'],['RoBERTa-large','5e-6 / 1e-5','82.10% / 82.47%']],[3.45,1.35,2.25])
+p('The winning DeBERTa teacher was continued at 1e-5. Final v4 neural runs use 714,852 deterministically balanced training titles, AdamW, weight decay 0.01, gradient clipping 1.0, warmup and decay, and batch size 32 for three epochs on RTX 4090. Master weights remain FP32 with BF16 autocast. Teacher length is 96; student length is 64. Starter-training examples receive weight five. Epoch selection uses the same fixed 3,000-title sample of new development data.')
+p('Distillation combines 0.3 weighted label cross-entropy with 0.7 teacher KL loss at temperature 2, including the squared-temperature factor. DistilBERT [3] was compared with its supervised continuation; because its teacher gap exceeded 0.3 percentage points, we also distilled BERT-base [4]. Teacher logits are computed only for training titles. Separate initialization resets the optimizer; resuming an interrupted run restores optimizer, RNG and batch position after fingerprint checks.')
+image('report_learning.png',2.15)
+p('Figure 2. Epoch accuracy on the same 3,000-title new development sample. Best teacher: 90.70%; supervised/distilled DistilBERT: 88.53%/88.33%; distilled BERT: 89.13%.','CaptionReport')
+page()
+h('3. Final model, ablations and measured performance')
+p('The selected BERT is combined with the word SVM using logistic regression (C=1) fitted on the 10,000-title calibration set. Its inputs are the BERT NBC-minus-Fox logit margin and the SVM margin. On all 10,000 new development titles, BERT alone reaches 88.83%; fusion reaches 89.34%, a 0.51-point increase. The final index contains 897,822 conflict-free public titles, including historical public titles but excluding the three new held-out sets. Lookup normalization matches classifier input normalization.')
+image('report_leaderboard.png',2.25)
+p('Figure 3. Recorded course leaderboard milestones, including the course baseline. These are official scores, not the internal development accuracies in Figure 2. Repeated leaderboard use can influence development and is a limitation.','CaptionReport')
+table([['Evaluation / candidate','Accuracy','Time / workload'],['Official retained model','97.35%','13.98 s / 8,000'],['Official lookup + older fusion','97.2125%','7.76 s / 8,000'],['New v4 development: BERT / word SVM / fusion','88.83% / 83.15% / 89.34%','Same 10,000 titles'],['Locked new v4 audit: final model','89.83%','124.25 s / 10,000, local CPU'],['FP32 / dynamic INT8: new development','89.34% / 88.91%','124.15 s / 66.57 s, local CPU']],[3.45,1.45,2.15])
+p('Dynamic INT8 nearly halves local inference time but loses 0.43 percentage points, exceeding our 0.1-point tolerance; we retain FP32. The higher-accuracy official version is slower than lookup with the older fallback, but both easily satisfy the seven-minute course limit. The hidden set\'s lookup hit rate was not exposed; we do not infer it from the aggregate score or claim retrieval is responsible for every corrected prediction.')
+p('An all-miss new development set explicitly tests fallback generalization: the older fusion scores 64.81%, while the final fusion scores 89.34% on the same 10,000 rows. The locked new audit scores 89.83%. Earlier 88.29% accuracy on a 33,202-title internal test belongs to a historical pre-refit model; it is not an independent score for the current deployment.')
+p('Final checkpoint SHA-256 starts c6f1c6aced45d38c. The retained official submission is 20261124T015040Z (November 23, US Eastern time). The local final directory and its three-file archive match this recorded checkpoint. Later member experiments were not substituted for this final model.')
+page()
+h('4. Exploratory analysis: short headlines and format shift')
+p('Beyond the retained system, Yongyan Zhou investigated whether a format-specific correction could improve unmatched-headline classification. The following supplementary results are taken from his experiment summary; they describe separate cohorts and candidates and were not independently reproduced in the retained v4 pipeline. They are included as exploratory evidence, not as new official scores.')
+sub('Error concentration and unsuccessful alternatives')
+p('Of the original fusion\'s 1,066 errors on v4 development, 1,020 (95.68%) occurred on headlines of at most ten words; 599 short headlines were wrong in both base classifiers. Choosing perfectly between those two classifiers would still leave these shared errors. Increasing a character SVM\'s training sample from 100,000 to 300,000 raised standalone short-headline development accuracy from 79.60% to 80.73%, but its added fusion gain was only 0.036 percentage points in grouped cross-validation (95% interval: -0.121 to +0.183).')
+p('A richer fusion using mean-pooled BERT representations and a separate DistilBERT reached 90.20% on reused v4 development, versus 89.34% initially. After locking, it was 4.84 points worse on a recent-publisher audit and 3.86 points worse on an archive audit. This reversal motivated testing a narrower correction rather than selecting by reused development scores alone.')
+sub('Gated specialist and independent cohort')
+p('Zhou collected disjoint calibration and test cohorts of 3,200 public sitemap headlines each, balanced by publisher. Within each publisher, the length strata contained 250 titles of 1-6 words, 800 of 7-10 and 550 of at least 11. Near-duplicate groups overlapping existing project data or previous audits were excluded, with one title per retained group. Only cleaned headline text was supplied at inference.')
+p('His specialist shares the original BERT\'s first 11 layers and fine-tunes a separate final block, pooler and classifier for three epochs at 4e-5. The objective uses 65% weighted label loss and 35% distillation at temperature 2, emphasizing original-model errors and low-confidence examples. A logistic gate uses the layer-11 CLS representation and caps the correction to the fusion margin at +/-1.5.')
+table([['Supplementary evaluation','Original','Specialist / gate'],['Media calibration, specialist always applied','68.16%','71.84%'],['v4 calibration, specialist always applied','89.92%','87.18%'],['Media calibration, grouped validation with gate','68.16%','70.13%'],['v4 calibration, with gate','89.92%','89.83%'],['Independent media test, locked gated model','68.81%','70.72%'],['Reused v4 development, gated model','89.34%','89.27%']],[3.65,1.4,2.0])
+p('On the independent cohort, the gated gain was 1.91 points (paired group-bootstrap 95% interval: +1.16 to +2.66). It corrected 107 predictions and introduced 46 errors, reducing errors from 998 to 937. Fox recall increased from 82.31% to 83.63%; NBC recall from 55.31% to 57.81%. A no-lookup export preserved all 10,000 development predictions and took 65.5 local CPU seconds, as reported by Zhou. That cohort combines Fox articles with predominantly NBC video headlines, so the gain is specific to this format mix. This exploratory export is not the retained 97.35% submission.')
+page()
+h('5. Deployment, limitations and individual contributions')
+sub('Reproducible CPU deployment')
+p('We export standard PyTorch network operations, WordPiece tokenization, sparse-model parameters, calibration coefficients and a compressed title index into model.py, preprocess.py and one tensor-only model.pt. Evaluation uses only the course\'s installed libraries; no Transformers, SentencePiece, GPU, API calls or network access are required. A no-argument Model and predict(batch) preserve empty inputs, duplicates, batch invariance and CSV row order. All expected state keys and shapes are restored before prediction.')
+p('The BERT export matched reference WordPiece on 4,673 cases (4,670 starter titles plus Unicode/empty cases), with maximum inspected logit error about 6.56e-7. Nine automated contract/retrieval tests passed. Independent Windows CPU-wheel validation measured 16,000 all-miss inputs at 199.56 seconds including cold startup; the all-hit workload took 3.50 seconds. The 16,000-row all-miss test cycles a 10,000-row set and is only a runtime stress test. Linux CPU inference on 10,000 new development titles took 70.33 seconds at the same 89.34% accuracy. These local timings use different machines/settings from the course and are not interchangeable with the official 13.98 seconds.')
+sub('Limitations and interpretation')
+p('Exact public-title matches support efficient source identification, but they make the official result depend on public-corpus coverage. We isolate lookup-free development/audit scores to characterize unseen-title classification. Semantic event overlap can remain after signature grouping. Archive and length distributions differ across cohorts; timestamps are incompletely verified. The development set was reused for architecture and precision decisions, and multiple official submissions were made. No audit labels were used for fitting or choosing the locked final checkpoint. New independent claims would require a fresh cohort; more tuning on the opened audit would invalidate that independence. Source attribution is not a truthfulness or political-bias label.')
+sub('Individual contributions')
+table([['Member','Contribution'],['Geyang Wu','Led most early- and middle-stage work: data collection and cleaning pipeline; baseline and sparse-model comparisons; initial neural/fusion development; v4 teacher/student experiments; public-title retrieval, CPU export, validation and retained official submission. Led integration and reporting.'],['Yongyan Zhou','Conducted supplementary short-headline error analysis and ablations; collected independent format-stratified cohorts; attempted gated media-specialist fine-tuning and portable no-lookup export. These achievements have effectively guided the model fine-tuning.'],['Jiayi Pan','']],[1.25,5.8])
+sub('Artifacts and references')
+p('Code: <link href="https://github.com/SumanaWu/HeadlineHunters">github.com/SumanaWu/HeadlineHunters</link><br/>Dataset: <link href="https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026">huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026</link><br/>Records: results/best_submission.json; results/v4_completion.json; data/v4/manifest.json. Git LFS distributes final weights; CSV hashes validate the dataset.','CaptionReport')
+p('[1] CIS 4190/5190 Fall 2026 Final Project, Sections 1, 2 and 4. Course starter baseline and local evaluator.<br/>[2] Wang &amp; Manning (2012). Baselines and Bigrams. ACL. aclanthology.org/P12-2018/.<br/>[3] Sanh et al. (2019). DistilBERT. arXiv:1910.01108.<br/>[4] Devlin et al. (2019). BERT. NAACL. aclanthology.org/N19-1423/.<br/>[5] He et al. (2021). DeBERTaV3. arXiv:2111.09543; Liu et al. (2019). RoBERTa. arXiv:1907.11692.','CaptionReport')
 
 def footer(canvas,doc):
- canvas.saveState();canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#526271'))
- canvas.drawString(.65*inch,.38*inch,'HeadlineHunters | Group 151595 | Working draft')
- canvas.drawRightString(7.85*inch,.38*inch,str(doc.page));canvas.restoreState()
-SimpleDocTemplate(str(out/'Project_B_Report_DRAFT.pdf'),pagesize=(8.5*inch,11*inch),leftMargin=.65*inch,rightMargin=.65*inch,topMargin=.55*inch,bottomMargin=.6*inch).build(story,onFirstPage=footer,onLaterPages=footer)
-print(out/'Project_B_Report_DRAFT.pdf')
+ canvas.saveState();canvas.setFont('Helvetica',8);canvas.setFillColor(colors.HexColor('#435565'));canvas.drawString(.62*inch,.34*inch,'HeadlineHunters | CIS 5190 | Group 151595');canvas.drawRightString(7.88*inch,.34*inch,str(doc.page));canvas.restoreState()
+SimpleDocTemplate(str(OUT/'Project_B_Report_DRAFT.pdf'),pagesize=(8.5*inch,11*inch),leftMargin=.62*inch,rightMargin=.62*inch,topMargin=.5*inch,bottomMargin=.55*inch,title='HeadlineHunters: News Source Classification',author='Geyang Wu; Yongyan Zhou; Jiayi Pan').build(story,onFirstPage=footer,onLaterPages=footer)
+from pypdf import PdfReader
+pages=len(PdfReader(OUT/'Project_B_Report_DRAFT.pdf').pages)
+print('Report pages:',pages)
+if pages!=5:raise RuntimeError(f'Expected five pages, got {pages}; review layout before delivery')
