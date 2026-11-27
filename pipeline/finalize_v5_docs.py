@@ -33,11 +33,6 @@ def main():
     rows = '\n'.join(f'| {names[key(row)]} | {row["Accuracy"]*100:.4f}% | {row["Total infer (s)"]:.2f} 秒 |'
                      for row in sorted(history,key=lambda r:(-r['Accuracy'],r['Total infer (s)'])))
     cpu_threads=loaded('v5_cpu_threads.json')
-    gains=cpu_threads.get('confirmation',{}).get('gain',{})
-    cpu_summary = (f'本机测试采用 **{cpu_threads["selected_threads_for_local_tests"]} 线程**。相对 4 线程，'
-                   f'8,000 条全未命中和 90% 命中分别快 **{gains["all_miss_8000"]*100:.1f}%** 和 '
-                   f'**{gains["90pct_hit_8000"]*100:.1f}%**，逐行预测一致。'
-                   if gains and cpu_threads['selected_threads_for_local_tests'] != 4 else '')
     summary = f'''## 当前成果
 
 {best_name}在课程固定的 **8,000 条**隐藏评测上取得 **{best["Accuracy"]*100:.4f}% accuracy／{best["Total infer (s)"]:.2f} 秒**。课程基线为 **75.50%**。{gate}已提交的 v5 模型均通过 CPU 验收，满足 PyTorch 2.9.1 和七分钟时限。
@@ -49,9 +44,7 @@ def main():
 {rows}
 {historic}
 
-这轮将公开标题索引从 **897,822** 扩至 **1,241,173** 条，B 批再扩至 **1,438,545** 条。v5 综合候选在 10,000 条独立审计上从 v4 的 **70.98%** 提升到 **82.15%**。该审计以 Fox 文章和 NBC 视频为主。课程正式成绩及本地验收见 [官方结果](results/v5_official.json) 和 [执行状态](results/v5_progress.json)。
-
-{cpu_summary}
+v5 综合候选在 10,000 条独立审计上从 v4 的 **70.98%** 提升到 **82.15%**。该审计以 Fox 文章和 NBC 视频为主。课程正式成绩及本地验收见 [官方结果](results/v5_official.json) 和 [执行状态](results/v5_progress.json)。
 
 '''
     path = ROOT/'README.md'
