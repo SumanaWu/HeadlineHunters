@@ -1,0 +1,2 @@
+{"epoch": 0.5, "dev_accuracy": 0.7613, "dev_rows": 10000, "train_rows": 100000, "device": "cuda", "step": 781, "full_refit": false, "dev_recall": {"FoxNews": 0.794, "NBC": 0.7286}}
+{"epoch": 1, "dev_accuracy": 0.776, "dev_rows": 10000, "train_rows": 100000, "device": "cuda", "step": 1563, "full_refit": false, "dev_recall": {"FoxNews": 0.7896, "NBC": 0.7624}}

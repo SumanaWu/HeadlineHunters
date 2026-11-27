@@ -1,0 +1,16 @@
+{
+  "dataset": {
+    "status": "complete",
+    "started_at": "2026-11-27T01:00:14+00:00",
+    "result": {
+      "path": "output/dataset_v5",
+      "files": {
+        "train.csv": "e512c9e96460fcadab164bf6c88a1d5819217afc24570bdf499d2b966b118f76",
+        "dev.csv": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+        "calibration.csv": "05a1b7453e47e02199edb686af23a47cb878de880985c0c6f554b4b29024375d",
+        "audit.csv": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355"
+      }
+    },
+    "ended_at": "2026-11-27T01:00:15+00:00"
+  }
+}

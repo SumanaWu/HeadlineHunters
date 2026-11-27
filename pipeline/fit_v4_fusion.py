@@ -9,12 +9,12 @@ from sklearn.metrics import accuracy_score
 from threadpoolctl import threadpool_limits
 
 ROOT=Path(__file__).resolve().parents[1]
-def read(name):
-    with (ROOT/'data/v4'/f'{name}.csv').open(encoding='utf-8',newline='') as f:rs=list(csv.DictReader(f))
+def read(name, data):
+    with (data/f'{name}.csv').open(encoding='utf-8',newline='') as f:rs=list(csv.DictReader(f))
     return [r['text'].replace('-',' ') for r in rs],np.array([int(r['label']=='NBC') for r in rs])
-def run(neural):
-    train,y=read('train');dev,yd=read('dev');cal,yc=read('calibration')
-    out=ROOT/'results/v4_fusion';out.mkdir(parents=True,exist_ok=True)
+def run(neural, data=ROOT/'data/v4', out=ROOT/'results/v4_fusion'):
+    train,y=read('train',data);dev,yd=read('dev',data);cal,yc=read('calibration',data)
+    out.mkdir(parents=True,exist_ok=True)
     best=None;records=[]
     with threadpool_limits(limits=6):
         for feature in ('word','char'):
@@ -39,8 +39,11 @@ def run(neural):
     meta=LogisticRegression(C=1,random_state=42).fit(features(cal),yc)
     fd=features(dev)
     result={'rows':len(dev),'neural_accuracy':float(accuracy_score(yd,fd[:,0]>0)),'linear_accuracy':float(accuracy_score(yd,fd[:,1]>0)),'fusion_accuracy':float(accuracy_score(yd,meta.predict(fd)))}
-    artifact={'linear':best,'meta':meta,'results':{'new_dev':result},'refit':{'calibration':'10,000 new-group rows excluded from all base training','data_manifest':'data/v4/manifest.json'}}
+    artifact={'linear':best,'meta':meta,'results':{'new_dev':result},'refit':{'calibration_rows':len(cal),'data_manifest':(data/'manifest.json').as_posix()}}
     joblib.dump(artifact,out/'fusion.joblib');(out/'metrics.json').write_text(json.dumps({'linear':records,'results':result,'coef':meta.coef_.tolist(),'intercept':meta.intercept_.tolist()},indent=2),encoding='utf-8')
     print(result,flush=True)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('neural');run(p.parse_args().neural)
+    p=argparse.ArgumentParser();p.add_argument('neural')
+    p.add_argument('--data',type=Path,default=ROOT/'data/v4')
+    p.add_argument('--output',type=Path,default=ROOT/'results/v4_fusion')
+    args=p.parse_args();run(args.neural,args.data,args.output)

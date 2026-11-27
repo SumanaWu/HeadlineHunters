@@ -1,0 +1,73 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.9.1+cpu",
+  "threads": 12,
+  "package": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\submission\\v5_batch_b_coverage",
+  "files": {
+    "model.py": {
+      "sha256": "5b1c3866073fd14747749bfc0feda9ed71c34ebb620cc48d1dc99410a9528e45",
+      "size_bytes": 11059
+    },
+    "preprocess.py": {
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "size_bytes": 769
+    },
+    "model.pt": {
+      "sha256": "c107dfdea0ff00085c443907fc94b8f2881ea515722d079ad63c2d7c7adb6719",
+      "size_bytes": 475726831
+    }
+  },
+  "groups": {
+    "all_hit_2048": {
+      "trials": [
+        {
+          "rows": 2048,
+          "hits": 2048,
+          "prediction_sha256": "4df2674775e1d19d2c4c1a8c565de5cfdcfc219d01bd14500a96296af324f12a",
+          "inference_s": 0.9885886999945797,
+          "avg_ms": 0.48270932616922835,
+          "peak_ram_bytes": 1715187712,
+          "accuracy": 1.0,
+          "cold_s": 5.467971999998554
+        }
+      ],
+      "median_cold_s": 5.467971999998554,
+      "worst_cold_s": 5.467971999998554,
+      "median_inference_s": 0.9885886999945797
+    },
+    "all_miss_2048": {
+      "trials": [
+        {
+          "rows": 2048,
+          "hits": 0,
+          "prediction_sha256": "c854458d0b2a2a68e33e23ff274f2a54c3ec2a57dea159679585c446fece5fe3",
+          "inference_s": 12.246675899990805,
+          "avg_ms": 5.979822216792385,
+          "peak_ram_bytes": 1716350976,
+          "accuracy": 0.78564453125,
+          "cold_s": 14.86566909999965
+        }
+      ],
+      "median_cold_s": 14.86566909999965,
+      "worst_cold_s": 14.86566909999965,
+      "median_inference_s": 12.246675899990805
+    },
+    "90pct_hit_2048": {
+      "trials": [
+        {
+          "rows": 2048,
+          "hits": 1843,
+          "prediction_sha256": "17ceca1e8c0a31033246f54b2beeddbb7dcdeba99eb9d73935ad16d9188d016a",
+          "inference_s": 2.5188530999985232,
+          "avg_ms": 1.229908740233654,
+          "peak_ram_bytes": 1715564544,
+          "accuracy": 0.97265625,
+          "cold_s": 4.932636300000013
+        }
+      ],
+      "median_cold_s": 4.932636300000013,
+      "worst_cold_s": 4.932636300000013,
+      "median_inference_s": 2.5188530999985232
+    }
+  }
+}

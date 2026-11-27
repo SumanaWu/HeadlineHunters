@@ -37,6 +37,9 @@ tmp/
 data/v4/*
 !data/v4/manifest.json
 output/dataset_v4/
+output/dataset_v5/*
+!output/dataset_v5/README.md
+!output/dataset_v5/manifest.json
 
 # Share the final student checkpoint and fitted fusion through Git LFS
 !results/v4_bert_student/best.pt
@@ -53,3 +56,11 @@ submission/v4_candidate_int8/
 submission/v4_fusion/
 submission/v4_student/
 submission/verified_895/
+submission/v5*/
+!submission/v5_release/
+submission/v5_release/*
+!submission/v5_release/model.py
+!submission/v5_release/preprocess.py
+!submission/v5_release/model.pt
+!submission/v5_release/provenance.json
+results/v5_smoke/

@@ -1,0 +1,78 @@
+{
+  "20261127T005708Z": {
+    "timestamp": "20261127T005708Z",
+    "candidate": "submission\\v5_combined_package",
+    "submission_record": "submission_1795741021.json",
+    "sha256": {
+      "model.pt": "8fbc70b0c0c0170deb4427c49ffe9093c2b0c29024be5a845c2c80e6e799e484",
+      "model.py": "47ca7f00bf8dea318b1e170d11fbd2892101b8aa6835c79fd6dc214eb96633f3",
+      "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+    },
+    "status": "complete",
+    "Alias": "HeadlineHunters",
+    "Dataset": "url_val16k",
+    "Accuracy": 0.98325,
+    "Avg infer (ms)": 1.2372963585658,
+    "Total infer (s)": 9.8983708685264,
+    "target_met": false,
+    "checked_at": "2026-11-27T00:58:56+00:00",
+    "target_accuracy_minimum": 0.9988
+  },
+  "20261127T005958Z": {
+    "timestamp": "20261127T005958Z",
+    "candidate": "submission\\v5_coverage_package",
+    "submission_record": "submission_1795741192.json",
+    "sha256": {
+      "model.pt": "2777f8a440bfe460798c1cc31a8955d5c251470ef5255feda34b09bfcbc12355",
+      "model.py": "28ebbff601b96f71d6cf639084a3ba66981ea57d4981db9d29123d16c0dd70ce",
+      "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+    },
+    "status": "complete",
+    "checked_at": "2026-11-27T01:01:04+00:00",
+    "Alias": "HeadlineHunters",
+    "Dataset": "url_val16k",
+    "Accuracy": 0.984875,
+    "Avg infer (ms)": 1.2283289206970949,
+    "Total infer (s)": 9.826631365576759,
+    "target_met": false,
+    "target_accuracy_minimum": 0.9988
+  },
+  "20261127T024935Z": {
+    "timestamp": "20261127T024935Z",
+    "candidate": "submission\\v5_batch_b_coverage",
+    "submission_record": "submission_1795747771.json",
+    "sha256": {
+      "model.pt": "c107dfdea0ff00085c443907fc94b8f2881ea515722d079ad63c2d7c7adb6719",
+      "model.py": "5b1c3866073fd14747749bfc0feda9ed71c34ebb620cc48d1dc99410a9528e45",
+      "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+    },
+    "status": "complete",
+    "checked_at": "2026-11-27T02:50:40+00:00",
+    "Alias": "HeadlineHunters",
+    "Dataset": "url_val16k",
+    "Accuracy": 0.984875,
+    "Avg infer (ms)": 1.2788441364245955,
+    "Total infer (s)": 10.230753091396764,
+    "target_met": false,
+    "target_accuracy_minimum": 0.9988
+  },
+  "20261127T035814Z": {
+    "timestamp": "20261127T035814Z",
+    "candidate": "submission\\v5_profiles\\compact",
+    "submission_record": "submission_1795751889.json",
+    "sha256": {
+      "model.pt": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+      "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+    },
+    "status": "complete",
+    "checked_at": "2026-11-27T03:59:29+00:00",
+    "Alias": "HeadlineHunters",
+    "Dataset": "url_val16k",
+    "Accuracy": 0.984875,
+    "Avg infer (ms)": 1.1300736341217998,
+    "Total infer (s)": 9.040589072974399,
+    "target_met": false,
+    "target_accuracy_minimum": 0.9988
+  }
+}

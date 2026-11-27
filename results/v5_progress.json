@@ -1,0 +1,5536 @@
+{
+  "goal": {
+    "official_accuracy_minimum": 0.9988,
+    "accuracy_priority": true,
+    "official_submission": "authorized",
+    "cpu_limit_s": 420,
+    "speed_priority": "fastest_among_equal_accuracy",
+    "local_accuracy_comparison_margin": 0.002,
+    "performance_quality_max_accuracy_drop": 0,
+    "gpu_vram_limit_gib": 22,
+    "cpu_thread_screen": [
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "initial_gpu_budget_hours": 72
+  },
+  "created_at": "2026-11-26T20:44:18+00:00",
+  "stages": {
+    "archive_v4": {
+      "status": "complete",
+      "started_at": "2026-11-26T20:44:18+00:00",
+      "ended_at": "2026-11-26T20:44:19+00:00",
+      "result": {
+        "path": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\submission\\submitted_versions\\v4_20261124T015040Z",
+        "sha256": {
+          "model.pt": "c6f1c6aced45d38c8dd4208b3acb0ced68d6c5001174ff4d3d2a1255e857a753",
+          "model.py": "2ca2701cbc7aba81b803a8ff9876e83c190151161dafe06b44ecb608f3065742",
+          "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+        }
+      }
+    },
+    "collect_a": {
+      "status": "complete",
+      "started_at": "2026-11-26T20:44:19+00:00",
+      "ended_at": "2026-11-26T20:47:35+00:00",
+      "result": {
+        "FoxNews": {
+          "outlet": "FoxNews",
+          "raw_rows": 304996,
+          "unique_titles": 270641,
+          "visited": 219,
+          "pending": 269,
+          "unique_target": 270000,
+          "failures": []
+        },
+        "NBC": {
+          "outlet": "NBC",
+          "raw_rows": 182104,
+          "unique_titles": 131816,
+          "visited": 673,
+          "pending": 0,
+          "unique_target": 180000,
+          "failures": []
+        }
+      }
+    },
+    "freeze_a": {
+      "status": "complete",
+      "started_at": "2026-11-26T20:47:35+00:00",
+      "ended_at": "2026-11-26T20:48:01+00:00",
+      "result": {
+        "files": {
+          "audit.csv": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+          "calibration.csv": "05a1b7453e47e02199edb686af23a47cb878de880985c0c6f554b4b29024375d",
+          "dev.csv": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+          "historical_dev.csv": "4921e58541635b303cce479d3e8d559a97651f1abb780d18013296d4f169d1f6",
+          "historical_test.csv": "143e31a16f215affb32b6553fbc6d0fad7dad4e549d35ee1f31528e9ed95f0f4",
+          "index.csv": "8dd399c15a0caeeec6409e00ac3c7f557e7efb1a0412b85c36c50e62b4414df9",
+          "quarantine.csv": "1e2e8e75439b2eb028efb30cdf52732fd2414b641bec75d207a4bca832f73537",
+          "train.csv": "e512c9e96460fcadab164bf6c88a1d5819217afc24570bdf499d2b966b118f76"
+        },
+        "counts": {
+          "train": 1174976,
+          "audit": 10000,
+          "calibration": 10000,
+          "dev": 10000,
+          "quarantine": 5146,
+          "historical_dev": 33007,
+          "historical_test": 33190,
+          "index": 1241173
+        },
+        "deduplication": {
+          "duplicate": 191145
+        },
+        "new_unique_by_publisher": {
+          "FoxNews": 249062,
+          "NBC": 129524
+        },
+        "new_unique_by_sitemap_type": {
+          "FoxNews:articles": 249062,
+          "NBC:sitemap-2023-09-video.xml": 1004,
+          "NBC:sitemap-2018-04-video.xml": 695,
+          "NBC:sitemap-2010-08-video.xml": 1,
+          "NBC:sitemap-2017-03-video.xml": 595,
+          "NBC:sitemap-2012-08-video.xml": 785,
+          "NBC:sitemap-2023-05-video.xml": 1023,
+          "NBC:sitemap-2022-05-video.xml": 1111,
+          "NBC:sitemap-2020-12-video.xml": 722,
+          "NBC:sitemap-2020-09-video.xml": 758,
+          "NBC:sitemap-2022-09-video.xml": 1060,
+          "NBC:sitemap-2017-12-video.xml": 606,
+          "NBC:sitemap-2012-03-video.xml": 782,
+          "NBC:sitemap-2011-11-video.xml": 611,
+          "NBC:sitemap-2021-11-video.xml": 895,
+          "NBC:sitemap-2019-05-video.xml": 755,
+          "NBC:sitemap-2015-02-video.xml": 786,
+          "NBC:sitemap-2010-09-video.xml": 1,
+          "NBC:sitemap-2018-06-video.xml": 650,
+          "NBC:sitemap-2018-12-video.xml": 642,
+          "NBC:sitemap-2016-09-video.xml": 640,
+          "NBC:sitemap-2019-12-video.xml": 1203,
+          "NBC:sitemap-2013-03-video.xml": 1260,
+          "NBC:sitemap-2013-09-video.xml": 1129,
+          "NBC:sitemap-2019-08-video.xml": 1187,
+          "NBC:sitemap-2018-11-video.xml": 739,
+          "NBC:sitemap-2022-01-video.xml": 1025,
+          "NBC:sitemap-2018-07-video.xml": 658,
+          "NBC:sitemap-2019-02-video.xml": 681,
+          "NBC:sitemap-2016-10-video.xml": 699,
+          "NBC:sitemap-2011-05-video.xml": 241,
+          "NBC:sitemap-2015-03-video.xml": 942,
+          "NBC:sitemap-2017-04-video.xml": 542,
+          "NBC:sitemap-2019-07-video.xml": 1154,
+          "NBC:sitemap-2015-05-video.xml": 1013,
+          "NBC:sitemap-2021-08-video.xml": 917,
+          "NBC:sitemap-2014-07-video.xml": 830,
+          "NBC:sitemap-2023-04-video.xml": 1029,
+          "NBC:sitemap-2021-12-video.xml": 913,
+          "NBC:sitemap-2015-08-video.xml": 960,
+          "NBC:sitemap-2016-02-video.xml": 979,
+          "NBC:sitemap-2023-10-video.xml": 1162,
+          "NBC:sitemap-2017-06-video.xml": 633,
+          "NBC:sitemap-2022-11-video.xml": 1048,
+          "NBC:sitemap-2022-06-video.xml": 1149,
+          "NBC:sitemap-2015-12-video.xml": 873,
+          "NBC:sitemap-2013-04-video.xml": 1247,
+          "NBC:sitemap-2022-02-video.xml": 944,
+          "NBC:sitemap-2018-03-video.xml": 698,
+          "NBC:sitemap-2011-02-video.xml": 6,
+          "NBC:sitemap-curations": 473,
+          "NBC:sitemap-2023-11-video.xml": 890,
+          "NBC:sitemap-2015-07-video.xml": 989,
+          "NBC:sitemap-2011-10-video.xml": 657,
+          "NBC:sitemap-2011-09-video.xml": 564,
+          "NBC:sitemap-2012-01-video.xml": 610,
+          "NBC:sitemap-2019-11-video.xml": 1243,
+          "NBC:sitemap-2021-05-video.xml": 852,
+          "NBC:sitemap-2019-01-video.xml": 717,
+          "NBC:sitemap-2017-05-video.xml": 521,
+          "NBC:sitemap-2018-08-video.xml": 653,
+          "NBC:sitemap-2022-07-video.xml": 1042,
+          "NBC:sitemap-2015-04-video.xml": 1009,
+          "NBC:sitemap-2023-01-video.xml": 983,
+          "NBC:sitemap-2016-08-video.xml": 574,
+          "NBC:sitemap-2017-10-video.xml": 567,
+          "NBC:sitemap-2015-09-video.xml": 972,
+          "NBC:sitemap-2011-12-video.xml": 670,
+          "NBC:sitemap-2022-03-video.xml": 1183,
+          "NBC:sitemap-2018-10-video.xml": 772,
+          "NBC:sitemap-2012-09-video.xml": 751,
+          "NBC:sitemap-2020-04-video.xml": 910,
+          "NBC:sitemap-2010-06-video.xml": 1,
+          "NBC:sitemap-2012-02-video.xml": 584,
+          "NBC:sitemap-2020-01-video.xml": 1244,
+          "NBC:sitemap-2014-08-video.xml": 891,
+          "NBC:sitemap-2014-02-video.xml": 665,
+          "NBC:sitemap-2012-04-video.xml": 857,
+          "NBC:sitemap-2015-10-video.xml": 1036,
+          "NBC:sitemap-2012-11-video.xml": 814,
+          "NBC:sitemap-2014-09-video.xml": 929,
+          "NBC:sitemap-2012-07-video.xml": 729,
+          "NBC:sitemap-2013-07-video.xml": 1100,
+          "NBC:sitemap-2017-01-video.xml": 633,
+          "NBC:sitemap-2023-06-video.xml": 1075,
+          "NBC:sitemap-2016-05-video.xml": 762,
+          "NBC:sitemap-2019-06-video.xml": 1082,
+          "NBC:sitemap-2018-09-video.xml": 624,
+          "NBC:sitemap-2014-11-video.xml": 755,
+          "NBC:sitemap-2020-02-video.xml": 1123,
+          "NBC:sitemap-2019-04-video.xml": 676,
+          "NBC:sitemap-2019-09-video.xml": 1270,
+          "NBC:sitemap-2019-10-video.xml": 1376,
+          "NBC:sitemap-2021-07-video.xml": 896,
+          "NBC:sitemap-2013-12-video.xml": 760,
+          "NBC:sitemap-2017-07-video.xml": 533,
+          "NBC:sitemap-2021-01-video.xml": 831,
+          "NBC:sitemap-2018-02-video.xml": 556,
+          "NBC:sitemap-2011-04-video.xml": 212,
+          "NBC:sitemap-2013-08-video.xml": 1146,
+          "NBC:sitemap-2013-10-video.xml": 1223,
+          "NBC:sitemap-2017-11-video.xml": 625,
+          "NBC:sitemap-2013-01-video.xml": 787,
+          "NBC:sitemap-2023-03-video.xml": 1110,
+          "NBC:sitemap-2022-08-video.xml": 1135,
+          "NBC:sitemap-2011-03-video.xml": 40,
+          "NBC:sitemap-2016-06-video.xml": 657,
+          "NBC:sitemap-2013-02-video.xml": 824,
+          "NBC:sitemap-2023-08-video.xml": 1008,
+          "NBC:sitemap-2021-02-video.xml": 814,
+          "NBC:sitemap-2020-08-video.xml": 904,
+          "NBC:sitemap-2014-12-video.xml": 784,
+          "NBC:sitemap-2017-02-video.xml": 556,
+          "NBC:sitemap-2022-12-video.xml": 975,
+          "NBC:sitemap-2021-09-video.xml": 884,
+          "NBC:sitemap-2012-05-video.xml": 751,
+          "NBC:sitemap-2010-04-video.xml": 1,
+          "NBC:sitemap-2016-01-video.xml": 908,
+          "NBC:sitemap-2022-04-video.xml": 1083,
+          "NBC:sitemap-2026-11-video.xml": 155,
+          "NBC:sitemap-2018-05-video.xml": 661,
+          "NBC:sitemap-2023-07-video.xml": 943,
+          "NBC:sitemap-2016-07-video.xml": 575,
+          "NBC:sitemap-2020-07-video.xml": 812,
+          "NBC:sitemap-2011-07-video.xml": 433,
+          "NBC:sitemap-2018-01-video.xml": 623,
+          "NBC:sitemap-2020-03-video.xml": 904,
+          "NBC:sitemap-2021-06-video.xml": 895,
+          "NBC:sitemap-2012-10-video.xml": 821,
+          "NBC:sitemap-2015-11-video.xml": 940,
+          "NBC:sitemap-select.xml": 10,
+          "NBC:sitemap-2012-12-video.xml": 864,
+          "NBC:sitemap-2011-08-video.xml": 475,
+          "NBC:sitemap-2023-02-video.xml": 1069,
+          "NBC:sitemap-2020-10-video.xml": 870,
+          "NBC:sitemap-2022-10-video.xml": 1122,
+          "NBC:sitemap-2021-03-video.xml": 884,
+          "NBC:sitemap-2017-09-video.xml": 499,
+          "NBC:sitemap-2016-11-video.xml": 598,
+          "NBC:sitemap-2014-10-video.xml": 1070,
+          "NBC:sitemap-2016-12-video.xml": 484,
+          "NBC:sitemap-2020-05-video.xml": 879,
+          "NBC:sitemap-2016-04-video.xml": 663,
+          "NBC:sitemap-2015-06-video.xml": 1086,
+          "NBC:sitemap-2020-11-video.xml": 840,
+          "NBC:sitemap-2023-12-video.xml": 868,
+          "NBC:sitemap-2026-11-article.xml": 120,
+          "NBC:sitemap-2010-10-video.xml": 1,
+          "NBC:sitemap-2012-06-video.xml": 766,
+          "NBC:sitemap-2014-06-video.xml": 782,
+          "NBC:sitemap-2014-01-video.xml": 737,
+          "NBC:sitemap-2013-05-video.xml": 1323,
+          "NBC:sitemap-2016-03-video.xml": 781,
+          "NBC:sitemap-2015-01-video.xml": 759,
+          "NBC:sitemap-2014-05-video.xml": 750,
+          "NBC:sitemap-2013-06-video.xml": 1153,
+          "NBC:sitemap-2011-06-video.xml": 398,
+          "NBC:sitemap-2019-03-video.xml": 592,
+          "NBC:sitemap-2014-03-video.xml": 759,
+          "NBC:sitemap-2013-11-video.xml": 807,
+          "NBC:sitemap-2021-10-video.xml": 915,
+          "NBC:sitemap-2020-06-video.xml": 857,
+          "NBC:sitemap-2021-04-video.xml": 870,
+          "NBC:sitemap-2017-08-video.xml": 511,
+          "NBC:sitemap-2014-04-video.xml": 786
+        },
+        "groups": 347781,
+        "largest_new_group": 3430,
+        "conflicting_titles": 281,
+        "v4_manifest_sha256": "cc0a7006de441e62827a340dab92220522f2d2efb43cae5efe571cd6bd79a6e4",
+        "group_rule": "connected exact word-bag or consecutive five-word signatures",
+        "audit_state": "sealed for model selection"
+      }
+    },
+    "coverage_probe": {
+      "status": "complete",
+      "report": "results/v5_coverage_probe.json",
+      "rows": 262
+    },
+    "pilot": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:08:20+00:00",
+      "ended_at": "2026-11-26T21:27:47+00:00",
+      "result": null
+    },
+    "expand": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:27:48+00:00",
+      "ended_at": "2026-11-26T23:14:13+00:00",
+      "result": null
+    },
+    "fusion": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:14:13+00:00",
+      "ended_at": "2026-11-26T23:26:53+00:00",
+      "result": {
+        "neural_checkpoint": "v5_bert_distilled",
+        "distil_checkpoint": "v5_distil_lr2e5",
+        "linear": [
+          {
+            "feature": "word",
+            "C": 0.25,
+            "dev_accuracy": 0.7329
+          },
+          {
+            "feature": "word",
+            "C": 1.0,
+            "dev_accuracy": 0.7354
+          },
+          {
+            "feature": "word",
+            "C": 4.0,
+            "dev_accuracy": 0.7325
+          },
+          {
+            "feature": "char",
+            "C": 0.25,
+            "dev_accuracy": 0.7106
+          },
+          {
+            "feature": "char",
+            "C": 1.0,
+            "dev_accuracy": 0.7183
+          },
+          {
+            "feature": "char",
+            "C": 4.0,
+            "dev_accuracy": 0.7217
+          }
+        ],
+        "results": {
+          "rows": 10000,
+          "neural_accuracy": 0.8091,
+          "linear_accuracy": 0.7354,
+          "fusion_accuracy": 0.8128
+        },
+        "coef": [
+          [
+            0.47829243785084113,
+            0.2755637872851856
+          ]
+        ],
+        "intercept": [
+          0.1325852867638412
+        ]
+      }
+    },
+    "local_dev": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:29:14+00:00",
+      "ended_at": "2026-11-26T23:34:16+00:00",
+      "result": {
+        "split": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\data\\v5\\a\\dev.csv",
+        "rows": 10000,
+        "groups": 9756,
+        "models": {
+          "v4_official": {
+            "accuracy": 0.6884,
+            "inference_s": 66.5845907999992,
+            "confusion": {
+              "FoxNews": {
+                "FoxNews": 3885,
+                "NBC": 1115
+              },
+              "NBC": {
+                "FoxNews": 2001,
+                "NBC": 2999
+              }
+            },
+            "slices": {
+              "short_at_most_10": {
+                "rows": 6546,
+                "accuracy": 0.6520012221203788
+              },
+              "longer": {
+                "rows": 3454,
+                "accuracy": 0.7573827446438911
+              },
+              "articles": {
+                "rows": 5000,
+                "accuracy": 0.777
+              },
+              "sitemap-2011-03-video.xml": {
+                "rows": 4,
+                "accuracy": 0.5
+              },
+              "sitemap-2011-04-video.xml": {
+                "rows": 12,
+                "accuracy": 0.75
+              },
+              "sitemap-2011-05-video.xml": {
+                "rows": 13,
+                "accuracy": 0.6923076923076923
+              },
+              "sitemap-2011-06-video.xml": {
+                "rows": 35,
+                "accuracy": 0.5714285714285714
+              },
+              "sitemap-2011-07-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8
+              },
+              "sitemap-2011-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.6585365853658537
+              },
+              "sitemap-2011-09-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7941176470588235
+              },
+              "sitemap-2011-10-video.xml": {
+                "rows": 39,
+                "accuracy": 0.5897435897435898
+              },
+              "sitemap-2011-11-video.xml": {
+                "rows": 29,
+                "accuracy": 0.5862068965517241
+              },
+              "sitemap-2011-12-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7317073170731707
+              },
+              "sitemap-2012-01-video.xml": {
+                "rows": 47,
+                "accuracy": 0.7446808510638298
+              },
+              "sitemap-2012-02-video.xml": {
+                "rows": 44,
+                "accuracy": 0.6818181818181818
+              },
+              "sitemap-2012-03-video.xml": {
+                "rows": 45,
+                "accuracy": 0.6888888888888889
+              },
+              "sitemap-2012-04-video.xml": {
+                "rows": 54,
+                "accuracy": 0.8148148148148148
+              },
+              "sitemap-2012-05-video.xml": {
+                "rows": 44,
+                "accuracy": 0.6363636363636364
+              },
+              "sitemap-2012-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.7297297297297297
+              },
+              "sitemap-2012-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2012-08-video.xml": {
+                "rows": 48,
+                "accuracy": 0.75
+              },
+              "sitemap-2012-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.5625
+              },
+              "sitemap-2012-10-video.xml": {
+                "rows": 41,
+                "accuracy": 0.6341463414634146
+              },
+              "sitemap-2012-11-video.xml": {
+                "rows": 41,
+                "accuracy": 0.5121951219512195
+              },
+              "sitemap-2012-12-video.xml": {
+                "rows": 33,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2013-01-video.xml": {
+                "rows": 27,
+                "accuracy": 0.6296296296296297
+              },
+              "sitemap-2013-02-video.xml": {
+                "rows": 31,
+                "accuracy": 0.5161290322580645
+              },
+              "sitemap-2013-03-video.xml": {
+                "rows": 58,
+                "accuracy": 0.6206896551724138
+              },
+              "sitemap-2013-04-video.xml": {
+                "rows": 45,
+                "accuracy": 0.5777777777777777
+              },
+              "sitemap-2013-05-video.xml": {
+                "rows": 49,
+                "accuracy": 0.6122448979591837
+              },
+              "sitemap-2013-06-video.xml": {
+                "rows": 48,
+                "accuracy": 0.5208333333333334
+              },
+              "sitemap-2013-07-video.xml": {
+                "rows": 49,
+                "accuracy": 0.6938775510204082
+              },
+              "sitemap-2013-08-video.xml": {
+                "rows": 51,
+                "accuracy": 0.5686274509803921
+              },
+              "sitemap-2013-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.46153846153846156
+              },
+              "sitemap-2013-10-video.xml": {
+                "rows": 59,
+                "accuracy": 0.6949152542372882
+              },
+              "sitemap-2013-11-video.xml": {
+                "rows": 36,
+                "accuracy": 0.5555555555555556
+              },
+              "sitemap-2013-12-video.xml": {
+                "rows": 38,
+                "accuracy": 0.5263157894736842
+              },
+              "sitemap-2014-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.4827586206896552
+              },
+              "sitemap-2014-02-video.xml": {
+                "rows": 21,
+                "accuracy": 0.38095238095238093
+              },
+              "sitemap-2014-03-video.xml": {
+                "rows": 34,
+                "accuracy": 0.5294117647058824
+              },
+              "sitemap-2014-04-video.xml": {
+                "rows": 21,
+                "accuracy": 0.47619047619047616
+              },
+              "sitemap-2014-05-video.xml": {
+                "rows": 24,
+                "accuracy": 0.75
+              },
+              "sitemap-2014-06-video.xml": {
+                "rows": 22,
+                "accuracy": 0.6363636363636364
+              },
+              "sitemap-2014-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.5
+              },
+              "sitemap-2014-08-video.xml": {
+                "rows": 23,
+                "accuracy": 0.6086956521739131
+              },
+              "sitemap-2014-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.55
+              },
+              "sitemap-2014-10-video.xml": {
+                "rows": 28,
+                "accuracy": 0.4642857142857143
+              },
+              "sitemap-2014-11-video.xml": {
+                "rows": 11,
+                "accuracy": 0.45454545454545453
+              },
+              "sitemap-2014-12-video.xml": {
+                "rows": 40,
+                "accuracy": 0.425
+              },
+              "sitemap-2015-01-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2015-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.6086956521739131
+              },
+              "sitemap-2015-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.4642857142857143
+              },
+              "sitemap-2015-04-video.xml": {
+                "rows": 38,
+                "accuracy": 0.5526315789473685
+              },
+              "sitemap-2015-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.6857142857142857
+              },
+              "sitemap-2015-06-video.xml": {
+                "rows": 46,
+                "accuracy": 0.6739130434782609
+              },
+              "sitemap-2015-07-video.xml": {
+                "rows": 44,
+                "accuracy": 0.6136363636363636
+              },
+              "sitemap-2015-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.6097560975609756
+              },
+              "sitemap-2015-09-video.xml": {
+                "rows": 33,
+                "accuracy": 0.36363636363636365
+              },
+              "sitemap-2015-10-video.xml": {
+                "rows": 42,
+                "accuracy": 0.5714285714285714
+              },
+              "sitemap-2015-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.45454545454545453
+              },
+              "sitemap-2015-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.5588235294117647
+              },
+              "sitemap-2016-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.6551724137931034
+              },
+              "sitemap-2016-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.625
+              },
+              "sitemap-2016-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6111111111111112
+              },
+              "sitemap-2016-04-video.xml": {
+                "rows": 25,
+                "accuracy": 0.52
+              },
+              "sitemap-2016-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.6571428571428571
+              },
+              "sitemap-2016-06-video.xml": {
+                "rows": 25,
+                "accuracy": 0.64
+              },
+              "sitemap-2016-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2016-08-video.xml": {
+                "rows": 20,
+                "accuracy": 0.65
+              },
+              "sitemap-2016-09-video.xml": {
+                "rows": 30,
+                "accuracy": 0.6
+              },
+              "sitemap-2016-10-video.xml": {
+                "rows": 16,
+                "accuracy": 0.5
+              },
+              "sitemap-2016-11-video.xml": {
+                "rows": 17,
+                "accuracy": 0.47058823529411764
+              },
+              "sitemap-2016-12-video.xml": {
+                "rows": 16,
+                "accuracy": 0.5
+              },
+              "sitemap-2017-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.6923076923076923
+              },
+              "sitemap-2017-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.7391304347826086
+              },
+              "sitemap-2017-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6111111111111112
+              },
+              "sitemap-2017-04-video.xml": {
+                "rows": 28,
+                "accuracy": 0.5357142857142857
+              },
+              "sitemap-2017-05-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2017-06-video.xml": {
+                "rows": 28,
+                "accuracy": 0.75
+              },
+              "sitemap-2017-07-video.xml": {
+                "rows": 7,
+                "accuracy": 1.0
+              },
+              "sitemap-2017-08-video.xml": {
+                "rows": 16,
+                "accuracy": 0.6875
+              },
+              "sitemap-2017-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.65
+              },
+              "sitemap-2017-10-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6111111111111112
+              },
+              "sitemap-2017-11-video.xml": {
+                "rows": 22,
+                "accuracy": 0.5454545454545454
+              },
+              "sitemap-2017-12-video.xml": {
+                "rows": 20,
+                "accuracy": 0.6
+              },
+              "sitemap-2018-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.6538461538461539
+              },
+              "sitemap-2018-02-video.xml": {
+                "rows": 14,
+                "accuracy": 0.5714285714285714
+              },
+              "sitemap-2018-03-video.xml": {
+                "rows": 36,
+                "accuracy": 0.4444444444444444
+              },
+              "sitemap-2018-04-video.xml": {
+                "rows": 32,
+                "accuracy": 0.6875
+              },
+              "sitemap-2018-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.6774193548387096
+              },
+              "sitemap-2018-06-video.xml": {
+                "rows": 21,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2018-07-video.xml": {
+                "rows": 31,
+                "accuracy": 0.4838709677419355
+              },
+              "sitemap-2018-08-video.xml": {
+                "rows": 38,
+                "accuracy": 0.5526315789473685
+              },
+              "sitemap-2018-09-video.xml": {
+                "rows": 22,
+                "accuracy": 0.6363636363636364
+              },
+              "sitemap-2018-10-video.xml": {
+                "rows": 30,
+                "accuracy": 0.5
+              },
+              "sitemap-2018-11-video.xml": {
+                "rows": 23,
+                "accuracy": 0.5217391304347826
+              },
+              "sitemap-2018-12-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2019-01-video.xml": {
+                "rows": 23,
+                "accuracy": 0.7391304347826086
+              },
+              "sitemap-2019-02-video.xml": {
+                "rows": 24,
+                "accuracy": 0.625
+              },
+              "sitemap-2019-03-video.xml": {
+                "rows": 16,
+                "accuracy": 0.4375
+              },
+              "sitemap-2019-04-video.xml": {
+                "rows": 30,
+                "accuracy": 0.5666666666666667
+              },
+              "sitemap-2019-05-video.xml": {
+                "rows": 22,
+                "accuracy": 0.5454545454545454
+              },
+              "sitemap-2019-06-video.xml": {
+                "rows": 39,
+                "accuracy": 0.48717948717948717
+              },
+              "sitemap-2019-07-video.xml": {
+                "rows": 54,
+                "accuracy": 0.5925925925925926
+              },
+              "sitemap-2019-08-video.xml": {
+                "rows": 36,
+                "accuracy": 0.75
+              },
+              "sitemap-2019-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.6538461538461539
+              },
+              "sitemap-2019-10-video.xml": {
+                "rows": 38,
+                "accuracy": 0.631578947368421
+              },
+              "sitemap-2019-11-video.xml": {
+                "rows": 45,
+                "accuracy": 0.6
+              },
+              "sitemap-2019-12-video.xml": {
+                "rows": 50,
+                "accuracy": 0.6
+              },
+              "sitemap-2020-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.5384615384615384
+              },
+              "sitemap-2020-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.525
+              },
+              "sitemap-2020-03-video.xml": {
+                "rows": 31,
+                "accuracy": 0.45161290322580644
+              },
+              "sitemap-2020-04-video.xml": {
+                "rows": 47,
+                "accuracy": 0.3617021276595745
+              },
+              "sitemap-2020-05-video.xml": {
+                "rows": 38,
+                "accuracy": 0.42105263157894735
+              },
+              "sitemap-2020-06-video.xml": {
+                "rows": 42,
+                "accuracy": 0.38095238095238093
+              },
+              "sitemap-2020-07-video.xml": {
+                "rows": 23,
+                "accuracy": 0.5652173913043478
+              },
+              "sitemap-2020-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.5588235294117647
+              },
+              "sitemap-2020-09-video.xml": {
+                "rows": 27,
+                "accuracy": 0.4074074074074074
+              },
+              "sitemap-2020-10-video.xml": {
+                "rows": 27,
+                "accuracy": 0.5185185185185185
+              },
+              "sitemap-2020-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.45454545454545453
+              },
+              "sitemap-2020-12-video.xml": {
+                "rows": 26,
+                "accuracy": 0.4230769230769231
+              },
+              "sitemap-2021-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.4
+              },
+              "sitemap-2021-02-video.xml": {
+                "rows": 29,
+                "accuracy": 0.5517241379310345
+              },
+              "sitemap-2021-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.5714285714285714
+              },
+              "sitemap-2021-04-video.xml": {
+                "rows": 26,
+                "accuracy": 0.46153846153846156
+              },
+              "sitemap-2021-05-video.xml": {
+                "rows": 33,
+                "accuracy": 0.5757575757575758
+              },
+              "sitemap-2021-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.6486486486486487
+              },
+              "sitemap-2021-07-video.xml": {
+                "rows": 33,
+                "accuracy": 0.45454545454545453
+              },
+              "sitemap-2021-08-video.xml": {
+                "rows": 27,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2021-09-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6071428571428571
+              },
+              "sitemap-2021-10-video.xml": {
+                "rows": 29,
+                "accuracy": 0.5172413793103449
+              },
+              "sitemap-2021-11-video.xml": {
+                "rows": 38,
+                "accuracy": 0.5
+              },
+              "sitemap-2021-12-video.xml": {
+                "rows": 37,
+                "accuracy": 0.4594594594594595
+              },
+              "sitemap-2022-01-video.xml": {
+                "rows": 35,
+                "accuracy": 0.4
+              },
+              "sitemap-2022-02-video.xml": {
+                "rows": 37,
+                "accuracy": 0.6756756756756757
+              },
+              "sitemap-2022-03-video.xml": {
+                "rows": 52,
+                "accuracy": 0.6346153846153846
+              },
+              "sitemap-2022-04-video.xml": {
+                "rows": 44,
+                "accuracy": 0.6136363636363636
+              },
+              "sitemap-2022-05-video.xml": {
+                "rows": 41,
+                "accuracy": 0.6097560975609756
+              },
+              "sitemap-2022-06-video.xml": {
+                "rows": 50,
+                "accuracy": 0.44
+              },
+              "sitemap-2022-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.4166666666666667
+              },
+              "sitemap-2022-08-video.xml": {
+                "rows": 45,
+                "accuracy": 0.5777777777777777
+              },
+              "sitemap-2022-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.59375
+              },
+              "sitemap-2022-10-video.xml": {
+                "rows": 35,
+                "accuracy": 0.6285714285714286
+              },
+              "sitemap-2022-11-video.xml": {
+                "rows": 48,
+                "accuracy": 0.8125
+              },
+              "sitemap-2022-12-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7333333333333333
+              },
+              "sitemap-2023-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.6
+              },
+              "sitemap-2023-02-video.xml": {
+                "rows": 45,
+                "accuracy": 0.6888888888888889
+              },
+              "sitemap-2023-03-video.xml": {
+                "rows": 35,
+                "accuracy": 0.6857142857142857
+              },
+              "sitemap-2023-04-video.xml": {
+                "rows": 33,
+                "accuracy": 0.6060606060606061
+              },
+              "sitemap-2023-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7741935483870968
+              },
+              "sitemap-2023-06-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7878787878787878
+              },
+              "sitemap-2023-07-video.xml": {
+                "rows": 38,
+                "accuracy": 0.631578947368421
+              },
+              "sitemap-2023-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7647058823529411
+              },
+              "sitemap-2023-09-video.xml": {
+                "rows": 45,
+                "accuracy": 0.6222222222222222
+              },
+              "sitemap-2023-10-video.xml": {
+                "rows": 37,
+                "accuracy": 0.7297297297297297
+              },
+              "sitemap-2023-11-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6071428571428571
+              },
+              "sitemap-2023-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7647058823529411
+              },
+              "sitemap-2026-11-video.xml": {
+                "rows": 2,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "v5_bert": {
+            "accuracy": 0.8091,
+            "inference_s": 70.7469899000007,
+            "confusion": {
+              "FoxNews": {
+                "FoxNews": 4053,
+                "NBC": 947
+              },
+              "NBC": {
+                "FoxNews": 962,
+                "NBC": 4038
+              }
+            },
+            "slices": {
+              "short_at_most_10": {
+                "rows": 6546,
+                "accuracy": 0.7807821570424687
+              },
+              "longer": {
+                "rows": 3454,
+                "accuracy": 0.8627678054429647
+              },
+              "articles": {
+                "rows": 5000,
+                "accuracy": 0.8106
+              },
+              "sitemap-2011-03-video.xml": {
+                "rows": 4,
+                "accuracy": 0.75
+              },
+              "sitemap-2011-04-video.xml": {
+                "rows": 12,
+                "accuracy": 0.9166666666666666
+              },
+              "sitemap-2011-05-video.xml": {
+                "rows": 13,
+                "accuracy": 0.8461538461538461
+              },
+              "sitemap-2011-06-video.xml": {
+                "rows": 35,
+                "accuracy": 0.7428571428571429
+              },
+              "sitemap-2011-07-video.xml": {
+                "rows": 30,
+                "accuracy": 0.9
+              },
+              "sitemap-2011-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.926829268292683
+              },
+              "sitemap-2011-09-video.xml": {
+                "rows": 34,
+                "accuracy": 0.9117647058823529
+              },
+              "sitemap-2011-10-video.xml": {
+                "rows": 39,
+                "accuracy": 0.8461538461538461
+              },
+              "sitemap-2011-11-video.xml": {
+                "rows": 29,
+                "accuracy": 0.8275862068965517
+              },
+              "sitemap-2011-12-video.xml": {
+                "rows": 41,
+                "accuracy": 0.8292682926829268
+              },
+              "sitemap-2012-01-video.xml": {
+                "rows": 47,
+                "accuracy": 0.8723404255319149
+              },
+              "sitemap-2012-02-video.xml": {
+                "rows": 44,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2012-03-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8
+              },
+              "sitemap-2012-04-video.xml": {
+                "rows": 54,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2012-05-video.xml": {
+                "rows": 44,
+                "accuracy": 0.7954545454545454
+              },
+              "sitemap-2012-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8378378378378378
+              },
+              "sitemap-2012-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.9722222222222222
+              },
+              "sitemap-2012-08-video.xml": {
+                "rows": 48,
+                "accuracy": 0.875
+              },
+              "sitemap-2012-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.90625
+              },
+              "sitemap-2012-10-video.xml": {
+                "rows": 41,
+                "accuracy": 0.9024390243902439
+              },
+              "sitemap-2012-11-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7804878048780488
+              },
+              "sitemap-2012-12-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7272727272727273
+              },
+              "sitemap-2013-01-video.xml": {
+                "rows": 27,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2013-02-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7419354838709677
+              },
+              "sitemap-2013-03-video.xml": {
+                "rows": 58,
+                "accuracy": 0.7586206896551724
+              },
+              "sitemap-2013-04-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7111111111111111
+              },
+              "sitemap-2013-05-video.xml": {
+                "rows": 49,
+                "accuracy": 0.7755102040816326
+              },
+              "sitemap-2013-06-video.xml": {
+                "rows": 48,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2013-07-video.xml": {
+                "rows": 49,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2013-08-video.xml": {
+                "rows": 51,
+                "accuracy": 0.7450980392156863
+              },
+              "sitemap-2013-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.75
+              },
+              "sitemap-2013-10-video.xml": {
+                "rows": 59,
+                "accuracy": 0.847457627118644
+              },
+              "sitemap-2013-11-video.xml": {
+                "rows": 36,
+                "accuracy": 0.8055555555555556
+              },
+              "sitemap-2013-12-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8157894736842105
+              },
+              "sitemap-2014-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7586206896551724
+              },
+              "sitemap-2014-02-video.xml": {
+                "rows": 21,
+                "accuracy": 0.6190476190476191
+              },
+              "sitemap-2014-03-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8235294117647058
+              },
+              "sitemap-2014-04-video.xml": {
+                "rows": 21,
+                "accuracy": 0.7142857142857143
+              },
+              "sitemap-2014-05-video.xml": {
+                "rows": 24,
+                "accuracy": 0.7916666666666666
+              },
+              "sitemap-2014-06-video.xml": {
+                "rows": 22,
+                "accuracy": 0.9090909090909091
+              },
+              "sitemap-2014-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2014-08-video.xml": {
+                "rows": 23,
+                "accuracy": 0.6521739130434783
+              },
+              "sitemap-2014-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.6
+              },
+              "sitemap-2014-10-video.xml": {
+                "rows": 28,
+                "accuracy": 0.7142857142857143
+              },
+              "sitemap-2014-11-video.xml": {
+                "rows": 11,
+                "accuracy": 0.7272727272727273
+              },
+              "sitemap-2014-12-video.xml": {
+                "rows": 40,
+                "accuracy": 0.85
+              },
+              "sitemap-2015-01-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8636363636363636
+              },
+              "sitemap-2015-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.782608695652174
+              },
+              "sitemap-2015-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.75
+              },
+              "sitemap-2015-04-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8157894736842105
+              },
+              "sitemap-2015-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2015-06-video.xml": {
+                "rows": 46,
+                "accuracy": 0.8478260869565217
+              },
+              "sitemap-2015-07-video.xml": {
+                "rows": 44,
+                "accuracy": 0.75
+              },
+              "sitemap-2015-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7804878048780488
+              },
+              "sitemap-2015-09-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7878787878787878
+              },
+              "sitemap-2015-10-video.xml": {
+                "rows": 42,
+                "accuracy": 0.7619047619047619
+              },
+              "sitemap-2015-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7575757575757576
+              },
+              "sitemap-2015-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7941176470588235
+              },
+              "sitemap-2016-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.8620689655172413
+              },
+              "sitemap-2016-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.85
+              },
+              "sitemap-2016-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2016-04-video.xml": {
+                "rows": 25,
+                "accuracy": 0.84
+              },
+              "sitemap-2016-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2016-06-video.xml": {
+                "rows": 25,
+                "accuracy": 0.8
+              },
+              "sitemap-2016-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7222222222222222
+              },
+              "sitemap-2016-08-video.xml": {
+                "rows": 20,
+                "accuracy": 0.85
+              },
+              "sitemap-2016-09-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2016-10-video.xml": {
+                "rows": 16,
+                "accuracy": 0.8125
+              },
+              "sitemap-2016-11-video.xml": {
+                "rows": 17,
+                "accuracy": 0.7058823529411765
+              },
+              "sitemap-2016-12-video.xml": {
+                "rows": 16,
+                "accuracy": 0.625
+              },
+              "sitemap-2017-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.9230769230769231
+              },
+              "sitemap-2017-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.8260869565217391
+              },
+              "sitemap-2017-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6111111111111112
+              },
+              "sitemap-2017-04-video.xml": {
+                "rows": 28,
+                "accuracy": 0.7142857142857143
+              },
+              "sitemap-2017-05-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2017-06-video.xml": {
+                "rows": 28,
+                "accuracy": 0.7857142857142857
+              },
+              "sitemap-2017-07-video.xml": {
+                "rows": 7,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2017-08-video.xml": {
+                "rows": 16,
+                "accuracy": 0.9375
+              },
+              "sitemap-2017-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.7
+              },
+              "sitemap-2017-10-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2017-11-video.xml": {
+                "rows": 22,
+                "accuracy": 0.6818181818181818
+              },
+              "sitemap-2017-12-video.xml": {
+                "rows": 20,
+                "accuracy": 0.8
+              },
+              "sitemap-2018-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.7692307692307693
+              },
+              "sitemap-2018-02-video.xml": {
+                "rows": 14,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2018-03-video.xml": {
+                "rows": 36,
+                "accuracy": 0.6388888888888888
+              },
+              "sitemap-2018-04-video.xml": {
+                "rows": 32,
+                "accuracy": 0.78125
+              },
+              "sitemap-2018-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.6774193548387096
+              },
+              "sitemap-2018-06-video.xml": {
+                "rows": 21,
+                "accuracy": 0.8095238095238095
+              },
+              "sitemap-2018-07-video.xml": {
+                "rows": 31,
+                "accuracy": 0.6774193548387096
+              },
+              "sitemap-2018-08-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8157894736842105
+              },
+              "sitemap-2018-09-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2018-10-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2018-11-video.xml": {
+                "rows": 23,
+                "accuracy": 0.7391304347826086
+              },
+              "sitemap-2018-12-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2019-01-video.xml": {
+                "rows": 23,
+                "accuracy": 0.9130434782608695
+              },
+              "sitemap-2019-02-video.xml": {
+                "rows": 24,
+                "accuracy": 0.75
+              },
+              "sitemap-2019-03-video.xml": {
+                "rows": 16,
+                "accuracy": 0.75
+              },
+              "sitemap-2019-04-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8
+              },
+              "sitemap-2019-05-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2019-06-video.xml": {
+                "rows": 39,
+                "accuracy": 0.7435897435897436
+              },
+              "sitemap-2019-07-video.xml": {
+                "rows": 54,
+                "accuracy": 0.7222222222222222
+              },
+              "sitemap-2019-08-video.xml": {
+                "rows": 36,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2019-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.8461538461538461
+              },
+              "sitemap-2019-10-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8947368421052632
+              },
+              "sitemap-2019-11-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8444444444444444
+              },
+              "sitemap-2019-12-video.xml": {
+                "rows": 50,
+                "accuracy": 0.84
+              },
+              "sitemap-2020-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.8846153846153846
+              },
+              "sitemap-2020-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.8
+              },
+              "sitemap-2020-03-video.xml": {
+                "rows": 31,
+                "accuracy": 0.9032258064516129
+              },
+              "sitemap-2020-04-video.xml": {
+                "rows": 47,
+                "accuracy": 0.7872340425531915
+              },
+              "sitemap-2020-05-video.xml": {
+                "rows": 38,
+                "accuracy": 0.7894736842105263
+              },
+              "sitemap-2020-06-video.xml": {
+                "rows": 42,
+                "accuracy": 0.7380952380952381
+              },
+              "sitemap-2020-07-video.xml": {
+                "rows": 23,
+                "accuracy": 0.8695652173913043
+              },
+              "sitemap-2020-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8235294117647058
+              },
+              "sitemap-2020-09-video.xml": {
+                "rows": 27,
+                "accuracy": 0.7037037037037037
+              },
+              "sitemap-2020-10-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8518518518518519
+              },
+              "sitemap-2020-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8484848484848485
+              },
+              "sitemap-2020-12-video.xml": {
+                "rows": 26,
+                "accuracy": 0.8076923076923077
+              },
+              "sitemap-2021-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.9
+              },
+              "sitemap-2021-02-video.xml": {
+                "rows": 29,
+                "accuracy": 0.8275862068965517
+              },
+              "sitemap-2021-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.8928571428571429
+              },
+              "sitemap-2021-04-video.xml": {
+                "rows": 26,
+                "accuracy": 0.7307692307692307
+              },
+              "sitemap-2021-05-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2021-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.9459459459459459
+              },
+              "sitemap-2021-07-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7575757575757576
+              },
+              "sitemap-2021-08-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8148148148148148
+              },
+              "sitemap-2021-09-video.xml": {
+                "rows": 28,
+                "accuracy": 0.8214285714285714
+              },
+              "sitemap-2021-10-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7931034482758621
+              },
+              "sitemap-2021-11-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8421052631578947
+              },
+              "sitemap-2021-12-video.xml": {
+                "rows": 37,
+                "accuracy": 0.6486486486486487
+              },
+              "sitemap-2022-01-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8285714285714286
+              },
+              "sitemap-2022-02-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8918918918918919
+              },
+              "sitemap-2022-03-video.xml": {
+                "rows": 52,
+                "accuracy": 0.75
+              },
+              "sitemap-2022-04-video.xml": {
+                "rows": 44,
+                "accuracy": 0.9318181818181818
+              },
+              "sitemap-2022-05-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7804878048780488
+              },
+              "sitemap-2022-06-video.xml": {
+                "rows": 50,
+                "accuracy": 0.92
+              },
+              "sitemap-2022-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.6388888888888888
+              },
+              "sitemap-2022-08-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2022-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.71875
+              },
+              "sitemap-2022-10-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8285714285714286
+              },
+              "sitemap-2022-11-video.xml": {
+                "rows": 48,
+                "accuracy": 0.9375
+              },
+              "sitemap-2022-12-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7666666666666667
+              },
+              "sitemap-2023-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2023-02-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8222222222222222
+              },
+              "sitemap-2023-03-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2023-04-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8484848484848485
+              },
+              "sitemap-2023-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.8709677419354839
+              },
+              "sitemap-2023-06-video.xml": {
+                "rows": 33,
+                "accuracy": 0.9090909090909091
+              },
+              "sitemap-2023-07-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8421052631578947
+              },
+              "sitemap-2023-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7647058823529411
+              },
+              "sitemap-2023-09-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2023-10-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8648648648648649
+              },
+              "sitemap-2023-11-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6785714285714286
+              },
+              "sitemap-2023-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8529411764705882
+              },
+              "sitemap-2026-11-video.xml": {
+                "rows": 2,
+                "accuracy": 0.5
+              }
+            },
+            "paired_vs_first": {
+              "delta": 0.1207,
+              "group_bootstrap_95": [
+                0.11207700310532122,
+                0.12931124762531457
+              ],
+              "errors_fixed": 1608,
+              "errors_introduced": 401
+            }
+          },
+          "v5_distil": {
+            "accuracy": 0.7657,
+            "inference_s": 49.56678589999865,
+            "confusion": {
+              "FoxNews": {
+                "FoxNews": 3916,
+                "NBC": 1084
+              },
+              "NBC": {
+                "FoxNews": 1259,
+                "NBC": 3741
+              }
+            },
+            "slices": {
+              "short_at_most_10": {
+                "rows": 6546,
+                "accuracy": 0.7373968835930339
+              },
+              "longer": {
+                "rows": 3454,
+                "accuracy": 0.8193398957730168
+              },
+              "articles": {
+                "rows": 5000,
+                "accuracy": 0.7832
+              },
+              "sitemap-2011-03-video.xml": {
+                "rows": 4,
+                "accuracy": 0.5
+              },
+              "sitemap-2011-04-video.xml": {
+                "rows": 12,
+                "accuracy": 0.9166666666666666
+              },
+              "sitemap-2011-05-video.xml": {
+                "rows": 13,
+                "accuracy": 0.8461538461538461
+              },
+              "sitemap-2011-06-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8
+              },
+              "sitemap-2011-07-video.xml": {
+                "rows": 30,
+                "accuracy": 0.9333333333333333
+              },
+              "sitemap-2011-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7804878048780488
+              },
+              "sitemap-2011-09-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8235294117647058
+              },
+              "sitemap-2011-10-video.xml": {
+                "rows": 39,
+                "accuracy": 0.8974358974358975
+              },
+              "sitemap-2011-11-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7241379310344828
+              },
+              "sitemap-2011-12-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7804878048780488
+              },
+              "sitemap-2012-01-video.xml": {
+                "rows": 47,
+                "accuracy": 0.851063829787234
+              },
+              "sitemap-2012-02-video.xml": {
+                "rows": 44,
+                "accuracy": 0.7954545454545454
+              },
+              "sitemap-2012-03-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8666666666666667
+              },
+              "sitemap-2012-04-video.xml": {
+                "rows": 54,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2012-05-video.xml": {
+                "rows": 44,
+                "accuracy": 0.7954545454545454
+              },
+              "sitemap-2012-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.7837837837837838
+              },
+              "sitemap-2012-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.9166666666666666
+              },
+              "sitemap-2012-08-video.xml": {
+                "rows": 48,
+                "accuracy": 0.8541666666666666
+              },
+              "sitemap-2012-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.9375
+              },
+              "sitemap-2012-10-video.xml": {
+                "rows": 41,
+                "accuracy": 0.8780487804878049
+              },
+              "sitemap-2012-11-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7317073170731707
+              },
+              "sitemap-2012-12-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7878787878787878
+              },
+              "sitemap-2013-01-video.xml": {
+                "rows": 27,
+                "accuracy": 0.7037037037037037
+              },
+              "sitemap-2013-02-video.xml": {
+                "rows": 31,
+                "accuracy": 0.6451612903225806
+              },
+              "sitemap-2013-03-video.xml": {
+                "rows": 58,
+                "accuracy": 0.7241379310344828
+              },
+              "sitemap-2013-04-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7111111111111111
+              },
+              "sitemap-2013-05-video.xml": {
+                "rows": 49,
+                "accuracy": 0.7551020408163265
+              },
+              "sitemap-2013-06-video.xml": {
+                "rows": 48,
+                "accuracy": 0.7291666666666666
+              },
+              "sitemap-2013-07-video.xml": {
+                "rows": 49,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2013-08-video.xml": {
+                "rows": 51,
+                "accuracy": 0.7843137254901961
+              },
+              "sitemap-2013-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.7692307692307693
+              },
+              "sitemap-2013-10-video.xml": {
+                "rows": 59,
+                "accuracy": 0.7796610169491526
+              },
+              "sitemap-2013-11-video.xml": {
+                "rows": 36,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2013-12-video.xml": {
+                "rows": 38,
+                "accuracy": 0.6842105263157895
+              },
+              "sitemap-2014-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7586206896551724
+              },
+              "sitemap-2014-02-video.xml": {
+                "rows": 21,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2014-03-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7058823529411765
+              },
+              "sitemap-2014-04-video.xml": {
+                "rows": 21,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2014-05-video.xml": {
+                "rows": 24,
+                "accuracy": 0.9166666666666666
+              },
+              "sitemap-2014-06-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2014-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2014-08-video.xml": {
+                "rows": 23,
+                "accuracy": 0.782608695652174
+              },
+              "sitemap-2014-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.6
+              },
+              "sitemap-2014-10-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6071428571428571
+              },
+              "sitemap-2014-11-video.xml": {
+                "rows": 11,
+                "accuracy": 0.6363636363636364
+              },
+              "sitemap-2014-12-video.xml": {
+                "rows": 40,
+                "accuracy": 0.65
+              },
+              "sitemap-2015-01-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8636363636363636
+              },
+              "sitemap-2015-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.8260869565217391
+              },
+              "sitemap-2015-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2015-04-video.xml": {
+                "rows": 38,
+                "accuracy": 0.7368421052631579
+              },
+              "sitemap-2015-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8
+              },
+              "sitemap-2015-06-video.xml": {
+                "rows": 46,
+                "accuracy": 0.8695652173913043
+              },
+              "sitemap-2015-07-video.xml": {
+                "rows": 44,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2015-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.6585365853658537
+              },
+              "sitemap-2015-09-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7272727272727273
+              },
+              "sitemap-2015-10-video.xml": {
+                "rows": 42,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2015-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.696969696969697
+              },
+              "sitemap-2015-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7647058823529411
+              },
+              "sitemap-2016-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7586206896551724
+              },
+              "sitemap-2016-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.825
+              },
+              "sitemap-2016-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2016-04-video.xml": {
+                "rows": 25,
+                "accuracy": 0.8
+              },
+              "sitemap-2016-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8
+              },
+              "sitemap-2016-06-video.xml": {
+                "rows": 25,
+                "accuracy": 0.72
+              },
+              "sitemap-2016-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2016-08-video.xml": {
+                "rows": 20,
+                "accuracy": 0.8
+              },
+              "sitemap-2016-09-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7666666666666667
+              },
+              "sitemap-2016-10-video.xml": {
+                "rows": 16,
+                "accuracy": 0.6875
+              },
+              "sitemap-2016-11-video.xml": {
+                "rows": 17,
+                "accuracy": 0.8235294117647058
+              },
+              "sitemap-2016-12-video.xml": {
+                "rows": 16,
+                "accuracy": 0.75
+              },
+              "sitemap-2017-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.8076923076923077
+              },
+              "sitemap-2017-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.782608695652174
+              },
+              "sitemap-2017-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7222222222222222
+              },
+              "sitemap-2017-04-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6785714285714286
+              },
+              "sitemap-2017-05-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2017-06-video.xml": {
+                "rows": 28,
+                "accuracy": 0.7857142857142857
+              },
+              "sitemap-2017-07-video.xml": {
+                "rows": 7,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2017-08-video.xml": {
+                "rows": 16,
+                "accuracy": 0.75
+              },
+              "sitemap-2017-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.7
+              },
+              "sitemap-2017-10-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7222222222222222
+              },
+              "sitemap-2017-11-video.xml": {
+                "rows": 22,
+                "accuracy": 0.6818181818181818
+              },
+              "sitemap-2017-12-video.xml": {
+                "rows": 20,
+                "accuracy": 0.8
+              },
+              "sitemap-2018-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.6923076923076923
+              },
+              "sitemap-2018-02-video.xml": {
+                "rows": 14,
+                "accuracy": 0.7857142857142857
+              },
+              "sitemap-2018-03-video.xml": {
+                "rows": 36,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2018-04-video.xml": {
+                "rows": 32,
+                "accuracy": 0.78125
+              },
+              "sitemap-2018-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7419354838709677
+              },
+              "sitemap-2018-06-video.xml": {
+                "rows": 21,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2018-07-video.xml": {
+                "rows": 31,
+                "accuracy": 0.5483870967741935
+              },
+              "sitemap-2018-08-video.xml": {
+                "rows": 38,
+                "accuracy": 0.7105263157894737
+              },
+              "sitemap-2018-09-video.xml": {
+                "rows": 22,
+                "accuracy": 0.6818181818181818
+              },
+              "sitemap-2018-10-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7666666666666667
+              },
+              "sitemap-2018-11-video.xml": {
+                "rows": 23,
+                "accuracy": 0.6521739130434783
+              },
+              "sitemap-2018-12-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2019-01-video.xml": {
+                "rows": 23,
+                "accuracy": 0.782608695652174
+              },
+              "sitemap-2019-02-video.xml": {
+                "rows": 24,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2019-03-video.xml": {
+                "rows": 16,
+                "accuracy": 0.5625
+              },
+              "sitemap-2019-04-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7
+              },
+              "sitemap-2019-05-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7272727272727273
+              },
+              "sitemap-2019-06-video.xml": {
+                "rows": 39,
+                "accuracy": 0.6410256410256411
+              },
+              "sitemap-2019-07-video.xml": {
+                "rows": 54,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2019-08-video.xml": {
+                "rows": 36,
+                "accuracy": 0.75
+              },
+              "sitemap-2019-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.7307692307692307
+              },
+              "sitemap-2019-10-video.xml": {
+                "rows": 38,
+                "accuracy": 0.7631578947368421
+              },
+              "sitemap-2019-11-video.xml": {
+                "rows": 45,
+                "accuracy": 0.6888888888888889
+              },
+              "sitemap-2019-12-video.xml": {
+                "rows": 50,
+                "accuracy": 0.76
+              },
+              "sitemap-2020-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.8076923076923077
+              },
+              "sitemap-2020-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.7
+              },
+              "sitemap-2020-03-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7741935483870968
+              },
+              "sitemap-2020-04-video.xml": {
+                "rows": 47,
+                "accuracy": 0.723404255319149
+              },
+              "sitemap-2020-05-video.xml": {
+                "rows": 38,
+                "accuracy": 0.6578947368421053
+              },
+              "sitemap-2020-06-video.xml": {
+                "rows": 42,
+                "accuracy": 0.6428571428571429
+              },
+              "sitemap-2020-07-video.xml": {
+                "rows": 23,
+                "accuracy": 0.8695652173913043
+              },
+              "sitemap-2020-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.6764705882352942
+              },
+              "sitemap-2020-09-video.xml": {
+                "rows": 27,
+                "accuracy": 0.48148148148148145
+              },
+              "sitemap-2020-10-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8148148148148148
+              },
+              "sitemap-2020-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.696969696969697
+              },
+              "sitemap-2020-12-video.xml": {
+                "rows": 26,
+                "accuracy": 0.6153846153846154
+              },
+              "sitemap-2021-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8
+              },
+              "sitemap-2021-02-video.xml": {
+                "rows": 29,
+                "accuracy": 0.6551724137931034
+              },
+              "sitemap-2021-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.8214285714285714
+              },
+              "sitemap-2021-04-video.xml": {
+                "rows": 26,
+                "accuracy": 0.6538461538461539
+              },
+              "sitemap-2021-05-video.xml": {
+                "rows": 33,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2021-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.7837837837837838
+              },
+              "sitemap-2021-07-video.xml": {
+                "rows": 33,
+                "accuracy": 0.5454545454545454
+              },
+              "sitemap-2021-08-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8148148148148148
+              },
+              "sitemap-2021-09-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6785714285714286
+              },
+              "sitemap-2021-10-video.xml": {
+                "rows": 29,
+                "accuracy": 0.5862068965517241
+              },
+              "sitemap-2021-11-video.xml": {
+                "rows": 38,
+                "accuracy": 0.7368421052631579
+              },
+              "sitemap-2021-12-video.xml": {
+                "rows": 37,
+                "accuracy": 0.5945945945945946
+              },
+              "sitemap-2022-01-video.xml": {
+                "rows": 35,
+                "accuracy": 0.6857142857142857
+              },
+              "sitemap-2022-02-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8378378378378378
+              },
+              "sitemap-2022-03-video.xml": {
+                "rows": 52,
+                "accuracy": 0.6923076923076923
+              },
+              "sitemap-2022-04-video.xml": {
+                "rows": 44,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2022-05-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7073170731707317
+              },
+              "sitemap-2022-06-video.xml": {
+                "rows": 50,
+                "accuracy": 0.68
+              },
+              "sitemap-2022-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.5833333333333334
+              },
+              "sitemap-2022-08-video.xml": {
+                "rows": 45,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2022-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.65625
+              },
+              "sitemap-2022-10-video.xml": {
+                "rows": 35,
+                "accuracy": 0.6285714285714286
+              },
+              "sitemap-2022-11-video.xml": {
+                "rows": 48,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2022-12-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7666666666666667
+              },
+              "sitemap-2023-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7
+              },
+              "sitemap-2023-02-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7333333333333333
+              },
+              "sitemap-2023-03-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8
+              },
+              "sitemap-2023-04-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7272727272727273
+              },
+              "sitemap-2023-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.9032258064516129
+              },
+              "sitemap-2023-06-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7878787878787878
+              },
+              "sitemap-2023-07-video.xml": {
+                "rows": 38,
+                "accuracy": 0.6842105263157895
+              },
+              "sitemap-2023-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7647058823529411
+              },
+              "sitemap-2023-09-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7555555555555555
+              },
+              "sitemap-2023-10-video.xml": {
+                "rows": 37,
+                "accuracy": 0.7567567567567568
+              },
+              "sitemap-2023-11-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6785714285714286
+              },
+              "sitemap-2023-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8823529411764706
+              },
+              "sitemap-2026-11-video.xml": {
+                "rows": 2,
+                "accuracy": 0.5
+              }
+            },
+            "paired_vs_first": {
+              "delta": 0.0773,
+              "group_bootstrap_95": [
+                0.06899723891058376,
+                0.08552628520758256
+              ],
+              "errors_fixed": 1263,
+              "errors_introduced": 490
+            }
+          },
+          "v5_fusion": {
+            "accuracy": 0.8128,
+            "inference_s": 105.57604829999946,
+            "confusion": {
+              "FoxNews": {
+                "FoxNews": 3992,
+                "NBC": 1008
+              },
+              "NBC": {
+                "FoxNews": 864,
+                "NBC": 4136
+              }
+            },
+            "slices": {
+              "short_at_most_10": {
+                "rows": 6546,
+                "accuracy": 0.7868927589367553
+              },
+              "longer": {
+                "rows": 3454,
+                "accuracy": 0.8618992472495657
+              },
+              "articles": {
+                "rows": 5000,
+                "accuracy": 0.7984
+              },
+              "sitemap-2011-03-video.xml": {
+                "rows": 4,
+                "accuracy": 0.75
+              },
+              "sitemap-2011-04-video.xml": {
+                "rows": 12,
+                "accuracy": 0.9166666666666666
+              },
+              "sitemap-2011-05-video.xml": {
+                "rows": 13,
+                "accuracy": 0.9230769230769231
+              },
+              "sitemap-2011-06-video.xml": {
+                "rows": 35,
+                "accuracy": 0.7714285714285715
+              },
+              "sitemap-2011-07-video.xml": {
+                "rows": 30,
+                "accuracy": 0.9666666666666667
+              },
+              "sitemap-2011-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.926829268292683
+              },
+              "sitemap-2011-09-video.xml": {
+                "rows": 34,
+                "accuracy": 0.9411764705882353
+              },
+              "sitemap-2011-10-video.xml": {
+                "rows": 39,
+                "accuracy": 0.8974358974358975
+              },
+              "sitemap-2011-11-video.xml": {
+                "rows": 29,
+                "accuracy": 0.8275862068965517
+              },
+              "sitemap-2011-12-video.xml": {
+                "rows": 41,
+                "accuracy": 0.8780487804878049
+              },
+              "sitemap-2012-01-video.xml": {
+                "rows": 47,
+                "accuracy": 0.8936170212765957
+              },
+              "sitemap-2012-02-video.xml": {
+                "rows": 44,
+                "accuracy": 0.8409090909090909
+              },
+              "sitemap-2012-03-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2012-04-video.xml": {
+                "rows": 54,
+                "accuracy": 0.9074074074074074
+              },
+              "sitemap-2012-05-video.xml": {
+                "rows": 44,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2012-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8648648648648649
+              },
+              "sitemap-2012-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.9722222222222222
+              },
+              "sitemap-2012-08-video.xml": {
+                "rows": 48,
+                "accuracy": 0.875
+              },
+              "sitemap-2012-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.90625
+              },
+              "sitemap-2012-10-video.xml": {
+                "rows": 41,
+                "accuracy": 0.9024390243902439
+              },
+              "sitemap-2012-11-video.xml": {
+                "rows": 41,
+                "accuracy": 0.7804878048780488
+              },
+              "sitemap-2012-12-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2013-01-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8518518518518519
+              },
+              "sitemap-2013-02-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7419354838709677
+              },
+              "sitemap-2013-03-video.xml": {
+                "rows": 58,
+                "accuracy": 0.7931034482758621
+              },
+              "sitemap-2013-04-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7555555555555555
+              },
+              "sitemap-2013-05-video.xml": {
+                "rows": 49,
+                "accuracy": 0.7959183673469388
+              },
+              "sitemap-2013-06-video.xml": {
+                "rows": 48,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2013-07-video.xml": {
+                "rows": 49,
+                "accuracy": 0.8775510204081632
+              },
+              "sitemap-2013-08-video.xml": {
+                "rows": 51,
+                "accuracy": 0.7843137254901961
+              },
+              "sitemap-2013-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.8269230769230769
+              },
+              "sitemap-2013-10-video.xml": {
+                "rows": 59,
+                "accuracy": 0.8305084745762712
+              },
+              "sitemap-2013-11-video.xml": {
+                "rows": 36,
+                "accuracy": 0.8055555555555556
+              },
+              "sitemap-2013-12-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8421052631578947
+              },
+              "sitemap-2014-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7586206896551724
+              },
+              "sitemap-2014-02-video.xml": {
+                "rows": 21,
+                "accuracy": 0.7142857142857143
+              },
+              "sitemap-2014-03-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8529411764705882
+              },
+              "sitemap-2014-04-video.xml": {
+                "rows": 21,
+                "accuracy": 0.8095238095238095
+              },
+              "sitemap-2014-05-video.xml": {
+                "rows": 24,
+                "accuracy": 0.875
+              },
+              "sitemap-2014-06-video.xml": {
+                "rows": 22,
+                "accuracy": 0.9545454545454546
+              },
+              "sitemap-2014-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2014-08-video.xml": {
+                "rows": 23,
+                "accuracy": 0.7391304347826086
+              },
+              "sitemap-2014-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.75
+              },
+              "sitemap-2014-10-video.xml": {
+                "rows": 28,
+                "accuracy": 0.75
+              },
+              "sitemap-2014-11-video.xml": {
+                "rows": 11,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2014-12-video.xml": {
+                "rows": 40,
+                "accuracy": 0.825
+              },
+              "sitemap-2015-01-video.xml": {
+                "rows": 22,
+                "accuracy": 0.9090909090909091
+              },
+              "sitemap-2015-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.782608695652174
+              },
+              "sitemap-2015-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.75
+              },
+              "sitemap-2015-04-video.xml": {
+                "rows": 38,
+                "accuracy": 0.868421052631579
+              },
+              "sitemap-2015-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2015-06-video.xml": {
+                "rows": 46,
+                "accuracy": 0.8478260869565217
+              },
+              "sitemap-2015-07-video.xml": {
+                "rows": 44,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2015-08-video.xml": {
+                "rows": 41,
+                "accuracy": 0.8048780487804879
+              },
+              "sitemap-2015-09-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7878787878787878
+              },
+              "sitemap-2015-10-video.xml": {
+                "rows": 42,
+                "accuracy": 0.7619047619047619
+              },
+              "sitemap-2015-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7878787878787878
+              },
+              "sitemap-2015-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.7941176470588235
+              },
+              "sitemap-2016-01-video.xml": {
+                "rows": 29,
+                "accuracy": 0.8620689655172413
+              },
+              "sitemap-2016-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.875
+              },
+              "sitemap-2016-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2016-04-video.xml": {
+                "rows": 25,
+                "accuracy": 0.92
+              },
+              "sitemap-2016-05-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2016-06-video.xml": {
+                "rows": 25,
+                "accuracy": 0.8
+              },
+              "sitemap-2016-07-video.xml": {
+                "rows": 18,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2016-08-video.xml": {
+                "rows": 20,
+                "accuracy": 0.8
+              },
+              "sitemap-2016-09-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8666666666666667
+              },
+              "sitemap-2016-10-video.xml": {
+                "rows": 16,
+                "accuracy": 0.875
+              },
+              "sitemap-2016-11-video.xml": {
+                "rows": 17,
+                "accuracy": 0.7058823529411765
+              },
+              "sitemap-2016-12-video.xml": {
+                "rows": 16,
+                "accuracy": 0.625
+              },
+              "sitemap-2017-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.9615384615384616
+              },
+              "sitemap-2017-02-video.xml": {
+                "rows": 23,
+                "accuracy": 0.8695652173913043
+              },
+              "sitemap-2017-03-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2017-04-video.xml": {
+                "rows": 28,
+                "accuracy": 0.7142857142857143
+              },
+              "sitemap-2017-05-video.xml": {
+                "rows": 18,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2017-06-video.xml": {
+                "rows": 28,
+                "accuracy": 0.7857142857142857
+              },
+              "sitemap-2017-07-video.xml": {
+                "rows": 7,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2017-08-video.xml": {
+                "rows": 16,
+                "accuracy": 0.9375
+              },
+              "sitemap-2017-09-video.xml": {
+                "rows": 20,
+                "accuracy": 0.75
+              },
+              "sitemap-2017-10-video.xml": {
+                "rows": 18,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2017-11-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7727272727272727
+              },
+              "sitemap-2017-12-video.xml": {
+                "rows": 20,
+                "accuracy": 0.8
+              },
+              "sitemap-2018-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.8076923076923077
+              },
+              "sitemap-2018-02-video.xml": {
+                "rows": 14,
+                "accuracy": 0.8571428571428571
+              },
+              "sitemap-2018-03-video.xml": {
+                "rows": 36,
+                "accuracy": 0.6944444444444444
+              },
+              "sitemap-2018-04-video.xml": {
+                "rows": 32,
+                "accuracy": 0.78125
+              },
+              "sitemap-2018-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7741935483870968
+              },
+              "sitemap-2018-06-video.xml": {
+                "rows": 21,
+                "accuracy": 0.8095238095238095
+              },
+              "sitemap-2018-07-video.xml": {
+                "rows": 31,
+                "accuracy": 0.7096774193548387
+              },
+              "sitemap-2018-08-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8157894736842105
+              },
+              "sitemap-2018-09-video.xml": {
+                "rows": 22,
+                "accuracy": 0.7272727272727273
+              },
+              "sitemap-2018-10-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8
+              },
+              "sitemap-2018-11-video.xml": {
+                "rows": 23,
+                "accuracy": 0.6956521739130435
+              },
+              "sitemap-2018-12-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2019-01-video.xml": {
+                "rows": 23,
+                "accuracy": 0.9130434782608695
+              },
+              "sitemap-2019-02-video.xml": {
+                "rows": 24,
+                "accuracy": 0.75
+              },
+              "sitemap-2019-03-video.xml": {
+                "rows": 16,
+                "accuracy": 0.75
+              },
+              "sitemap-2019-04-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2019-05-video.xml": {
+                "rows": 22,
+                "accuracy": 0.8636363636363636
+              },
+              "sitemap-2019-06-video.xml": {
+                "rows": 39,
+                "accuracy": 0.7435897435897436
+              },
+              "sitemap-2019-07-video.xml": {
+                "rows": 54,
+                "accuracy": 0.7407407407407407
+              },
+              "sitemap-2019-08-video.xml": {
+                "rows": 36,
+                "accuracy": 0.8611111111111112
+              },
+              "sitemap-2019-09-video.xml": {
+                "rows": 52,
+                "accuracy": 0.8461538461538461
+              },
+              "sitemap-2019-10-video.xml": {
+                "rows": 38,
+                "accuracy": 0.9210526315789473
+              },
+              "sitemap-2019-11-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8444444444444444
+              },
+              "sitemap-2019-12-video.xml": {
+                "rows": 50,
+                "accuracy": 0.88
+              },
+              "sitemap-2020-01-video.xml": {
+                "rows": 26,
+                "accuracy": 0.9230769230769231
+              },
+              "sitemap-2020-02-video.xml": {
+                "rows": 40,
+                "accuracy": 0.8
+              },
+              "sitemap-2020-03-video.xml": {
+                "rows": 31,
+                "accuracy": 0.9032258064516129
+              },
+              "sitemap-2020-04-video.xml": {
+                "rows": 47,
+                "accuracy": 0.7872340425531915
+              },
+              "sitemap-2020-05-video.xml": {
+                "rows": 38,
+                "accuracy": 0.7894736842105263
+              },
+              "sitemap-2020-06-video.xml": {
+                "rows": 42,
+                "accuracy": 0.7380952380952381
+              },
+              "sitemap-2020-07-video.xml": {
+                "rows": 23,
+                "accuracy": 0.8260869565217391
+              },
+              "sitemap-2020-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8235294117647058
+              },
+              "sitemap-2020-09-video.xml": {
+                "rows": 27,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2020-10-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2020-11-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8787878787878788
+              },
+              "sitemap-2020-12-video.xml": {
+                "rows": 26,
+                "accuracy": 0.8076923076923077
+              },
+              "sitemap-2021-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.9
+              },
+              "sitemap-2021-02-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7931034482758621
+              },
+              "sitemap-2021-03-video.xml": {
+                "rows": 28,
+                "accuracy": 0.9285714285714286
+              },
+              "sitemap-2021-04-video.xml": {
+                "rows": 26,
+                "accuracy": 0.7692307692307693
+              },
+              "sitemap-2021-05-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8484848484848485
+              },
+              "sitemap-2021-06-video.xml": {
+                "rows": 37,
+                "accuracy": 0.9459459459459459
+              },
+              "sitemap-2021-07-video.xml": {
+                "rows": 33,
+                "accuracy": 0.7575757575757576
+              },
+              "sitemap-2021-08-video.xml": {
+                "rows": 27,
+                "accuracy": 0.8888888888888888
+              },
+              "sitemap-2021-09-video.xml": {
+                "rows": 28,
+                "accuracy": 0.8214285714285714
+              },
+              "sitemap-2021-10-video.xml": {
+                "rows": 29,
+                "accuracy": 0.7931034482758621
+              },
+              "sitemap-2021-11-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8157894736842105
+              },
+              "sitemap-2021-12-video.xml": {
+                "rows": 37,
+                "accuracy": 0.7027027027027027
+              },
+              "sitemap-2022-01-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8
+              },
+              "sitemap-2022-02-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8648648648648649
+              },
+              "sitemap-2022-03-video.xml": {
+                "rows": 52,
+                "accuracy": 0.75
+              },
+              "sitemap-2022-04-video.xml": {
+                "rows": 44,
+                "accuracy": 0.9318181818181818
+              },
+              "sitemap-2022-05-video.xml": {
+                "rows": 41,
+                "accuracy": 0.8048780487804879
+              },
+              "sitemap-2022-06-video.xml": {
+                "rows": 50,
+                "accuracy": 0.92
+              },
+              "sitemap-2022-07-video.xml": {
+                "rows": 36,
+                "accuracy": 0.6666666666666666
+              },
+              "sitemap-2022-08-video.xml": {
+                "rows": 45,
+                "accuracy": 0.8
+              },
+              "sitemap-2022-09-video.xml": {
+                "rows": 32,
+                "accuracy": 0.71875
+              },
+              "sitemap-2022-10-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8285714285714286
+              },
+              "sitemap-2022-11-video.xml": {
+                "rows": 48,
+                "accuracy": 0.9583333333333334
+              },
+              "sitemap-2022-12-video.xml": {
+                "rows": 30,
+                "accuracy": 0.7666666666666667
+              },
+              "sitemap-2023-01-video.xml": {
+                "rows": 30,
+                "accuracy": 0.8333333333333334
+              },
+              "sitemap-2023-02-video.xml": {
+                "rows": 45,
+                "accuracy": 0.9111111111111111
+              },
+              "sitemap-2023-03-video.xml": {
+                "rows": 35,
+                "accuracy": 0.8857142857142857
+              },
+              "sitemap-2023-04-video.xml": {
+                "rows": 33,
+                "accuracy": 0.8181818181818182
+              },
+              "sitemap-2023-05-video.xml": {
+                "rows": 31,
+                "accuracy": 0.8709677419354839
+              },
+              "sitemap-2023-06-video.xml": {
+                "rows": 33,
+                "accuracy": 0.9090909090909091
+              },
+              "sitemap-2023-07-video.xml": {
+                "rows": 38,
+                "accuracy": 0.8421052631578947
+              },
+              "sitemap-2023-08-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8529411764705882
+              },
+              "sitemap-2023-09-video.xml": {
+                "rows": 45,
+                "accuracy": 0.7777777777777778
+              },
+              "sitemap-2023-10-video.xml": {
+                "rows": 37,
+                "accuracy": 0.8648648648648649
+              },
+              "sitemap-2023-11-video.xml": {
+                "rows": 28,
+                "accuracy": 0.6785714285714286
+              },
+              "sitemap-2023-12-video.xml": {
+                "rows": 34,
+                "accuracy": 0.8529411764705882
+              },
+              "sitemap-2026-11-video.xml": {
+                "rows": 2,
+                "accuracy": 1.0
+              }
+            },
+            "paired_vs_first": {
+              "delta": 0.1244,
+              "group_bootstrap_95": [
+                0.11564976656057921,
+                0.13300641737533125
+              ],
+              "errors_fixed": 1627,
+              "errors_introduced": 383
+            }
+          }
+        }
+      }
+    },
+    "audit": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:36:04+00:00",
+      "ended_at": "2026-11-26T23:40:24+00:00",
+      "result": {
+        "lock": {
+          "dev_winner": "v5_fusion",
+          "data_sha256": "715c2ffaa9ba4b346905a14699d3d5d81c94c88e20612e709423e940a2cb81c6",
+          "candidates": [
+            {
+              "name": "v5_coverage_package",
+              "path": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\submission\\v5_coverage_package",
+              "sha256": {
+                "model.pt": "2777f8a440bfe460798c1cc31a8955d5c251470ef5255feda34b09bfcbc12355",
+                "model.py": "28ebbff601b96f71d6cf639084a3ba66981ea57d4981db9d29123d16c0dd70ce",
+                "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+              }
+            },
+            {
+              "name": "v5_combined_package",
+              "path": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\submission\\v5_combined_package",
+              "sha256": {
+                "model.pt": "8fbc70b0c0c0170deb4427c49ffe9093c2b0c29024be5a845c2c80e6e799e484",
+                "model.py": "47ca7f00bf8dea318b1e170d11fbd2892101b8aa6835c79fd6dc214eb96633f3",
+                "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+              }
+            }
+          ]
+        },
+        "audit": {
+          "split": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\data\\v5\\a\\audit.csv",
+          "rows": 10000,
+          "groups": 9698,
+          "models": {
+            "v4_official": {
+              "accuracy": 0.7098,
+              "inference_s": 76.40053240000088,
+              "confusion": {
+                "FoxNews": {
+                  "FoxNews": 3860,
+                  "NBC": 1140
+                },
+                "NBC": {
+                  "FoxNews": 1762,
+                  "NBC": 3238
+                }
+              },
+              "slices": {
+                "short_at_most_10": {
+                  "rows": 6047,
+                  "accuracy": 0.6823218124689929
+                },
+                "longer": {
+                  "rows": 3953,
+                  "accuracy": 0.7518340500885403
+                },
+                "articles": {
+                  "rows": 5000,
+                  "accuracy": 0.772
+                },
+                "sitemap-2010-10-video.xml": {
+                  "rows": 1,
+                  "accuracy": 1.0
+                },
+                "sitemap-2011-04-video.xml": {
+                  "rows": 11,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2011-05-video.xml": {
+                  "rows": 13,
+                  "accuracy": 0.7692307692307693
+                },
+                "sitemap-2011-06-video.xml": {
+                  "rows": 16,
+                  "accuracy": 0.8125
+                },
+                "sitemap-2011-07-video.xml": {
+                  "rows": 9,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2011-08-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.9259259259259259
+                },
+                "sitemap-2011-09-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.6774193548387096
+                },
+                "sitemap-2011-10-video.xml": {
+                  "rows": 44,
+                  "accuracy": 0.6590909090909091
+                },
+                "sitemap-2011-11-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.5217391304347826
+                },
+                "sitemap-2011-12-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.7058823529411765
+                },
+                "sitemap-2012-01-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.7931034482758621
+                },
+                "sitemap-2012-02-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.8857142857142857
+                },
+                "sitemap-2012-03-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.75
+                },
+                "sitemap-2012-04-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.7666666666666667
+                },
+                "sitemap-2012-05-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.76
+                },
+                "sitemap-2012-06-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.8
+                },
+                "sitemap-2012-07-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6785714285714286
+                },
+                "sitemap-2012-08-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.59375
+                },
+                "sitemap-2012-09-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2012-10-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.8484848484848485
+                },
+                "sitemap-2012-11-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.6470588235294118
+                },
+                "sitemap-2012-12-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.5833333333333334
+                },
+                "sitemap-2013-01-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.7058823529411765
+                },
+                "sitemap-2013-02-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.4838709677419355
+                },
+                "sitemap-2013-03-video.xml": {
+                  "rows": 36,
+                  "accuracy": 0.6111111111111112
+                },
+                "sitemap-2013-04-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.6206896551724138
+                },
+                "sitemap-2013-05-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.5208333333333334
+                },
+                "sitemap-2013-06-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.725
+                },
+                "sitemap-2013-07-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.6923076923076923
+                },
+                "sitemap-2013-08-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.7368421052631579
+                },
+                "sitemap-2013-09-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.48484848484848486
+                },
+                "sitemap-2013-10-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.5
+                },
+                "sitemap-2013-11-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.4090909090909091
+                },
+                "sitemap-2013-12-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-01-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7222222222222222
+                },
+                "sitemap-2014-02-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2014-03-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.4666666666666667
+                },
+                "sitemap-2014-04-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.5714285714285714
+                },
+                "sitemap-2014-05-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.4642857142857143
+                },
+                "sitemap-2014-06-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.35294117647058826
+                },
+                "sitemap-2014-07-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.4666666666666667
+                },
+                "sitemap-2014-08-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-09-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-10-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2014-11-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.5714285714285714
+                },
+                "sitemap-2014-12-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.5294117647058824
+                },
+                "sitemap-2015-01-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.5217391304347826
+                },
+                "sitemap-2015-02-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.5833333333333334
+                },
+                "sitemap-2015-03-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.4857142857142857
+                },
+                "sitemap-2015-04-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6521739130434783
+                },
+                "sitemap-2015-05-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6521739130434783
+                },
+                "sitemap-2015-06-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.4482758620689655
+                },
+                "sitemap-2015-07-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.75
+                },
+                "sitemap-2015-08-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6086956521739131
+                },
+                "sitemap-2015-09-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.5
+                },
+                "sitemap-2015-10-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.6756756756756757
+                },
+                "sitemap-2015-11-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.7391304347826086
+                },
+                "sitemap-2015-12-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.36363636363636365
+                },
+                "sitemap-2016-01-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.5806451612903226
+                },
+                "sitemap-2016-02-video.xml": {
+                  "rows": 20,
+                  "accuracy": 0.55
+                },
+                "sitemap-2016-03-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.42105263157894735
+                },
+                "sitemap-2016-04-video.xml": {
+                  "rows": 12,
+                  "accuracy": 1.0
+                },
+                "sitemap-2016-05-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.45454545454545453
+                },
+                "sitemap-2016-06-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.5454545454545454
+                },
+                "sitemap-2016-07-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2016-08-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.5238095238095238
+                },
+                "sitemap-2016-09-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.8
+                },
+                "sitemap-2016-10-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.6
+                },
+                "sitemap-2016-11-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7777777777777778
+                },
+                "sitemap-2016-12-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2017-01-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.5714285714285714
+                },
+                "sitemap-2017-02-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.6470588235294118
+                },
+                "sitemap-2017-03-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.6111111111111112
+                },
+                "sitemap-2017-04-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2017-05-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2017-06-video.xml": {
+                  "rows": 20,
+                  "accuracy": 0.75
+                },
+                "sitemap-2017-07-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.6923076923076923
+                },
+                "sitemap-2017-08-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7222222222222222
+                },
+                "sitemap-2017-09-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6521739130434783
+                },
+                "sitemap-2017-10-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.68
+                },
+                "sitemap-2017-11-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.5789473684210527
+                },
+                "sitemap-2017-12-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.7272727272727273
+                },
+                "sitemap-2018-01-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.6428571428571429
+                },
+                "sitemap-2018-02-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.5652173913043478
+                },
+                "sitemap-2018-03-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2018-04-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2018-05-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.48148148148148145
+                },
+                "sitemap-2018-06-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.4782608695652174
+                },
+                "sitemap-2018-07-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2018-08-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.625
+                },
+                "sitemap-2018-09-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.56
+                },
+                "sitemap-2018-10-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.75
+                },
+                "sitemap-2018-11-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.6285714285714286
+                },
+                "sitemap-2018-12-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6785714285714286
+                },
+                "sitemap-2019-01-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2019-02-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.78125
+                },
+                "sitemap-2019-03-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.5789473684210527
+                },
+                "sitemap-2019-04-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.6153846153846154
+                },
+                "sitemap-2019-05-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.5172413793103449
+                },
+                "sitemap-2019-06-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.4864864864864865
+                },
+                "sitemap-2019-07-video.xml": {
+                  "rows": 47,
+                  "accuracy": 0.5531914893617021
+                },
+                "sitemap-2019-08-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.6578947368421053
+                },
+                "sitemap-2019-09-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.5853658536585366
+                },
+                "sitemap-2019-10-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.5652173913043478
+                },
+                "sitemap-2019-11-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.47058823529411764
+                },
+                "sitemap-2019-12-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.47368421052631576
+                },
+                "sitemap-2020-01-video.xml": {
+                  "rows": 45,
+                  "accuracy": 0.5111111111111111
+                },
+                "sitemap-2020-02-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.75
+                },
+                "sitemap-2020-03-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.41935483870967744
+                },
+                "sitemap-2020-04-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.45
+                },
+                "sitemap-2020-05-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.3333333333333333
+                },
+                "sitemap-2020-06-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.34615384615384615
+                },
+                "sitemap-2020-07-video.xml": {
+                  "rows": 39,
+                  "accuracy": 0.46153846153846156
+                },
+                "sitemap-2020-08-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.53125
+                },
+                "sitemap-2020-09-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.7
+                },
+                "sitemap-2020-10-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.5806451612903226
+                },
+                "sitemap-2020-11-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.39285714285714285
+                },
+                "sitemap-2020-12-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.41379310344827586
+                },
+                "sitemap-2021-01-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.4166666666666667
+                },
+                "sitemap-2021-02-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.44
+                },
+                "sitemap-2021-03-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.5416666666666666
+                },
+                "sitemap-2021-04-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6428571428571429
+                },
+                "sitemap-2021-05-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.5172413793103449
+                },
+                "sitemap-2021-06-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2021-07-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.4864864864864865
+                },
+                "sitemap-2021-08-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.30303030303030304
+                },
+                "sitemap-2021-09-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.6216216216216216
+                },
+                "sitemap-2021-10-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.35
+                },
+                "sitemap-2021-11-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.45454545454545453
+                },
+                "sitemap-2021-12-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6071428571428571
+                },
+                "sitemap-2022-01-video.xml": {
+                  "rows": 36,
+                  "accuracy": 0.5277777777777778
+                },
+                "sitemap-2022-02-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.6585365853658537
+                },
+                "sitemap-2022-03-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.625
+                },
+                "sitemap-2022-04-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.4
+                },
+                "sitemap-2022-05-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.6739130434782609
+                },
+                "sitemap-2022-06-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.7674418604651163
+                },
+                "sitemap-2022-07-video.xml": {
+                  "rows": 52,
+                  "accuracy": 0.5769230769230769
+                },
+                "sitemap-2022-08-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.7291666666666666
+                },
+                "sitemap-2022-09-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.6744186046511628
+                },
+                "sitemap-2022-10-video.xml": {
+                  "rows": 47,
+                  "accuracy": 0.7021276595744681
+                },
+                "sitemap-2022-11-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.7105263157894737
+                },
+                "sitemap-2022-12-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.8780487804878049
+                },
+                "sitemap-2023-01-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.6
+                },
+                "sitemap-2023-02-video.xml": {
+                  "rows": 56,
+                  "accuracy": 0.6785714285714286
+                },
+                "sitemap-2023-03-video.xml": {
+                  "rows": 53,
+                  "accuracy": 0.7547169811320755
+                },
+                "sitemap-2023-04-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.6739130434782609
+                },
+                "sitemap-2023-05-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.7906976744186046
+                },
+                "sitemap-2023-06-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2023-07-video.xml": {
+                  "rows": 45,
+                  "accuracy": 0.7333333333333333
+                },
+                "sitemap-2023-08-video.xml": {
+                  "rows": 42,
+                  "accuracy": 0.7619047619047619
+                },
+                "sitemap-2023-09-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.7241379310344828
+                },
+                "sitemap-2023-10-video.xml": {
+                  "rows": 53,
+                  "accuracy": 0.8490566037735849
+                },
+                "sitemap-2023-11-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.6333333333333333
+                },
+                "sitemap-2023-12-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.7368421052631579
+                },
+                "sitemap-2026-11-article.xml": {
+                  "rows": 115,
+                  "accuracy": 0.808695652173913
+                },
+                "sitemap-2026-11-video.xml": {
+                  "rows": 6,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-curations": {
+                  "rows": 471,
+                  "accuracy": 0.8386411889596603
+                },
+                "sitemap-select.xml": {
+                  "rows": 10,
+                  "accuracy": 0.8
+                }
+              }
+            },
+            "v5_coverage_package": {
+              "accuracy": 0.7098,
+              "inference_s": 76.00738119999914,
+              "confusion": {
+                "FoxNews": {
+                  "FoxNews": 3860,
+                  "NBC": 1140
+                },
+                "NBC": {
+                  "FoxNews": 1762,
+                  "NBC": 3238
+                }
+              },
+              "slices": {
+                "short_at_most_10": {
+                  "rows": 6047,
+                  "accuracy": 0.6823218124689929
+                },
+                "longer": {
+                  "rows": 3953,
+                  "accuracy": 0.7518340500885403
+                },
+                "articles": {
+                  "rows": 5000,
+                  "accuracy": 0.772
+                },
+                "sitemap-2010-10-video.xml": {
+                  "rows": 1,
+                  "accuracy": 1.0
+                },
+                "sitemap-2011-04-video.xml": {
+                  "rows": 11,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2011-05-video.xml": {
+                  "rows": 13,
+                  "accuracy": 0.7692307692307693
+                },
+                "sitemap-2011-06-video.xml": {
+                  "rows": 16,
+                  "accuracy": 0.8125
+                },
+                "sitemap-2011-07-video.xml": {
+                  "rows": 9,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2011-08-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.9259259259259259
+                },
+                "sitemap-2011-09-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.6774193548387096
+                },
+                "sitemap-2011-10-video.xml": {
+                  "rows": 44,
+                  "accuracy": 0.6590909090909091
+                },
+                "sitemap-2011-11-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.5217391304347826
+                },
+                "sitemap-2011-12-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.7058823529411765
+                },
+                "sitemap-2012-01-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.7931034482758621
+                },
+                "sitemap-2012-02-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.8857142857142857
+                },
+                "sitemap-2012-03-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.75
+                },
+                "sitemap-2012-04-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.7666666666666667
+                },
+                "sitemap-2012-05-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.76
+                },
+                "sitemap-2012-06-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.8
+                },
+                "sitemap-2012-07-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6785714285714286
+                },
+                "sitemap-2012-08-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.59375
+                },
+                "sitemap-2012-09-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2012-10-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.8484848484848485
+                },
+                "sitemap-2012-11-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.6470588235294118
+                },
+                "sitemap-2012-12-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.5833333333333334
+                },
+                "sitemap-2013-01-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.7058823529411765
+                },
+                "sitemap-2013-02-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.4838709677419355
+                },
+                "sitemap-2013-03-video.xml": {
+                  "rows": 36,
+                  "accuracy": 0.6111111111111112
+                },
+                "sitemap-2013-04-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.6206896551724138
+                },
+                "sitemap-2013-05-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.5208333333333334
+                },
+                "sitemap-2013-06-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.725
+                },
+                "sitemap-2013-07-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.6923076923076923
+                },
+                "sitemap-2013-08-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.7368421052631579
+                },
+                "sitemap-2013-09-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.48484848484848486
+                },
+                "sitemap-2013-10-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.5
+                },
+                "sitemap-2013-11-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.4090909090909091
+                },
+                "sitemap-2013-12-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-01-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7222222222222222
+                },
+                "sitemap-2014-02-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2014-03-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.4666666666666667
+                },
+                "sitemap-2014-04-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.5714285714285714
+                },
+                "sitemap-2014-05-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.4642857142857143
+                },
+                "sitemap-2014-06-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.35294117647058826
+                },
+                "sitemap-2014-07-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.4666666666666667
+                },
+                "sitemap-2014-08-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-09-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-10-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2014-11-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.5714285714285714
+                },
+                "sitemap-2014-12-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.5294117647058824
+                },
+                "sitemap-2015-01-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.5217391304347826
+                },
+                "sitemap-2015-02-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.5833333333333334
+                },
+                "sitemap-2015-03-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.4857142857142857
+                },
+                "sitemap-2015-04-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6521739130434783
+                },
+                "sitemap-2015-05-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6521739130434783
+                },
+                "sitemap-2015-06-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.4482758620689655
+                },
+                "sitemap-2015-07-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.75
+                },
+                "sitemap-2015-08-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6086956521739131
+                },
+                "sitemap-2015-09-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.5
+                },
+                "sitemap-2015-10-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.6756756756756757
+                },
+                "sitemap-2015-11-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.7391304347826086
+                },
+                "sitemap-2015-12-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.36363636363636365
+                },
+                "sitemap-2016-01-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.5806451612903226
+                },
+                "sitemap-2016-02-video.xml": {
+                  "rows": 20,
+                  "accuracy": 0.55
+                },
+                "sitemap-2016-03-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.42105263157894735
+                },
+                "sitemap-2016-04-video.xml": {
+                  "rows": 12,
+                  "accuracy": 1.0
+                },
+                "sitemap-2016-05-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.45454545454545453
+                },
+                "sitemap-2016-06-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.5454545454545454
+                },
+                "sitemap-2016-07-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2016-08-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.5238095238095238
+                },
+                "sitemap-2016-09-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.8
+                },
+                "sitemap-2016-10-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.6
+                },
+                "sitemap-2016-11-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7777777777777778
+                },
+                "sitemap-2016-12-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2017-01-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.5714285714285714
+                },
+                "sitemap-2017-02-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.6470588235294118
+                },
+                "sitemap-2017-03-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.6111111111111112
+                },
+                "sitemap-2017-04-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2017-05-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2017-06-video.xml": {
+                  "rows": 20,
+                  "accuracy": 0.75
+                },
+                "sitemap-2017-07-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.6923076923076923
+                },
+                "sitemap-2017-08-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7222222222222222
+                },
+                "sitemap-2017-09-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6521739130434783
+                },
+                "sitemap-2017-10-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.68
+                },
+                "sitemap-2017-11-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.5789473684210527
+                },
+                "sitemap-2017-12-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.7272727272727273
+                },
+                "sitemap-2018-01-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.6428571428571429
+                },
+                "sitemap-2018-02-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.5652173913043478
+                },
+                "sitemap-2018-03-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2018-04-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2018-05-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.48148148148148145
+                },
+                "sitemap-2018-06-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.4782608695652174
+                },
+                "sitemap-2018-07-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2018-08-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.625
+                },
+                "sitemap-2018-09-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.56
+                },
+                "sitemap-2018-10-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.75
+                },
+                "sitemap-2018-11-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.6285714285714286
+                },
+                "sitemap-2018-12-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6785714285714286
+                },
+                "sitemap-2019-01-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2019-02-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.78125
+                },
+                "sitemap-2019-03-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.5789473684210527
+                },
+                "sitemap-2019-04-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.6153846153846154
+                },
+                "sitemap-2019-05-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.5172413793103449
+                },
+                "sitemap-2019-06-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.4864864864864865
+                },
+                "sitemap-2019-07-video.xml": {
+                  "rows": 47,
+                  "accuracy": 0.5531914893617021
+                },
+                "sitemap-2019-08-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.6578947368421053
+                },
+                "sitemap-2019-09-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.5853658536585366
+                },
+                "sitemap-2019-10-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.5652173913043478
+                },
+                "sitemap-2019-11-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.47058823529411764
+                },
+                "sitemap-2019-12-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.47368421052631576
+                },
+                "sitemap-2020-01-video.xml": {
+                  "rows": 45,
+                  "accuracy": 0.5111111111111111
+                },
+                "sitemap-2020-02-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.75
+                },
+                "sitemap-2020-03-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.41935483870967744
+                },
+                "sitemap-2020-04-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.45
+                },
+                "sitemap-2020-05-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.3333333333333333
+                },
+                "sitemap-2020-06-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.34615384615384615
+                },
+                "sitemap-2020-07-video.xml": {
+                  "rows": 39,
+                  "accuracy": 0.46153846153846156
+                },
+                "sitemap-2020-08-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.53125
+                },
+                "sitemap-2020-09-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.7
+                },
+                "sitemap-2020-10-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.5806451612903226
+                },
+                "sitemap-2020-11-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.39285714285714285
+                },
+                "sitemap-2020-12-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.41379310344827586
+                },
+                "sitemap-2021-01-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.4166666666666667
+                },
+                "sitemap-2021-02-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.44
+                },
+                "sitemap-2021-03-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.5416666666666666
+                },
+                "sitemap-2021-04-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6428571428571429
+                },
+                "sitemap-2021-05-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.5172413793103449
+                },
+                "sitemap-2021-06-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2021-07-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.4864864864864865
+                },
+                "sitemap-2021-08-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.30303030303030304
+                },
+                "sitemap-2021-09-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.6216216216216216
+                },
+                "sitemap-2021-10-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.35
+                },
+                "sitemap-2021-11-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.45454545454545453
+                },
+                "sitemap-2021-12-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.6071428571428571
+                },
+                "sitemap-2022-01-video.xml": {
+                  "rows": 36,
+                  "accuracy": 0.5277777777777778
+                },
+                "sitemap-2022-02-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.6585365853658537
+                },
+                "sitemap-2022-03-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.625
+                },
+                "sitemap-2022-04-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.4
+                },
+                "sitemap-2022-05-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.6739130434782609
+                },
+                "sitemap-2022-06-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.7674418604651163
+                },
+                "sitemap-2022-07-video.xml": {
+                  "rows": 52,
+                  "accuracy": 0.5769230769230769
+                },
+                "sitemap-2022-08-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.7291666666666666
+                },
+                "sitemap-2022-09-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.6744186046511628
+                },
+                "sitemap-2022-10-video.xml": {
+                  "rows": 47,
+                  "accuracy": 0.7021276595744681
+                },
+                "sitemap-2022-11-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.7105263157894737
+                },
+                "sitemap-2022-12-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.8780487804878049
+                },
+                "sitemap-2023-01-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.6
+                },
+                "sitemap-2023-02-video.xml": {
+                  "rows": 56,
+                  "accuracy": 0.6785714285714286
+                },
+                "sitemap-2023-03-video.xml": {
+                  "rows": 53,
+                  "accuracy": 0.7547169811320755
+                },
+                "sitemap-2023-04-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.6739130434782609
+                },
+                "sitemap-2023-05-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.7906976744186046
+                },
+                "sitemap-2023-06-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2023-07-video.xml": {
+                  "rows": 45,
+                  "accuracy": 0.7333333333333333
+                },
+                "sitemap-2023-08-video.xml": {
+                  "rows": 42,
+                  "accuracy": 0.7619047619047619
+                },
+                "sitemap-2023-09-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.7241379310344828
+                },
+                "sitemap-2023-10-video.xml": {
+                  "rows": 53,
+                  "accuracy": 0.8490566037735849
+                },
+                "sitemap-2023-11-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.6333333333333333
+                },
+                "sitemap-2023-12-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.7368421052631579
+                },
+                "sitemap-2026-11-article.xml": {
+                  "rows": 115,
+                  "accuracy": 0.808695652173913
+                },
+                "sitemap-2026-11-video.xml": {
+                  "rows": 6,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-curations": {
+                  "rows": 471,
+                  "accuracy": 0.8386411889596603
+                },
+                "sitemap-select.xml": {
+                  "rows": 10,
+                  "accuracy": 0.8
+                }
+              },
+              "paired_vs_first": {
+                "delta": 0.0,
+                "group_bootstrap_95": [
+                  0.0,
+                  0.0
+                ],
+                "errors_fixed": 0,
+                "errors_introduced": 0
+              }
+            },
+            "v5_combined_package": {
+              "accuracy": 0.8215,
+              "inference_s": 100.36208019999867,
+              "confusion": {
+                "FoxNews": {
+                  "FoxNews": 4011,
+                  "NBC": 989
+                },
+                "NBC": {
+                  "FoxNews": 796,
+                  "NBC": 4204
+                }
+              },
+              "slices": {
+                "short_at_most_10": {
+                  "rows": 6047,
+                  "accuracy": 0.7879940466346949
+                },
+                "longer": {
+                  "rows": 3953,
+                  "accuracy": 0.8727548697192006
+                },
+                "articles": {
+                  "rows": 5000,
+                  "accuracy": 0.8022
+                },
+                "sitemap-2010-10-video.xml": {
+                  "rows": 1,
+                  "accuracy": 1.0
+                },
+                "sitemap-2011-04-video.xml": {
+                  "rows": 11,
+                  "accuracy": 0.8181818181818182
+                },
+                "sitemap-2011-05-video.xml": {
+                  "rows": 13,
+                  "accuracy": 0.8461538461538461
+                },
+                "sitemap-2011-06-video.xml": {
+                  "rows": 16,
+                  "accuracy": 0.9375
+                },
+                "sitemap-2011-07-video.xml": {
+                  "rows": 9,
+                  "accuracy": 1.0
+                },
+                "sitemap-2011-08-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.8888888888888888
+                },
+                "sitemap-2011-09-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.7741935483870968
+                },
+                "sitemap-2011-10-video.xml": {
+                  "rows": 44,
+                  "accuracy": 0.9090909090909091
+                },
+                "sitemap-2011-11-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.9565217391304348
+                },
+                "sitemap-2011-12-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.8529411764705882
+                },
+                "sitemap-2012-01-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.896551724137931
+                },
+                "sitemap-2012-02-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.9142857142857143
+                },
+                "sitemap-2012-03-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.825
+                },
+                "sitemap-2012-04-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.9
+                },
+                "sitemap-2012-05-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.84
+                },
+                "sitemap-2012-06-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.875
+                },
+                "sitemap-2012-07-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2012-08-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.90625
+                },
+                "sitemap-2012-09-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.9
+                },
+                "sitemap-2012-10-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.9090909090909091
+                },
+                "sitemap-2012-11-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.7647058823529411
+                },
+                "sitemap-2012-12-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2013-01-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.8235294117647058
+                },
+                "sitemap-2013-02-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.7419354838709677
+                },
+                "sitemap-2013-03-video.xml": {
+                  "rows": 36,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2013-04-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.8275862068965517
+                },
+                "sitemap-2013-05-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.7916666666666666
+                },
+                "sitemap-2013-06-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.925
+                },
+                "sitemap-2013-07-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.8846153846153846
+                },
+                "sitemap-2013-08-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.9473684210526315
+                },
+                "sitemap-2013-09-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.8484848484848485
+                },
+                "sitemap-2013-10-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.7692307692307693
+                },
+                "sitemap-2013-11-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.7727272727272727
+                },
+                "sitemap-2013-12-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.9583333333333334
+                },
+                "sitemap-2014-01-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.9444444444444444
+                },
+                "sitemap-2014-02-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.9285714285714286
+                },
+                "sitemap-2014-03-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.8666666666666667
+                },
+                "sitemap-2014-04-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.9285714285714286
+                },
+                "sitemap-2014-05-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.9285714285714286
+                },
+                "sitemap-2014-06-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.9411764705882353
+                },
+                "sitemap-2014-07-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.9333333333333333
+                },
+                "sitemap-2014-08-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.8666666666666667
+                },
+                "sitemap-2014-09-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2014-10-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.9047619047619048
+                },
+                "sitemap-2014-11-video.xml": {
+                  "rows": 14,
+                  "accuracy": 1.0
+                },
+                "sitemap-2014-12-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.6470588235294118
+                },
+                "sitemap-2015-01-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.8260869565217391
+                },
+                "sitemap-2015-02-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2015-03-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.7142857142857143
+                },
+                "sitemap-2015-04-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.8260869565217391
+                },
+                "sitemap-2015-05-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.9130434782608695
+                },
+                "sitemap-2015-06-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.6896551724137931
+                },
+                "sitemap-2015-07-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.9166666666666666
+                },
+                "sitemap-2015-08-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.8260869565217391
+                },
+                "sitemap-2015-09-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.78125
+                },
+                "sitemap-2015-10-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.8648648648648649
+                },
+                "sitemap-2015-11-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.9565217391304348
+                },
+                "sitemap-2015-12-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.7727272727272727
+                },
+                "sitemap-2016-01-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.8064516129032258
+                },
+                "sitemap-2016-02-video.xml": {
+                  "rows": 20,
+                  "accuracy": 0.8
+                },
+                "sitemap-2016-03-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.9473684210526315
+                },
+                "sitemap-2016-04-video.xml": {
+                  "rows": 12,
+                  "accuracy": 1.0
+                },
+                "sitemap-2016-05-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.6363636363636364
+                },
+                "sitemap-2016-06-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.7272727272727273
+                },
+                "sitemap-2016-07-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.9047619047619048
+                },
+                "sitemap-2016-08-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.8095238095238095
+                },
+                "sitemap-2016-09-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.88
+                },
+                "sitemap-2016-10-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.8
+                },
+                "sitemap-2016-11-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2016-12-video.xml": {
+                  "rows": 15,
+                  "accuracy": 0.8666666666666667
+                },
+                "sitemap-2017-01-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.7619047619047619
+                },
+                "sitemap-2017-02-video.xml": {
+                  "rows": 17,
+                  "accuracy": 0.8235294117647058
+                },
+                "sitemap-2017-03-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-2017-04-video.xml": {
+                  "rows": 21,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2017-05-video.xml": {
+                  "rows": 12,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2017-06-video.xml": {
+                  "rows": 20,
+                  "accuracy": 0.9
+                },
+                "sitemap-2017-07-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.8846153846153846
+                },
+                "sitemap-2017-08-video.xml": {
+                  "rows": 18,
+                  "accuracy": 0.7777777777777778
+                },
+                "sitemap-2017-09-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.8260869565217391
+                },
+                "sitemap-2017-10-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.8
+                },
+                "sitemap-2017-11-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.8421052631578947
+                },
+                "sitemap-2017-12-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.8636363636363636
+                },
+                "sitemap-2018-01-video.xml": {
+                  "rows": 14,
+                  "accuracy": 0.7857142857142857
+                },
+                "sitemap-2018-02-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.8260869565217391
+                },
+                "sitemap-2018-03-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.8181818181818182
+                },
+                "sitemap-2018-04-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.8148148148148148
+                },
+                "sitemap-2018-05-video.xml": {
+                  "rows": 27,
+                  "accuracy": 0.6296296296296297
+                },
+                "sitemap-2018-06-video.xml": {
+                  "rows": 23,
+                  "accuracy": 0.6956521739130435
+                },
+                "sitemap-2018-07-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.9583333333333334
+                },
+                "sitemap-2018-08-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.7916666666666666
+                },
+                "sitemap-2018-09-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.84
+                },
+                "sitemap-2018-10-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2018-11-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.7714285714285715
+                },
+                "sitemap-2018-12-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2019-01-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.8181818181818182
+                },
+                "sitemap-2019-02-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.84375
+                },
+                "sitemap-2019-03-video.xml": {
+                  "rows": 19,
+                  "accuracy": 0.8947368421052632
+                },
+                "sitemap-2019-04-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.7692307692307693
+                },
+                "sitemap-2019-05-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.7931034482758621
+                },
+                "sitemap-2019-06-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.918918918918919
+                },
+                "sitemap-2019-07-video.xml": {
+                  "rows": 47,
+                  "accuracy": 0.8297872340425532
+                },
+                "sitemap-2019-08-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.8421052631578947
+                },
+                "sitemap-2019-09-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.7317073170731707
+                },
+                "sitemap-2019-10-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.8260869565217391
+                },
+                "sitemap-2019-11-video.xml": {
+                  "rows": 34,
+                  "accuracy": 0.7352941176470589
+                },
+                "sitemap-2019-12-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.7894736842105263
+                },
+                "sitemap-2020-01-video.xml": {
+                  "rows": 45,
+                  "accuracy": 0.9111111111111111
+                },
+                "sitemap-2020-02-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.875
+                },
+                "sitemap-2020-03-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.7741935483870968
+                },
+                "sitemap-2020-04-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.9
+                },
+                "sitemap-2020-05-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.7333333333333333
+                },
+                "sitemap-2020-06-video.xml": {
+                  "rows": 26,
+                  "accuracy": 0.8076923076923077
+                },
+                "sitemap-2020-07-video.xml": {
+                  "rows": 39,
+                  "accuracy": 0.7948717948717948
+                },
+                "sitemap-2020-08-video.xml": {
+                  "rows": 32,
+                  "accuracy": 0.78125
+                },
+                "sitemap-2020-09-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2020-10-video.xml": {
+                  "rows": 31,
+                  "accuracy": 0.8709677419354839
+                },
+                "sitemap-2020-11-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.7857142857142857
+                },
+                "sitemap-2020-12-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.8620689655172413
+                },
+                "sitemap-2021-01-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.75
+                },
+                "sitemap-2021-02-video.xml": {
+                  "rows": 25,
+                  "accuracy": 0.88
+                },
+                "sitemap-2021-03-video.xml": {
+                  "rows": 24,
+                  "accuracy": 0.875
+                },
+                "sitemap-2021-04-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.8928571428571429
+                },
+                "sitemap-2021-05-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.7931034482758621
+                },
+                "sitemap-2021-06-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.9285714285714286
+                },
+                "sitemap-2021-07-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.8108108108108109
+                },
+                "sitemap-2021-08-video.xml": {
+                  "rows": 33,
+                  "accuracy": 0.7878787878787878
+                },
+                "sitemap-2021-09-video.xml": {
+                  "rows": 37,
+                  "accuracy": 0.8648648648648649
+                },
+                "sitemap-2021-10-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.55
+                },
+                "sitemap-2021-11-video.xml": {
+                  "rows": 22,
+                  "accuracy": 0.7727272727272727
+                },
+                "sitemap-2021-12-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.7857142857142857
+                },
+                "sitemap-2022-01-video.xml": {
+                  "rows": 36,
+                  "accuracy": 0.8055555555555556
+                },
+                "sitemap-2022-02-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.8292682926829268
+                },
+                "sitemap-2022-03-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.7916666666666666
+                },
+                "sitemap-2022-04-video.xml": {
+                  "rows": 40,
+                  "accuracy": 0.8
+                },
+                "sitemap-2022-05-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.8478260869565217
+                },
+                "sitemap-2022-06-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.9534883720930233
+                },
+                "sitemap-2022-07-video.xml": {
+                  "rows": 52,
+                  "accuracy": 0.75
+                },
+                "sitemap-2022-08-video.xml": {
+                  "rows": 48,
+                  "accuracy": 0.8541666666666666
+                },
+                "sitemap-2022-09-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.8604651162790697
+                },
+                "sitemap-2022-10-video.xml": {
+                  "rows": 47,
+                  "accuracy": 0.8085106382978723
+                },
+                "sitemap-2022-11-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.8947368421052632
+                },
+                "sitemap-2022-12-video.xml": {
+                  "rows": 41,
+                  "accuracy": 0.9512195121951219
+                },
+                "sitemap-2023-01-video.xml": {
+                  "rows": 35,
+                  "accuracy": 0.8285714285714286
+                },
+                "sitemap-2023-02-video.xml": {
+                  "rows": 56,
+                  "accuracy": 0.9107142857142857
+                },
+                "sitemap-2023-03-video.xml": {
+                  "rows": 53,
+                  "accuracy": 0.7735849056603774
+                },
+                "sitemap-2023-04-video.xml": {
+                  "rows": 46,
+                  "accuracy": 0.8913043478260869
+                },
+                "sitemap-2023-05-video.xml": {
+                  "rows": 43,
+                  "accuracy": 0.9069767441860465
+                },
+                "sitemap-2023-06-video.xml": {
+                  "rows": 28,
+                  "accuracy": 0.8928571428571429
+                },
+                "sitemap-2023-07-video.xml": {
+                  "rows": 45,
+                  "accuracy": 0.9111111111111111
+                },
+                "sitemap-2023-08-video.xml": {
+                  "rows": 42,
+                  "accuracy": 0.8571428571428571
+                },
+                "sitemap-2023-09-video.xml": {
+                  "rows": 29,
+                  "accuracy": 0.896551724137931
+                },
+                "sitemap-2023-10-video.xml": {
+                  "rows": 53,
+                  "accuracy": 0.9811320754716981
+                },
+                "sitemap-2023-11-video.xml": {
+                  "rows": 30,
+                  "accuracy": 0.8333333333333334
+                },
+                "sitemap-2023-12-video.xml": {
+                  "rows": 38,
+                  "accuracy": 0.8157894736842105
+                },
+                "sitemap-2026-11-article.xml": {
+                  "rows": 115,
+                  "accuracy": 0.8173913043478261
+                },
+                "sitemap-2026-11-video.xml": {
+                  "rows": 6,
+                  "accuracy": 0.6666666666666666
+                },
+                "sitemap-curations": {
+                  "rows": 471,
+                  "accuracy": 0.8641188959660298
+                },
+                "sitemap-select.xml": {
+                  "rows": 10,
+                  "accuracy": 0.9
+                }
+              },
+              "paired_vs_first": {
+                "delta": 0.1117,
+                "group_bootstrap_95": [
+                  0.10330663517699155,
+                  0.1195362687174805
+                ],
+                "errors_fixed": 1461,
+                "errors_introduced": 344
+              }
+            }
+          }
+        }
+      }
+    },
+    "extra_experiments": {
+      "status": "complete",
+      "gpu_queue": "results/v5_followup_training.json",
+      "data_batch_b": "data/v5/raw_b",
+      "batch_b_status": "results/v5_batch_b_acceptance.json",
+      "remaining": [
+        "out-of-fold hard and short examples",
+        "batch C only after B coverage and accuracy evidence"
+      ],
+      "batch_b_manifest": "data/v5/b/manifest.json",
+      "batch_b_new_eligible": 197534,
+      "batch_b_index_rows": 1438545,
+      "remaining_ablations": "results/v5_remaining_ablations.json",
+      "difficulty_ablations": "results/v5_remaining_ablations.json"
+    },
+    "speed": {
+      "status": "complete",
+      "profile_queue": "results/v5_followup_speed.json",
+      "pending": [],
+      "results": "results/v5_speed_comparison.json",
+      "shortlisted": [],
+      "scheduled_followup": [
+        "grouped confidence gate",
+        "compact full-title index"
+      ],
+      "deployment_guard": "Accuracy and per-publisher recall must not decrease for speed-only replacement.",
+      "cascade": "not_selected_under_accuracy_first_rule",
+      "compact_index": true,
+      "selected_threads_for_local_tests": 28
+    },
+    "cpu_acceptance": {
+      "status": "complete",
+      "started_at": "2026-11-27T00:16:46+00:00",
+      "ended_at": "2026-11-27T00:53:14+00:00",
+      "result": {
+        "measurements": {
+          "windows": {
+            "v4_official": {
+              "report": "results/v5_cpu_windows_v4_official.json",
+              "all_miss_worst_s": 125.55040920000101,
+              "worst_cold_s": 125.55040920000101,
+              "cpu_420s_pass": true
+            },
+            "v5_coverage_package": {
+              "report": "results/v5_cpu_windows_v5_coverage_package.json",
+              "all_miss_worst_s": 148.74694439999985,
+              "worst_cold_s": 148.74694439999985,
+              "cpu_420s_pass": true
+            },
+            "v5_combined_package": {
+              "report": "results/v5_cpu_windows_v5_combined_package.json",
+              "all_miss_worst_s": 118.20266860000083,
+              "worst_cold_s": 118.20266860000083,
+              "cpu_420s_pass": true
+            }
+          },
+          "linux": {
+            "v4_official": {
+              "report": "results/v5_cpu_linux_v4_official.json",
+              "all_miss_worst_s": 127.2548960869999,
+              "worst_cold_s": 127.2548960869999,
+              "cpu_420s_pass": true
+            },
+            "v5_coverage_package": {
+              "report": "results/v5_cpu_linux_v5_coverage_package.json",
+              "all_miss_worst_s": 126.20187432800003,
+              "worst_cold_s": 126.20187432800003,
+              "cpu_420s_pass": true
+            },
+            "v5_combined_package": {
+              "report": "results/v5_cpu_linux_v5_combined_package.json",
+              "all_miss_worst_s": 125.559927969,
+              "worst_cold_s": 125.559927969,
+              "cpu_420s_pass": true
+            }
+          }
+        },
+        "packages": {
+          "v5_coverage_package": {
+            "cpu_contract_pass": true,
+            "all_miss_speed_goal_pass": false,
+            "zip": "output/v5/v5_coverage_package.zip"
+          },
+          "v5_combined_package": {
+            "cpu_contract_pass": true,
+            "all_miss_speed_goal_pass": true,
+            "zip": "output/v5/v5_combined_package.zip"
+          }
+        }
+      }
+    },
+    "leaderboard": {
+      "timestamp": "20261127T035814Z",
+      "candidate": "submission\\v5_profiles\\compact",
+      "submission_record": "submission_1795751889.json",
+      "sha256": {
+        "model.pt": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+        "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+        "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+      },
+      "status": "complete",
+      "checked_at": "2026-11-27T03:59:29+00:00",
+      "Alias": "HeadlineHunters",
+      "Dataset": "url_val16k",
+      "Accuracy": 0.984875,
+      "Avg infer (ms)": 1.1300736341217998,
+      "Total infer (s)": 9.040589072974399,
+      "target_met": false,
+      "target_accuracy_minimum": 0.9988,
+      "history": "v5_official.json"
+    },
+    "delivery": {
+      "status": "measured_report_ready",
+      "official_history": "results/v5_official.json",
+      "dataset_local": "output/dataset_v5",
+      "remaining": [
+        "Hugging Face public dataset publication by account owner"
+      ],
+      "report_pages": 5,
+      "reports": [
+        "output/report/Project_B_Report_DRAFT.pdf",
+        "output/report/Project_B_Report_DRAFT.tex"
+      ]
+    },
+    "gpu_throughput": {
+      "status": "complete",
+      "report": "results/v5_gpu_benchmark.json",
+      "approved_bert_profile": "baseline"
+    },
+    "collect_c": {
+      "status": "awaiting_independent_coverage_evidence",
+      "basis": "B added unprocessed Fox archives. C requires observed public coverage expansion.",
+      "pilot": "results/v5_probe_c.json",
+      "pilot_novel_titles": 0
+    },
+    "official_comparison": {
+      "status": "complete",
+      "baseline": "v5_coverage_package",
+      "candidate": "compact",
+      "timestamp": "20261127T035814Z",
+      "selected": "compact"
+    }
+  },
+  "models": {
+    "v5_deberta_lr5e6": {
+      "status": "complete",
+      "started_at": "2026-11-26T20:48:01+00:00",
+      "ended_at": "2026-11-26T20:58:48+00:00",
+      "result": {
+        "lr": 5e-06,
+        "seed": 42,
+        "max_train": 100000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7519,
+            "dev_rows": 10000,
+            "train_rows": 100000,
+            "device": "cuda",
+            "step": 1563,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.7519,
+        "checkpoint_sha256": "ad95c90bdd3fbfceb478f5cdaa9a66c5fe5e72c4c07548b00052ded9a954e76c",
+        "teacher": null,
+        "metrics_path": "results/v5_deberta_lr5e6/metrics.jsonl"
+      }
+    },
+    "v5_deberta_lr1e5": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:08:20+00:00",
+      "ended_at": "2026-11-26T21:19:22+00:00",
+      "result": {
+        "lr": 1e-05,
+        "seed": 42,
+        "max_train": 100000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7775,
+            "dev_rows": 10000,
+            "train_rows": 100000,
+            "device": "cuda",
+            "step": 1563,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.7775,
+        "checkpoint_sha256": "e156133ec11f071696cd5f8d3c70a148603624b48f38edd9bc8da8e2d5253071",
+        "teacher": null,
+        "metrics_path": "results/v5_deberta_lr1e5/metrics.jsonl"
+      }
+    },
+    "v5_bert_lr1e5": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:19:22+00:00",
+      "ended_at": "2026-11-26T21:22:47+00:00",
+      "result": {
+        "lr": 1e-05,
+        "seed": 42,
+        "max_train": 100000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7657,
+            "dev_rows": 10000,
+            "train_rows": 100000,
+            "device": "cuda",
+            "step": 1563,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.7657,
+        "checkpoint_sha256": "baa5629c1f0697569101bda3813d0a07f6795bb1417d1cc6d75664f43b4ed69e",
+        "teacher": null,
+        "metrics_path": "results/v5_bert_lr1e5/metrics.jsonl"
+      }
+    },
+    "v5_bert_lr2e5": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:22:47+00:00",
+      "ended_at": "2026-11-26T21:25:51+00:00",
+      "result": {
+        "lr": 2e-05,
+        "seed": 42,
+        "max_train": 100000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.776,
+            "dev_rows": 10000,
+            "train_rows": 100000,
+            "device": "cuda",
+            "step": 1563,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.776,
+        "checkpoint_sha256": "8d8265cb9a222c977b7584851d38870c3d7120514365549b832609101bfe8bcd",
+        "teacher": null,
+        "metrics_path": "results/v5_bert_lr2e5/metrics.jsonl"
+      }
+    },
+    "v5_distil_lr2e5": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:25:51+00:00",
+      "ended_at": "2026-11-26T21:27:47+00:00",
+      "result": {
+        "lr": 2e-05,
+        "seed": 42,
+        "max_train": 100000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7661,
+            "dev_rows": 10000,
+            "train_rows": 100000,
+            "device": "cuda",
+            "step": 1563,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.7661,
+        "checkpoint_sha256": "88952e501456010bbd6a09cc086028e8f97aac90202ae6f26f7f93bc258a0749",
+        "teacher": null,
+        "metrics_path": "results/v5_distil_lr2e5/metrics.jsonl"
+      }
+    },
+    "v5_deberta_expanded": {
+      "status": "complete",
+      "started_at": "2026-11-26T21:27:48+00:00",
+      "ended_at": "2026-11-26T22:30:47+00:00",
+      "result": {
+        "lr": 1e-05,
+        "seed": 42,
+        "max_train": 200000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7793,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 3125,
+            "full_refit": false
+          },
+          {
+            "epoch": 2,
+            "dev_accuracy": 0.8209,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 6250,
+            "full_refit": false
+          },
+          {
+            "epoch": 3,
+            "dev_accuracy": 0.8227,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 9375,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.8227,
+        "checkpoint_sha256": "40a8e5c8ebe385fff835fce4f047159e197499b8a933b108aaf366676e0d4ea0",
+        "teacher": null,
+        "metrics_path": "results/v5_deberta_expanded/metrics.jsonl"
+      }
+    },
+    "v5_bert_supervised": {
+      "status": "complete",
+      "started_at": "2026-11-26T22:30:47+00:00",
+      "ended_at": "2026-11-26T22:49:15+00:00",
+      "result": {
+        "lr": 2e-05,
+        "seed": 42,
+        "max_train": 200000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7861,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 3125,
+            "full_refit": false
+          },
+          {
+            "epoch": 2,
+            "dev_accuracy": 0.8012,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 6250,
+            "full_refit": false
+          },
+          {
+            "epoch": 3,
+            "dev_accuracy": 0.7994,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 9375,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.8012,
+        "checkpoint_sha256": "2cb356c0ec47585eaf38eac4e585eb50c0f0c46da5676ae6b749ae6221e8573a",
+        "teacher": null,
+        "metrics_path": "results/v5_bert_supervised/metrics.jsonl"
+      }
+    },
+    "v5_bert_distilled": {
+      "status": "complete",
+      "started_at": "2026-11-26T22:49:15+00:00",
+      "ended_at": "2026-11-26T23:14:13+00:00",
+      "result": {
+        "lr": 2e-05,
+        "seed": 42,
+        "max_train": 200000,
+        "epochs": [
+          {
+            "epoch": 1,
+            "dev_accuracy": 0.7952,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 3125,
+            "full_refit": false
+          },
+          {
+            "epoch": 2,
+            "dev_accuracy": 0.8075,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 6250,
+            "full_refit": false
+          },
+          {
+            "epoch": 3,
+            "dev_accuracy": 0.809,
+            "dev_rows": 10000,
+            "train_rows": 200000,
+            "device": "cuda",
+            "step": 9375,
+            "full_refit": false
+          }
+        ],
+        "dev_accuracy": 0.809,
+        "checkpoint_sha256": "48420ccf9dbad8ef2ab6baf5d084203f1a5852a6e0eea2dbf515e4938c693875",
+        "teacher": "v5_deberta_expanded",
+        "metrics_path": "results/v5_bert_distilled/metrics.jsonl"
+      }
+    },
+    "v5_word_svm": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:26:53+00:00",
+      "ended_at": "2026-11-26T23:26:53+00:00",
+      "result": [
+        {
+          "feature": "word",
+          "C": 0.25,
+          "dev_accuracy": 0.7329
+        },
+        {
+          "feature": "word",
+          "C": 1.0,
+          "dev_accuracy": 0.7354
+        },
+        {
+          "feature": "word",
+          "C": 4.0,
+          "dev_accuracy": 0.7325
+        }
+      ]
+    },
+    "v5_char_svm": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:26:53+00:00",
+      "ended_at": "2026-11-26T23:26:53+00:00",
+      "result": [
+        {
+          "feature": "char",
+          "C": 0.25,
+          "dev_accuracy": 0.7106
+        },
+        {
+          "feature": "char",
+          "C": 1.0,
+          "dev_accuracy": 0.7183
+        },
+        {
+          "feature": "char",
+          "C": 4.0,
+          "dev_accuracy": 0.7217
+        }
+      ]
+    },
+    "v5_fusion": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:26:53+00:00",
+      "ended_at": "2026-11-26T23:26:53+00:00",
+      "result": {
+        "rows": 10000,
+        "neural_accuracy": 0.8091,
+        "linear_accuracy": 0.7354,
+        "fusion_accuracy": 0.8128
+      }
+    },
+    "v5_coverage_package": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:40:24+00:00",
+      "ended_at": "2026-11-26T23:40:24+00:00",
+      "result": {
+        "name": "v5_coverage_package",
+        "path": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\submission\\v5_coverage_package",
+        "sha256": {
+          "model.pt": "2777f8a440bfe460798c1cc31a8955d5c251470ef5255feda34b09bfcbc12355",
+          "model.py": "28ebbff601b96f71d6cf639084a3ba66981ea57d4981db9d29123d16c0dd70ce",
+          "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+        }
+      }
+    },
+    "v5_combined_package": {
+      "status": "complete",
+      "started_at": "2026-11-26T23:40:24+00:00",
+      "ended_at": "2026-11-26T23:40:24+00:00",
+      "result": {
+        "name": "v5_combined_package",
+        "path": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\submission\\v5_combined_package",
+        "sha256": {
+          "model.pt": "8fbc70b0c0c0170deb4427c49ffe9093c2b0c29024be5a845c2c80e6e799e484",
+          "model.py": "47ca7f00bf8dea318b1e170d11fbd2892101b8aa6835c79fd6dc214eb96633f3",
+          "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+        }
+      }
+    },
+    "v5_fast_package": {
+      "status": "officially_measured",
+      "candidate": "compact",
+      "official_accuracy": 0.984875,
+      "inference_s": 9.040589072974399
+    }
+  },
+  "official": {
+    "v4_baseline": {
+      "id": "v4_official",
+      "accuracy": 0.9735,
+      "inference_s": 13.977052353555337,
+      "official_rows": 8000,
+      "package": "submission/final"
+    },
+    "v5_result": {
+      "timestamp": "20261127T035814Z",
+      "candidate": "submission\\v5_profiles\\compact",
+      "submission_record": "submission_1795751889.json",
+      "sha256": {
+        "model.pt": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+        "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+        "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+      },
+      "status": "complete",
+      "checked_at": "2026-11-27T03:59:29+00:00",
+      "Alias": "HeadlineHunters",
+      "Dataset": "url_val16k",
+      "Accuracy": 0.984875,
+      "Avg infer (ms)": 1.1300736341217998,
+      "Total infer (s)": 9.040589072974399,
+      "target_met": false,
+      "target_accuracy_minimum": 0.9988
+    }
+  },
+  "pid": 9688,
+  "state": "local_queue_complete",
+  "current": null,
+  "updated_at": "2026-11-27T04:03:17+00:00",
+  "plan_review": "results/v5_plan_review.md",
+  "acceptance": {
+    "accuracy": 0.984875,
+    "state": "below_target",
+    "target_accuracy_minimum": 0.9988,
+    "additional_correct_required_if_8000": 112,
+    "official_checks_completed": 4
+  }
+}

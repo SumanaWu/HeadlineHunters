@@ -1,0 +1,18 @@
+{
+  "status": "locally_accepted",
+  "started_at": "2026-11-27T03:39:31+00:00",
+  "candidate": "submission\\v5_profiles\\compact",
+  "same_title_count": 1241173,
+  "platform": "linux",
+  "worst_cold_s": {
+    "windows": 114.24825079999937,
+    "linux": 121.75336885600001
+  },
+  "sha256": {
+    "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+    "model.pt": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3"
+  },
+  "zip": "output/v5/compact.zip",
+  "ended_at": "2026-11-27T03:58:09+00:00"
+}

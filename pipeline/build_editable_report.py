@@ -22,8 +22,7 @@ class RichText(HTMLParser):
     def handle_data(self,data):
         r=self.p.add_run(data);r.bold=True if self.bold else None;r.italic=True if self.italic else None
 
-def main():
-    items=json.loads((ROOT/'tmp/report_content.json').read_text(encoding='utf-8'))
+def render(items, path):
     doc=Document();section=doc.sections[0]
     section.page_width=Inches(8.5);section.page_height=Inches(11)
     section.left_margin=section.right_margin=Inches(.62)
@@ -70,6 +69,11 @@ def main():
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
     doc.core_properties.title='HeadlineHunters News Source Classification'
     doc.core_properties.author='Geyang Wu; Yongyan Zhou; Jiayi Pan'
-    path=ROOT/'output/report/Project_B_Report_DRAFT.docx';doc.save(path);print(path)
+    doc.save(path)
+    print(path)
+
+def main():
+    items=json.loads((ROOT/'tmp/report_content.json').read_text(encoding='utf-8'))
+    render(items, ROOT/'output/report/Project_B_Report_DRAFT.docx')
 
 if __name__=='__main__':main()

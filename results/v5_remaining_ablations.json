@@ -1,0 +1,131 @@
+{
+  "v5_half_epoch_matched": {
+    "status": "complete",
+    "started_at": "2026-11-27T03:02:00+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 42,
+      "max_train": 100000,
+      "epochs": [
+        {
+          "epoch": 0.5,
+          "dev_accuracy": 0.7613,
+          "dev_rows": 10000,
+          "train_rows": 100000,
+          "device": "cuda",
+          "step": 781,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.794,
+            "NBC": 0.7286
+          }
+        },
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.776,
+          "dev_rows": 10000,
+          "train_rows": 100000,
+          "device": "cuda",
+          "step": 1563,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.7896,
+            "NBC": 0.7624
+          }
+        }
+      ],
+      "dev_accuracy": 0.776,
+      "checkpoint_sha256": "8d8265cb9a222c977b7584851d38870c3d7120514365549b832609101bfe8bcd",
+      "teacher": null,
+      "anchor_weight": 1,
+      "metrics_path": "results/v5_half_epoch_matched/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T03:05:09+00:00"
+  },
+  "v5_half_epoch_short15": {
+    "status": "complete",
+    "started_at": "2026-11-27T03:05:09+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 42,
+      "max_train": 100000,
+      "epochs": [
+        {
+          "epoch": 0.5,
+          "dev_accuracy": 0.7605,
+          "dev_rows": 10000,
+          "train_rows": 100000,
+          "device": "cuda",
+          "step": 781,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.794,
+            "NBC": 0.727
+          }
+        },
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.776,
+          "dev_rows": 10000,
+          "train_rows": 100000,
+          "device": "cuda",
+          "step": 1563,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.789,
+            "NBC": 0.763
+          }
+        }
+      ],
+      "dev_accuracy": 0.776,
+      "checkpoint_sha256": "637289fda1c2dd85c3aeb772c540bc166b6ec595fd25ba19c8cf7e4d44e98f9b",
+      "teacher": null,
+      "anchor_weight": 1,
+      "metrics_path": "results/v5_half_epoch_short15/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T03:08:17+00:00"
+  },
+  "v5_half_epoch_oof15": {
+    "status": "complete",
+    "started_at": "2026-11-27T03:08:17+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 42,
+      "max_train": 100000,
+      "epochs": [
+        {
+          "epoch": 0.5,
+          "dev_accuracy": 0.7611,
+          "dev_rows": 10000,
+          "train_rows": 100000,
+          "device": "cuda",
+          "step": 781,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.778,
+            "NBC": 0.7442
+          }
+        },
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.7779,
+          "dev_rows": 10000,
+          "train_rows": 100000,
+          "device": "cuda",
+          "step": 1563,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.7834,
+            "NBC": 0.7724
+          }
+        }
+      ],
+      "dev_accuracy": 0.7779,
+      "checkpoint_sha256": "ecf929352364d8cff78e48faf4a86e64d8ca51fc167a6d65335b5fa18de183c3",
+      "teacher": null,
+      "anchor_weight": 1,
+      "metrics_path": "results/v5_half_epoch_oof15/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T03:11:43+00:00"
+  }
+}

@@ -1,0 +1,1 @@
+{"epoch": 1, "dev_accuracy": 0.7661, "dev_rows": 10000, "train_rows": 100000, "device": "cuda", "step": 1563, "full_refit": false}

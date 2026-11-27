@@ -1,0 +1,19 @@
+{
+  "group": "151595",
+  "alias": "HeadlineHunters",
+  "directory": "submission\\v5_combined_package",
+  "sha256": {
+    "model.pt": "8fbc70b0c0c0170deb4427c49ffe9093c2b0c29024be5a845c2c80e6e799e484",
+    "model.py": "47ca7f00bf8dea318b1e170d11fbd2892101b8aa6835c79fd6dc214eb96633f3",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+  },
+  "events": [
+    "event: generating",
+    "data: [\"\\u23f3 **Processing...** Uploading files and queueing evaluation. Please wait.\"]",
+    "event: generating",
+    "data: [\"\\u2705 **Submission queued!** Waiting for evaluation worker...\\n\\nSubmission queued for Group '151595' at 20261127T005708Z. Your model will be evaluated shortly.\"]"
+  ],
+  "archive_directory": "submission\\submitted_versions\\798398416323df91",
+  "event_id": "9d9a64aaed3a4ab7839b2b519becf1cc",
+  "queued_timestamp": "20261127T005708Z"
+}

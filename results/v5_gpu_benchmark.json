@@ -1,0 +1,673 @@
+{
+  "bert": {
+    "started_at": "2026-11-27T03:11:43+00:00",
+    "profiles": {
+      "baseline": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 11.109094800001913,
+            "samples_per_s": 576.1045445393893,
+            "effective_tokens_per_s": 7116.871484433312,
+            "median_step_ms": 111.26569747924805,
+            "p95_step_ms": 123.15960426330567,
+            "peak_allocated_bytes": 2219418624,
+            "peak_reserved_bytes": 2495610880,
+            "peak_device_estimate_bytes": 4166516736,
+            "micro_batch": 16,
+            "grad_accum": 4,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 10.146114099999977,
+            "samples_per_s": 630.7833656236937,
+            "effective_tokens_per_s": 7792.342883271949,
+            "median_step_ms": 100.01203155517578,
+            "p95_step_ms": 120.82472877502441,
+            "peak_allocated_bytes": 2219418624,
+            "peak_reserved_bytes": 2495610880,
+            "peak_device_estimate_bytes": 4166516736,
+            "micro_batch": 16,
+            "grad_accum": 4,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 10.386550100000022,
+            "samples_per_s": 616.1814980317657,
+            "effective_tokens_per_s": 7611.959624591791,
+            "median_step_ms": 102.05491256713867,
+            "p95_step_ms": 121.1948028564453,
+            "peak_allocated_bytes": 2219418624,
+            "peak_reserved_bytes": 2495610880,
+            "peak_device_estimate_bytes": 4166516736,
+            "micro_batch": 16,
+            "grad_accum": 4,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "micro32": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 6.102008300000307,
+            "samples_per_s": 1048.8350204308438,
+            "effective_tokens_per_s": 12956.717872703652,
+            "median_step_ms": 59.91262435913086,
+            "p95_step_ms": 72.10358047485352,
+            "peak_allocated_bytes": 2355279872,
+            "peak_reserved_bytes": 2545942528,
+            "peak_device_estimate_bytes": 4216848384,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim32": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 6.062050000000454,
+            "samples_per_s": 1055.748467927437,
+            "effective_tokens_per_s": 13042.12271426235,
+            "median_step_ms": 60.326398849487305,
+            "p95_step_ms": 68.44517402648925,
+            "peak_allocated_bytes": 2355250688,
+            "peak_reserved_bytes": 2545942528,
+            "peak_device_estimate_bytes": 4216848384,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim32_pad8": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 5.954039500000363,
+            "samples_per_s": 1074.900494025881,
+            "effective_tokens_per_s": 13278.716071667846,
+            "median_step_ms": 57.93337631225586,
+            "p95_step_ms": 69.82210083007813,
+            "peak_allocated_bytes": 2428460032,
+            "peak_reserved_bytes": 2556428288,
+            "peak_device_estimate_bytes": 4227334144,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim32_fused": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 5.512451300000976,
+            "samples_per_s": 1161.0079893130062,
+            "effective_tokens_per_s": 14342.43963297889,
+            "median_step_ms": 53.894657135009766,
+            "p95_step_ms": 64.6876651763916,
+            "peak_allocated_bytes": 2352306176,
+            "peak_reserved_bytes": 2462056448,
+            "peak_device_estimate_bytes": 4132962304,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim64": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 3.5232073000006494,
+            "samples_per_s": 1816.5266630773672,
+            "effective_tokens_per_s": 22440.348599409812,
+            "median_step_ms": 33.910783767700195,
+            "p95_step_ms": 44.74531917572021,
+            "peak_allocated_bytes": 2323286016,
+            "peak_reserved_bytes": 2539651072,
+            "peak_device_estimate_bytes": 4210556928,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim64_fused": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 2.7343373999974574,
+            "samples_per_s": 2340.6036138795275,
+            "effective_tokens_per_s": 28914.500456334878,
+            "median_step_ms": 26.14467144012451,
+            "p95_step_ms": 34.404404640197754,
+            "peak_allocated_bytes": 2323782144,
+            "peak_reserved_bytes": 2520776704,
+            "peak_device_estimate_bytes": 4191682560,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim64_pad8_fused": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 2.6474182000019937,
+            "samples_per_s": 2417.44957407756,
+            "effective_tokens_per_s": 29863.812222768756,
+            "median_step_ms": 26.060288429260254,
+            "p95_step_ms": 31.765401268005366,
+            "peak_allocated_bytes": 2422338048,
+            "peak_reserved_bytes": 2476736512,
+            "peak_device_estimate_bytes": 4147642368,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 2.6936434999988705,
+            "samples_per_s": 2375.9640056312883,
+            "effective_tokens_per_s": 29351.32284581577,
+            "median_step_ms": 26.867199897766113,
+            "p95_step_ms": 31.981413745880126,
+            "peak_allocated_bytes": 2422338048,
+            "peak_reserved_bytes": 2476736512,
+            "peak_device_estimate_bytes": 4147642368,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 79062,
+            "optimizer_steps": 100,
+            "seconds": 2.755302899997332,
+            "samples_per_s": 2322.7936209867153,
+            "effective_tokens_per_s": 28694.485822258073,
+            "median_step_ms": 27.22713565826416,
+            "p95_step_ms": 32.21294002532959,
+            "peak_allocated_bytes": 2422338048,
+            "peak_reserved_bytes": 2476736512,
+            "peak_device_estimate_bytes": 4147642368,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      }
+    },
+    "status": "complete",
+    "promotion": {
+      "profile": "baseline",
+      "speedup": 2.8559483094197047,
+      "fastest_profile": "trim64_pad8_fused",
+      "min_samples_per_s": 616.1814980317657,
+      "peak_device_limit_gib": 22
+    },
+    "quality": {
+      "dev_accuracy_delta": 0.0010999999999999899,
+      "dev_recall_delta": {
+        "FoxNews": -0.0041999999999999815,
+        "NBC": 0.006400000000000072
+      },
+      "models": {
+        "baseline": {
+          "lr": 2e-05,
+          "seed": 42,
+          "max_train": 100000,
+          "epochs": [
+            {
+              "epoch": 1,
+              "dev_accuracy": 0.776,
+              "dev_rows": 10000,
+              "train_rows": 100000,
+              "device": "cuda",
+              "step": 1563,
+              "full_refit": false,
+              "dev_recall": {
+                "FoxNews": 0.7896,
+                "NBC": 0.7624
+              }
+            }
+          ],
+          "dev_accuracy": 0.776,
+          "checkpoint_sha256": "8d8265cb9a222c977b7584851d38870c3d7120514365549b832609101bfe8bcd",
+          "teacher": null,
+          "anchor_weight": 1,
+          "metrics_path": "results/v5_gpu_quality_baseline/metrics.jsonl"
+        },
+        "trim64_pad8_fused": {
+          "lr": 2e-05,
+          "seed": 42,
+          "max_train": 100000,
+          "epochs": [
+            {
+              "epoch": 1,
+              "dev_accuracy": 0.7771,
+              "dev_rows": 10000,
+              "train_rows": 100000,
+              "device": "cuda",
+              "step": 1563,
+              "full_refit": false,
+              "dev_recall": {
+                "FoxNews": 0.7854,
+                "NBC": 0.7688
+              }
+            }
+          ],
+          "dev_accuracy": 0.7771,
+          "checkpoint_sha256": "033236c3458f808a0d0b0c88f79ec158913ede0c7a129803eea73a605a200dec",
+          "teacher": null,
+          "anchor_weight": 1,
+          "metrics_path": "results/v5_gpu_quality_trim64_pad8_fused/metrics.jsonl"
+        }
+      }
+    },
+    "ended_at": "2026-11-27T03:19:44+00:00"
+  },
+  "deberta": {
+    "started_at": "2026-11-27T03:19:44+00:00",
+    "profiles": {
+      "baseline": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 36.21550690000004,
+            "samples_per_s": 176.71987907478368,
+            "effective_tokens_per_s": 2153.5526263750826,
+            "median_step_ms": 357.7820129394531,
+            "p95_step_ms": 410.4109146118164,
+            "peak_allocated_bytes": 9386613760,
+            "peak_reserved_bytes": 9508487168,
+            "peak_device_estimate_bytes": 11179393024,
+            "micro_batch": 16,
+            "grad_accum": 4,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 33.995990399998846,
+            "samples_per_s": 188.25749521332426,
+            "effective_tokens_per_s": 2294.152901043373,
+            "median_step_ms": 337.52012634277344,
+            "p95_step_ms": 367.1475799560547,
+            "peak_allocated_bytes": 9386613760,
+            "peak_reserved_bytes": 9508487168,
+            "peak_device_estimate_bytes": 11179393024,
+            "micro_batch": 16,
+            "grad_accum": 4,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 33.668893500002014,
+            "samples_per_s": 190.08643690650592,
+            "effective_tokens_per_s": 2316.4408417519076,
+            "median_step_ms": 331.0151672363281,
+            "p95_step_ms": 371.54969787597656,
+            "peak_allocated_bytes": 9386613760,
+            "peak_reserved_bytes": 9508487168,
+            "peak_device_estimate_bytes": 11179393024,
+            "micro_batch": 16,
+            "grad_accum": 4,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "micro32": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 21.650653599997895,
+            "samples_per_s": 295.60308516508815,
+            "effective_tokens_per_s": 3602.2930965930555,
+            "median_step_ms": 215.4967041015625,
+            "p95_step_ms": 243.94121856689452,
+            "peak_allocated_bytes": 11083168256,
+            "peak_reserved_bytes": 11945377792,
+            "peak_device_estimate_bytes": 13616283648,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": false,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim32": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 20.23597769999833,
+            "samples_per_s": 316.26838568815623,
+            "effective_tokens_per_s": 3854.1256150922936,
+            "median_step_ms": 201.0408935546875,
+            "p95_step_ms": 226.96307067871092,
+            "peak_allocated_bytes": 11083140608,
+            "peak_reserved_bytes": 11945377792,
+            "peak_device_estimate_bytes": 13616283648,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim32_pad8": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 20.367011400001502,
+            "samples_per_s": 314.23363370825865,
+            "effective_tokens_per_s": 3829.3296187772667,
+            "median_step_ms": 201.61331176757812,
+            "p95_step_ms": 236.2777633666992,
+            "peak_allocated_bytes": 11409849856,
+            "peak_reserved_bytes": 12243173376,
+            "peak_device_estimate_bytes": 13914079232,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim32_fused": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 17.82999920000293,
+            "samples_per_s": 358.9456134130925,
+            "effective_tokens_per_s": 4374.2009814552985,
+            "median_step_ms": 174.26526641845703,
+            "p95_step_ms": 212.6322196960449,
+            "peak_allocated_bytes": 11092793856,
+            "peak_reserved_bytes": 11955863552,
+            "peak_device_estimate_bytes": 13626769408,
+            "micro_batch": 32,
+            "grad_accum": 2,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim64": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 12.67583349999768,
+            "samples_per_s": 504.8977647111862,
+            "effective_tokens_per_s": 6152.810385211693,
+            "median_step_ms": 123.92499160766602,
+            "p95_step_ms": 137.14908599853516,
+            "peak_allocated_bytes": 12895834624,
+            "peak_reserved_bytes": 14086569984,
+            "peak_device_estimate_bytes": 15757475840,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": false,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim64_fused": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 10.834266500001831,
+            "samples_per_s": 590.7183471995006,
+            "effective_tokens_per_s": 7198.641458559914,
+            "median_step_ms": 106.12633514404297,
+            "p95_step_ms": 123.54022483825683,
+            "peak_allocated_bytes": 12898625024,
+            "peak_reserved_bytes": 13627293696,
+            "peak_device_estimate_bytes": 15298199552,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 1,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      },
+      "trim64_pad8_fused": {
+        "status": "complete",
+        "runs": [
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 10.213201900001877,
+            "samples_per_s": 626.6399178889064,
+            "effective_tokens_per_s": 7636.390699373686,
+            "median_step_ms": 101.61152267456055,
+            "p95_step_ms": 109.40621032714844,
+            "peak_allocated_bytes": 13369602048,
+            "peak_reserved_bytes": 14067695616,
+            "peak_device_estimate_bytes": 15738601472,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 10.246408300001349,
+            "samples_per_s": 624.6091130293097,
+            "effective_tokens_per_s": 7611.642803653426,
+            "median_step_ms": 101.45996856689453,
+            "p95_step_ms": 111.46822814941406,
+            "peak_allocated_bytes": 13369602048,
+            "peak_reserved_bytes": 14067695616,
+            "peak_device_estimate_bytes": 15738601472,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          },
+          {
+            "rows": 6400,
+            "tokens": 77992,
+            "optimizer_steps": 100,
+            "seconds": 10.132302400001208,
+            "samples_per_s": 631.6432087537415,
+            "effective_tokens_per_s": 7697.362052675283,
+            "median_step_ms": 99.94803237915039,
+            "p95_step_ms": 109.56739845275878,
+            "peak_allocated_bytes": 13369602048,
+            "peak_reserved_bytes": 14067695616,
+            "peak_device_estimate_bytes": 15738601472,
+            "micro_batch": 64,
+            "grad_accum": 1,
+            "cpu_trim": true,
+            "pad_to_multiple": 8,
+            "fused_adamw": true,
+            "gpu": "NVIDIA GeForce RTX 4090",
+            "torch": "2.9.1+cu128",
+            "cuda": "12.8"
+          }
+        ]
+      }
+    },
+    "status": "complete",
+    "promotion": {
+      "profile": "baseline",
+      "speedup": 2.3286319738761447,
+      "fastest_profile": "trim64_pad8_fused",
+      "min_samples_per_s": 188.25749521332426,
+      "peak_device_limit_gib": 22
+    },
+    "ended_at": "2026-11-27T03:29:45+00:00"
+  }
+}

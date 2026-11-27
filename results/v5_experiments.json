@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "goal": {
+    "official_accuracy_minimum": 0.9988,
+    "accuracy_priority": true,
+    "official_submission": "authorized",
+    "cpu_limit_s": 420,
+    "speed_priority": "fastest_among_equal_accuracy",
+    "local_accuracy_comparison_margin": 0.002,
+    "performance_quality_max_accuracy_drop": 0,
+    "gpu_vram_limit_gib": 22,
+    "cpu_thread_screen": [12, 16, 20, 24, 28, 32],
+    "initial_gpu_budget_hours": 72
+  },
+  "baseline": {
+    "id": "v4_official",
+    "accuracy": 0.9735,
+    "inference_s": 13.977052353555337,
+    "official_rows": 8000,
+    "package": "submission/final"
+  },
+  "stages": [
+    {"id":"archive_v4", "purpose":"Validate hashes and archive the official fallback", "execution":"queue"},
+    {"id":"collect_a", "purpose":"Public publisher sitemap coverage, target ~1.2M unique corpus titles", "execution":"queue"},
+    {"id":"freeze_a", "purpose":"Grouped train, dev, calibration and audit snapshot", "execution":"queue"},
+    {"id":"coverage_probe", "purpose":"Independent public-entry discovery, label agreement and v4/v5 lookup attribution", "execution":"pending"},
+    {"id":"pilot", "purpose":"100k matched training rows, BF16, max length 64 and model selection on v5 dev", "execution":"queue"},
+    {"id":"expand", "purpose":"Expand the best DeBERTa and BERT pilots, then compare supervised and distilled variants", "execution":"queue"},
+    {"id":"fusion", "purpose":"Word and character TF-IDF ablation and calibration of neural plus linear fallback", "execution":"queue"},
+    {"id":"local_dev", "purpose":"Paired dev comparisons, confusion, short-title and format slices with group bootstrap", "execution":"queue"},
+    {"id":"audit", "purpose":"Lock dev-selected candidates then open the independent audit", "execution":"queue"},
+    {"id":"extra_experiments", "purpose":"Matched-seed replication, out-of-fold hard cases, short-title weights, anchor 1/5/10 and two later data batches when justified", "execution":"pending"},
+    {"id":"speed", "purpose":"Profile lengths 64/48/32, threshold cascade, index design, INT8 and thread counts", "execution":"pending"},
+    {"id":"cpu_acceptance", "purpose":"Three trials of 8k/16k per workload on Windows and Linux with the course evaluator", "execution":"pending"},
+    {"id":"leaderboard", "purpose":"Submit locally accepted three-file packages, up to three official checks in this round", "execution":"authorized"},
+    {"id":"delivery", "purpose":"Publishable dataset, model and hashes, README, Word and PDF report after measured results", "execution":"after_official"}
+  ],
+  "models": [
+    {"id":"v5_deberta_lr5e6", "stage":"pilot", "family":"teacher", "architecture":"DeBERTa-v3-large", "initialize":"v4_deberta_5e-6", "lr":0.000005},
+    {"id":"v5_deberta_lr1e5", "stage":"pilot", "family":"teacher", "architecture":"DeBERTa-v3-large", "initialize":"v4_deberta_5e-6", "lr":0.00001},
+    {"id":"v5_bert_lr1e5", "stage":"pilot", "family":"bert", "architecture":"BERT-base", "initialize":"v4_bert_student", "lr":0.00001},
+    {"id":"v5_bert_lr2e5", "stage":"pilot", "family":"bert", "architecture":"BERT-base", "initialize":"v4_bert_student", "lr":0.00002},
+    {"id":"v5_distil_lr2e5", "stage":"pilot", "family":"distil", "architecture":"DistilBERT", "initialize":"v4_student_supervised", "lr":0.00002},
+    {"id":"v5_deberta_expanded", "stage":"expand", "family":"teacher", "architecture":"DeBERTa-v3-large", "select_lr_from":"teacher"},
+    {"id":"v5_bert_supervised", "stage":"expand", "family":"bert", "architecture":"BERT-base", "select_lr_from":"bert"},
+    {"id":"v5_bert_distilled", "stage":"expand", "family":"bert", "architecture":"BERT-base", "select_lr_from":"bert", "teacher":"v5_deberta_expanded"},
+    {"id":"v5_word_svm", "stage":"fusion", "architecture":"Word TF-IDF LinearSVC"},
+    {"id":"v5_char_svm", "stage":"fusion", "architecture":"Character TF-IDF LinearSVC"},
+    {"id":"v5_fusion", "stage":"fusion", "architecture":"BERT with calibrated TF-IDF score"},
+    {"id":"v5_coverage_package", "stage":"audit", "architecture":"v5 index and frozen v4 fallback"},
+    {"id":"v5_combined_package", "stage":"audit", "architecture":"v5 index and selected v5 fallback"},
+    {"id":"v5_fast_package", "stage":"speed", "architecture":"Conditional cascade and optional compression"},
+    {"id":"v5_batch_b_coverage", "stage":"extra_experiments", "architecture":"Public B-batch index and verified v4 fallback", "min_new_eligible_titles":100000, "status_file":"results/v5_batch_b_acceptance.json"}
+  ]
+}

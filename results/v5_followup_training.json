@@ -1,0 +1,202 @@
+{
+  "training": {
+    "status": "complete",
+    "started_at": "2026-11-27T01:11:50+00:00",
+    "result": {
+      "pending": [
+        "out-of-fold hard-example weighting",
+        "short-title weighting",
+        "coverage-gated batches B/C"
+      ]
+    },
+    "ended_at": "2026-11-27T02:26:37+00:00"
+  },
+  "v5_followup_bert_s314_a1_supervised": {
+    "status": "complete",
+    "started_at": "2026-11-27T01:11:50+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 314,
+      "max_train": 200000,
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.7966,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 3125,
+          "full_refit": false
+        },
+        {
+          "epoch": 2,
+          "dev_accuracy": 0.8007,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 6250,
+          "full_refit": false
+        },
+        {
+          "epoch": 3,
+          "dev_accuracy": 0.8039,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 9375,
+          "full_refit": false
+        }
+      ],
+      "dev_accuracy": 0.8039,
+      "checkpoint_sha256": "2987732d71839c22a2974739b7e47f72817dcd39ffb1b483c7a2b5d444f37870",
+      "teacher": null,
+      "anchor_weight": 1,
+      "metrics_path": "results/v5_followup_bert_s314_a1_supervised/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T01:30:00+00:00"
+  },
+  "v5_followup_bert_s314_a1_distilled": {
+    "status": "complete",
+    "started_at": "2026-11-27T01:30:00+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 314,
+      "max_train": 200000,
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.8051,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 3125,
+          "full_refit": false
+        },
+        {
+          "epoch": 2,
+          "dev_accuracy": 0.809,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 6250,
+          "full_refit": false
+        },
+        {
+          "epoch": 3,
+          "dev_accuracy": 0.8135,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 9375,
+          "full_refit": false
+        }
+      ],
+      "dev_accuracy": 0.8135,
+      "checkpoint_sha256": "5ed9c2c98bf72ed4d8b039ea2a2767f28e1a726c0e74522db55d9ba737186632",
+      "teacher": "v5_deberta_expanded",
+      "anchor_weight": 1,
+      "metrics_path": "results/v5_followup_bert_s314_a1_distilled/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T01:53:39+00:00"
+  },
+  "v5_followup_bert_s42_a5_supervised": {
+    "status": "complete",
+    "started_at": "2026-11-27T01:53:39+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 42,
+      "max_train": 200000,
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.7833,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 3125,
+          "full_refit": false
+        },
+        {
+          "epoch": 2,
+          "dev_accuracy": 0.8018,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 6250,
+          "full_refit": false
+        },
+        {
+          "epoch": 3,
+          "dev_accuracy": 0.7988,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 9375,
+          "full_refit": false
+        }
+      ],
+      "dev_accuracy": 0.8018,
+      "checkpoint_sha256": "a4d53bb0fd70a0ee3e0aa394a7b5861b2550038e5ef5777c0ddb6f36c6315f55",
+      "teacher": null,
+      "anchor_weight": 5,
+      "metrics_path": "results/v5_followup_bert_s42_a5_supervised/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T02:10:37+00:00"
+  },
+  "v5_followup_bert_s42_a10_supervised": {
+    "status": "complete",
+    "started_at": "2026-11-27T02:10:37+00:00",
+    "result": {
+      "lr": 2e-05,
+      "seed": 42,
+      "max_train": 200000,
+      "epochs": [
+        {
+          "epoch": 1,
+          "dev_accuracy": 0.7837,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 3125,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.8012,
+            "NBC": 0.7662
+          }
+        },
+        {
+          "epoch": 2,
+          "dev_accuracy": 0.8006,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 6250,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.8144,
+            "NBC": 0.7868
+          }
+        },
+        {
+          "epoch": 3,
+          "dev_accuracy": 0.7975,
+          "dev_rows": 10000,
+          "train_rows": 200000,
+          "device": "cuda",
+          "step": 9375,
+          "full_refit": false,
+          "dev_recall": {
+            "FoxNews": 0.8066,
+            "NBC": 0.7884
+          }
+        }
+      ],
+      "dev_accuracy": 0.8006,
+      "checkpoint_sha256": "896e3c40d6fe5bf803722703db339bb8557f0727c068730079449faf1002cf52",
+      "teacher": null,
+      "anchor_weight": 10,
+      "metrics_path": "results/v5_followup_bert_s42_a10_supervised/metrics.jsonl"
+    },
+    "ended_at": "2026-11-27T02:26:37+00:00"
+  }
+}

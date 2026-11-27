@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-11-27T02:26:38+00:00",
+  "new_eligible": 197534,
+  "new_by_publisher": {
+    "FoxNews": 197534
+  },
+  "status": "locally_accepted",
+  "reports": {
+    "windows": {
+      "file": "v5_cpu_windows_v5_batch_b_coverage.json",
+      "worst_cold_s": 112.43320490000042
+    },
+    "linux": {
+      "file": "v5_cpu_linux_v5_batch_b_coverage.json",
+      "worst_cold_s": 124.312058778
+    }
+  },
+  "sha256": {
+    "model.py": "5b1c3866073fd14747749bfc0feda9ed71c34ebb620cc48d1dc99410a9528e45",
+    "model.pt": "c107dfdea0ff00085c443907fc94b8f2881ea515722d079ad63c2d7c7adb6719",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+  },
+  "zip": "output/v5/v5_batch_b_coverage.zip",
+  "ended_at": "2026-11-27T02:49:30+00:00"
+}

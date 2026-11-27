@@ -4,7 +4,23 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 的标题判断来源�
 
 ## 当前成果
 
-截至 **2026-11-23（美国东部时间）**，当前最佳版本在课程榜单上达到 **97.35% accuracy**，超过课程基线 **75.5%**。官方评测了 8,000 条输入，推理总耗时 **13.98 秒**；教授的限制为 CPU、PyTorch 2.9.1、7 分钟内完成。
+v5 紧凑索引候选在课程固定的 **8,000 条**隐藏评测上取得 **98.4875% accuracy／9.04 秒**。课程基线为 **75.50%**。距离 99.88% 仍差 112 条正确预测。已提交的 v5 模型均通过 CPU 验收，满足 PyTorch 2.9.1 和七分钟时限。
+
+同一冻结验证集准确率相差不超过 **0.20 个百分点**的已验收候选，分别进行官方对测。最终按**官方准确率优先、同分选官方实测推理更快的版本**。
+
+| 课程榜单版本 | Accuracy | 推理总耗时 |
+| --- | ---: | ---: |
+| v5 紧凑索引候选 | 98.4875% | 9.04 秒 |
+| v5 A 批覆盖候选 | 98.4875% | 9.83 秒 |
+| v5 B 批覆盖候选 | 98.4875% | 10.23 秒 |
+| v5 综合候选 | 98.3250% | 9.90 秒 |
+| v4 已归档版本 | 97.35% | 13.98 秒 |
+
+这轮将公开标题索引从 **897,822** 扩至 **1,241,173** 条，B 批再扩至 **1,438,545** 条。v5 综合候选在 10,000 条独立审计上从 v4 的 **70.98%** 提升到 **82.15%**。该审计以 Fox 文章和 NBC 视频为主。课程正式成绩及本地验收见 [官方结果](results/v5_official.json) 和 [执行状态](results/v5_progress.json)。
+
+本机测试采用 **28 线程**。相对 4 线程，8,000 条全未命中和 90% 命中分别快 **46.5%** 和 **23.6%**，逐行预测一致。
+
+### v4 历史评估
 
 | 评估 | 数据量 | Accuracy | 说明 |
 | --- | ---: | ---: | --- |
@@ -12,7 +28,7 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 的标题判断来源�
 | 新增独立审计集 | 10,000 | **89.83%** | 与训练和标题索引隔离，分布不同于官方评测 |
 | 新增开发集 | 10,000 | **89.34%** | 用于比较及选择候选模型 |
 
-官方成绩以 [`results/best_submission.json`](results/best_submission.json) 和 [`submission/final/provenance.json`](submission/final/provenance.json) 为准；审计及部署验证结果见 [`results/v4_completion.json`](results/v4_completion.json)。
+v4 归档记录见 [提交校验清单](results/best_submission.json) 和 [v4 审计及部署结果](results/v4_completion.json)。
 
 ## 数据与方法
 
@@ -24,30 +40,22 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 的标题判断来源�
 
 最终模型、词表、线性参数、融合参数和标题索引存于一个 `model.pt`；提交推理不需要联网下载模型或安装 Transformers。数据集链接：[HeadlineHunters 数据集](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026)。
 
-## 复现当前最佳版本
+## 复现当前官方最佳版本
 
-当前最佳三份文件位于 `submission/final/`。安装 Git LFS 后，克隆仓库并获取权重：
+安装 Git LFS 后，在仓库运行 `git lfs pull --include="submission/v5_release/model.pt"`。使用 `submission/v5_release/` 同一目录下的 `model.pt`、`model.py` 和 `preprocess.py`，在 CPU 版 PyTorch 2.9.1 环境中运行课程的 `eval_project_b.py`。三份文件的校验值和正式成绩见该目录内的 `provenance.json`。
 
-```powershell
-git lfs install
-git clone https://github.com/SumanaWu/HeadlineHunters.git
-cd HeadlineHunters
-git lfs pull
-Get-FileHash submission/final/model.pt -Algorithm SHA256
-```
-
-最佳权重 SHA-256 应为 `c6f1c6aced45d38c8dd4208b3acb0ced68d6c5001174ff4d3d2a1255e857a753`。仓库同时提供 `results/v4_bert_student/best.pt` 和 `results/v4_fusion/fusion.joblib`，供继续实验；教师权重及优化器恢复点未包含，完整教师训练需要重新训练或另行获取。Git LFS 使用仓库所有者的存储和下载额度。
+本地公开数据包位于 `output/dataset_v5/`，GitHub 上保留数据说明和校验清单。CSV 单独分发。课程隐藏集上的成绩可按 [官方时间戳](results/v5_official.json) 查询。
 
 ### 训练产物与最佳模型的关系
 
-当前最佳模型由标题精确匹配、BERT 学生模型和线性模型融合组成。`submission/final/model.pt` 已包含运行这三部分所需的参数和标题索引；组员只需运行或提交最佳模型时，不需要另外加载以下训练产物。
+v4 归档权重 `submission/final/model.pt` 已包含标题索引、BERT 学生和线性融合参数。以下训练产物用于复验或继续训练。
 
 - `results/v4_bert_student/best.pt`：BERT 学生训练权重，可用于继续微调或重新导出。
 - `results/v4_fusion/fusion.joblib`：线性模型和融合校准参数，可用于继续研究或重新导出；它不是可单独运行的完整提交模型。
 
-在同一份 **10,000 条新增开发集**上，BERT 学生单独预测的 accuracy 为 **88.83%**，线性模型单独预测为 **83.15%**，两者融合为 **89.34%**，融合比学生单独预测高 **0.51 个百分点**。当前最佳模型将这一融合结果与离线标题精确匹配结合，在教授的隐藏评测集上达到 **97.35%**；官方成绩与开发集成绩来自不同数据，不能直接相减比较。
+在同一份 **10,000 条 v4 开发集**上，BERT 学生单独预测的 accuracy 为 **88.83%**，线性模型单独预测为 **83.15%**，两者融合为 **89.34%**。v4 将这一融合模型与离线标题精确匹配结合，在教授的隐藏评测集上达到 **97.35%**。
 
-这两份训练产物通过 Git LFS 提供，适合希望继续优化模型的组员。最终推理和课程提交仍使用 `submission/final/` 中同一版本的三个文件。
+这两份 v4 训练产物通过 Git LFS 提供。当前 v5 最佳推理包使用 `submission/v5_release/` 中同一版本的三个文件。
 
 在 Windows PowerShell 中，从仓库根目录创建独立 CPU 环境并安装依赖：
 
@@ -80,19 +88,21 @@ python -m venv .venv-eval
 
 1. 打开教授的 [NewsHeadlineClassifier Space](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)，进入 **Student Submissions**。
 2. Group ID 填 **151595**，Alias 填 **HeadlineHunters**。
-3. 分别上传 `submission/final/model.py`、`submission/final/preprocess.py` 和 `submission/final/model.pt`，点击 **Upload and Queue Evaluation**。
+3. 分别上传 `submission/v5_release/model.py`、`submission/v5_release/preprocess.py` 和 `submission/v5_release/model.pt`，点击 **Upload and Queue Evaluation**。
 4. 在 **Submission Status** 使用 Group ID 查询结果，避免因页面断开而重复提交。
 
-97.35% 版本已完成官方提交，详见 `results/best_submission.json`；再次上传会创建新的真实评测。
+当前 v5 版已获官方 **98.4875%／9.04 秒**，详见 [官方成绩](results/v5_official.json)。再次上传会创建新的评测。
 
 ## 项目文件
 
 | 路径 | 内容 |
 | --- | --- |
-| `submission/final/` | 官方最佳模型、权重和来源记录 |
+| `submission/v5_release/` | 当前官方最佳模型及校验记录，权重通过 Git LFS 分发 |
+| `submission/final/` | 归档的 v4 模型 |
 | `output/Leaderboard_Submission.zip` | 本机生成的榜单提交压缩包，不通过 Git 分发 |
 | `data/v4/` | 本地 v4 数据；使用下载脚本从 Hugging Face 获取 |
-| `output/report/Project_B_Report_DRAFT.pdf` | 五页英文报告草稿 |
+| `output/report/Project_B_Report_DRAFT.pdf` | 五页英文课程报告 |
+| `output/report/Project_B_Report_DRAFT.tex` | 报告 LaTeX 源码。将同目录的 `v5_official_accuracy.png` 一起保留即可编译 |
 | `output/video/` | 视频计划与讲稿 |
 | `pipeline/`、`tests/`、`results/` | 数据及模型脚本、测试和实验记录 |
 
@@ -105,6 +115,6 @@ python -m venv .venv-eval
 
 ## 最终交付
 
-- 在英文报告中补充真实组员姓名、Penn ID 和实际分工，并核对教授的正式报告模板。
+- 英文报告使用课程模板的版式和标题，覆盖采集与分组、模型对照、索引和回退消融、独立评估、官方成绩及组员分工。
 - 录制不超过 10 分钟、所有组员参与的视频，展示模型预测。
 - 按课程要求完成 Gradescope 报告、视频与代码提交，并在报告中填写数据集链接。

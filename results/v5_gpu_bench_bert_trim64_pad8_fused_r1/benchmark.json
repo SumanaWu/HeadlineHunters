@@ -1,0 +1,21 @@
+{
+  "rows": 6400,
+  "tokens": 79062,
+  "optimizer_steps": 100,
+  "seconds": 2.6474182000019937,
+  "samples_per_s": 2417.44957407756,
+  "effective_tokens_per_s": 29863.812222768756,
+  "median_step_ms": 26.060288429260254,
+  "p95_step_ms": 31.765401268005366,
+  "peak_allocated_bytes": 2422338048,
+  "peak_reserved_bytes": 2476736512,
+  "peak_device_estimate_bytes": 4147642368,
+  "micro_batch": 64,
+  "grad_accum": 1,
+  "cpu_trim": true,
+  "pad_to_multiple": 8,
+  "fused_adamw": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8"
+}

@@ -1,0 +1,245 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.9.1+cpu",
+  "threads": 4,
+  "package": "submission/v5_profiles/compact",
+  "files": {
+    "model.py": {
+      "sha256": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "size_bytes": 11908
+    },
+    "preprocess.py": {
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "size_bytes": 769
+    },
+    "model.pt": {
+      "sha256": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+      "size_bytes": 472165615
+    }
+  },
+  "groups": {
+    "all_hit_8000": {
+      "trials": [
+        {
+          "rows": 8000,
+          "hits": 8000,
+          "prediction_sha256": "71766ed7474dc181e6b2136857961e559067d987c9f86162b1fbb2f22bb388dc",
+          "inference_s": 0.2519297600000314,
+          "avg_ms": 0.03149122000000393,
+          "peak_ram_bytes": 1215758336,
+          "accuracy": 1.0,
+          "cold_s": 11.407563894000003
+        },
+        {
+          "rows": 8000,
+          "hits": 8000,
+          "prediction_sha256": "71766ed7474dc181e6b2136857961e559067d987c9f86162b1fbb2f22bb388dc",
+          "inference_s": 0.24654203000005026,
+          "avg_ms": 0.030817753750006286,
+          "peak_ram_bytes": 1216765952,
+          "accuracy": 1.0,
+          "cold_s": 9.664954034000004
+        },
+        {
+          "rows": 8000,
+          "hits": 8000,
+          "prediction_sha256": "71766ed7474dc181e6b2136857961e559067d987c9f86162b1fbb2f22bb388dc",
+          "inference_s": 0.24218460300004097,
+          "avg_ms": 0.03027307537500512,
+          "peak_ram_bytes": 1215909888,
+          "accuracy": 1.0,
+          "cold_s": 9.040763460999997
+        }
+      ],
+      "median_cold_s": 9.664954034000004,
+      "worst_cold_s": 11.407563894000003,
+      "median_inference_s": 0.24654203000005026
+    },
+    "all_miss_8000": {
+      "trials": [
+        {
+          "rows": 8000,
+          "hits": 0,
+          "prediction_sha256": "8703ce387075e52aa1cfcc961272a1cb3452ccf65051924aaa9ab2374a29bd69",
+          "inference_s": 58.82866264900001,
+          "avg_ms": 7.353582831125001,
+          "peak_ram_bytes": 1217118208,
+          "accuracy": 0.683375,
+          "cold_s": 67.728816932
+        },
+        {
+          "rows": 8000,
+          "hits": 0,
+          "prediction_sha256": "8703ce387075e52aa1cfcc961272a1cb3452ccf65051924aaa9ab2374a29bd69",
+          "inference_s": 57.635105975000045,
+          "avg_ms": 7.204388246875006,
+          "peak_ram_bytes": 1216172032,
+          "accuracy": 0.683375,
+          "cold_s": 65.893667847
+        },
+        {
+          "rows": 8000,
+          "hits": 0,
+          "prediction_sha256": "8703ce387075e52aa1cfcc961272a1cb3452ccf65051924aaa9ab2374a29bd69",
+          "inference_s": 58.99686150699995,
+          "avg_ms": 7.374607688374994,
+          "peak_ram_bytes": 1217331200,
+          "accuracy": 0.683375,
+          "cold_s": 66.92731216300001
+        }
+      ],
+      "median_cold_s": 66.92731216300001,
+      "worst_cold_s": 67.728816932,
+      "median_inference_s": 58.82866264900001
+    },
+    "90pct_hit_8000": {
+      "trials": [
+        {
+          "rows": 8000,
+          "hits": 7200,
+          "prediction_sha256": "5562425992aebca24289f4b62e5c8c6c056ae2b438abb7427e53d552e04e1627",
+          "inference_s": 5.780215936000047,
+          "avg_ms": 0.7225269920000059,
+          "peak_ram_bytes": 1216983040,
+          "accuracy": 0.97525,
+          "cold_s": 14.21087775099997
+        },
+        {
+          "rows": 8000,
+          "hits": 7200,
+          "prediction_sha256": "5562425992aebca24289f4b62e5c8c6c056ae2b438abb7427e53d552e04e1627",
+          "inference_s": 5.685987666000472,
+          "avg_ms": 0.710748458250059,
+          "peak_ram_bytes": 1216716800,
+          "accuracy": 0.97525,
+          "cold_s": 14.475046496000004
+        },
+        {
+          "rows": 8000,
+          "hits": 7200,
+          "prediction_sha256": "5562425992aebca24289f4b62e5c8c6c056ae2b438abb7427e53d552e04e1627",
+          "inference_s": 5.766082168000082,
+          "avg_ms": 0.7207602710000103,
+          "peak_ram_bytes": 1216999424,
+          "accuracy": 0.97525,
+          "cold_s": 14.247308121000003
+        }
+      ],
+      "median_cold_s": 14.247308121000003,
+      "worst_cold_s": 14.475046496000004,
+      "median_inference_s": 5.766082168000082
+    },
+    "all_hit_16000": {
+      "trials": [
+        {
+          "rows": 16000,
+          "hits": 16000,
+          "prediction_sha256": "a8f16d95cbce9c00014b2d5ef7c5d7e03a0ff88e0b337ebdd6c47c5517882c65",
+          "inference_s": 0.29064304300072763,
+          "avg_ms": 0.018165190187545477,
+          "peak_ram_bytes": 1217208320,
+          "accuracy": 1.0,
+          "cold_s": 9.166323695000017
+        },
+        {
+          "rows": 16000,
+          "hits": 16000,
+          "prediction_sha256": "a8f16d95cbce9c00014b2d5ef7c5d7e03a0ff88e0b337ebdd6c47c5517882c65",
+          "inference_s": 0.27815868000004684,
+          "avg_ms": 0.017384917500002928,
+          "peak_ram_bytes": 1217249280,
+          "accuracy": 1.0,
+          "cold_s": 9.082303071000013
+        },
+        {
+          "rows": 16000,
+          "hits": 16000,
+          "prediction_sha256": "a8f16d95cbce9c00014b2d5ef7c5d7e03a0ff88e0b337ebdd6c47c5517882c65",
+          "inference_s": 0.28007307100023127,
+          "avg_ms": 0.017504566937514454,
+          "peak_ram_bytes": 1217024000,
+          "accuracy": 1.0,
+          "cold_s": 8.935294388999978
+        }
+      ],
+      "median_cold_s": 9.082303071000013,
+      "worst_cold_s": 9.166323695000017,
+      "median_inference_s": 0.28007307100023127
+    },
+    "all_miss_16000": {
+      "trials": [
+        {
+          "rows": 16000,
+          "hits": 0,
+          "prediction_sha256": "aa24b513a5cc3f2e8396637d18bc0fcdec2f121ec79d4c5d0ad1ba3d0b60bd94",
+          "inference_s": 113.12636941500011,
+          "avg_ms": 7.070398088437507,
+          "peak_ram_bytes": 1216892928,
+          "accuracy": 0.6833125,
+          "cold_s": 121.75336885600001
+        },
+        {
+          "rows": 16000,
+          "hits": 0,
+          "prediction_sha256": "aa24b513a5cc3f2e8396637d18bc0fcdec2f121ec79d4c5d0ad1ba3d0b60bd94",
+          "inference_s": 112.97481820100143,
+          "avg_ms": 7.060926137562589,
+          "peak_ram_bytes": 1216978944,
+          "accuracy": 0.6833125,
+          "cold_s": 121.656142052
+        },
+        {
+          "rows": 16000,
+          "hits": 0,
+          "prediction_sha256": "aa24b513a5cc3f2e8396637d18bc0fcdec2f121ec79d4c5d0ad1ba3d0b60bd94",
+          "inference_s": 112.45454675000008,
+          "avg_ms": 7.028409171875005,
+          "peak_ram_bytes": 1215725568,
+          "accuracy": 0.6833125,
+          "cold_s": 121.05475402599996
+        }
+      ],
+      "median_cold_s": 121.656142052,
+      "worst_cold_s": 121.75336885600001,
+      "median_inference_s": 112.97481820100143
+    },
+    "90pct_hit_16000": {
+      "trials": [
+        {
+          "rows": 16000,
+          "hits": 14400,
+          "prediction_sha256": "e7ce13b32bef92d1079390b28e3d512ac6586d8134092d5665e506a2ad257a2a",
+          "inference_s": 12.330450715999405,
+          "avg_ms": 0.7706531697499628,
+          "peak_ram_bytes": 1217499136,
+          "accuracy": 0.9775,
+          "cold_s": 21.03009757999996
+        },
+        {
+          "rows": 16000,
+          "hits": 14400,
+          "prediction_sha256": "e7ce13b32bef92d1079390b28e3d512ac6586d8134092d5665e506a2ad257a2a",
+          "inference_s": 12.170980235999878,
+          "avg_ms": 0.7606862647499923,
+          "peak_ram_bytes": 1215934464,
+          "accuracy": 0.9775,
+          "cold_s": 20.873910821000095
+        },
+        {
+          "rows": 16000,
+          "hits": 14400,
+          "prediction_sha256": "e7ce13b32bef92d1079390b28e3d512ac6586d8134092d5665e506a2ad257a2a",
+          "inference_s": 12.340693916999271,
+          "avg_ms": 0.7712933698124544,
+          "peak_ram_bytes": 1216692224,
+          "accuracy": 0.9775,
+          "cold_s": 21.011424804999933
+        }
+      ],
+      "median_cold_s": 21.011424804999933,
+      "worst_cold_s": 21.03009757999996,
+      "median_inference_s": 12.330450715999405
+    }
+  },
+  "trial_progress": {}
+}

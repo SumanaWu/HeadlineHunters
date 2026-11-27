@@ -1,0 +1,17 @@
+{
+  "status": "qualified_for_retest",
+  "calibration": {
+    "threshold": 0.8900000000000003,
+    "calibration_routed": 1253,
+    "calibration_delta": -0.0007000000000000339,
+    "calibration_class_deltas": [
+      -0.00039999999999995595,
+      -0.0010000000000000009
+    ],
+    "coefficient": 1.489525443505331,
+    "intercept": 0.17604520325937706
+  },
+  "dev_accuracy_delta": -0.00019999999999997797,
+  "dev_speedup": 0.10224554479434755,
+  "class_guard_passed": true
+}

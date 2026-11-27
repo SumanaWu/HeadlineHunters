@@ -5,3 +5,6 @@ results/distilbert_full/best.pt filter=lfs diff=lfs merge=lfs -text
 submission/final/model.pt filter=lfs diff=lfs merge=lfs -text
 results/v4_bert_student/best.pt filter=lfs diff=lfs merge=lfs -text
 results/v4_fusion/fusion.joblib filter=lfs diff=lfs merge=lfs -text
+submission/v5_release/model.pt filter=lfs diff=lfs merge=lfs -text
+submission/v5_release/model.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+submission/v5_release/preprocess.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab

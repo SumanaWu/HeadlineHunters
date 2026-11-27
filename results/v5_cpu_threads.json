@@ -1,0 +1,28 @@
+{
+  "package": "v5_batch_b_coverage",
+  "screen_threads": [
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "selected_threads_for_local_tests": 28,
+  "fastest_screen_threads": 28,
+  "screen_all_miss_s": {
+    "12": 12.246675899990805,
+    "16": 10.555285199992795,
+    "20": 8.923836300007679,
+    "24": 8.303420299995196,
+    "28": 7.710782000005565,
+    "32": 7.9033608000172535
+  },
+  "confirmation": {
+    "prediction_match": true,
+    "gain": {
+      "all_miss_8000": 0.4647259859597581,
+      "90pct_hit_8000": 0.2357017591660332
+    }
+  }
+}

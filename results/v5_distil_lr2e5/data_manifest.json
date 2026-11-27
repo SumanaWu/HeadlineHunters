@@ -1,0 +1,30 @@
+{
+  "fingerprint": "3bec075bbe972616eb2162dea1e0d7c2ab588525eef12558f07a57578fbcb2c0",
+  "sources": [
+    "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\data\\v5\\a\\train.csv",
+    "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\data\\v5\\a\\dev.csv"
+  ],
+  "train_rows": 100000,
+  "dev_rows": 10000,
+  "settings": {
+    "device": "cuda",
+    "full_refit": false,
+    "initialize": "C:\\Users\\Sumana\\Desktop\\HeadlineHunters\\results\\v4_student_supervised\\best.pt",
+    "max_train": 100000,
+    "epochs": 1,
+    "explicit_splits": true,
+    "teacher": null,
+    "balanced": true,
+    "model_id": "distilbert/distilbert-base-uncased",
+    "lr": 2e-05,
+    "batch_size": 16,
+    "max_length": 64,
+    "bf16": true,
+    "anchor_weight": 1.0,
+    "patience": 2,
+    "dev_limit": 10000,
+    "grad_accum": 4,
+    "strict_balance": true,
+    "initialize_sha256": "6d7148f7543215702fab518a4037c28e32bb9afcd9a670df1012c6fe8cb7627c"
+  }
+}

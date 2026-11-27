@@ -1,0 +1,43 @@
+{
+  "source_sha256": "e512c9e96460fcadab164bf6c88a1d5819217afc24570bdf499d2b966b118f76",
+  "profile_sha256": "2623098f73cba8b3847c07e9ac7fa9c6cf3c8aab0566f5426d7be29788fb61df",
+  "rows": 100000,
+  "folds": [
+    {
+      "fold": 1,
+      "rows": 20002,
+      "wrong": 5591,
+      "low_confidence": 4001,
+      "upweighted": 7733
+    },
+    {
+      "fold": 2,
+      "rows": 20000,
+      "wrong": 5469,
+      "low_confidence": 4000,
+      "upweighted": 7675
+    },
+    {
+      "fold": 3,
+      "rows": 20000,
+      "wrong": 5514,
+      "low_confidence": 4000,
+      "upweighted": 7657
+    },
+    {
+      "fold": 4,
+      "rows": 19998,
+      "wrong": 5585,
+      "low_confidence": 4000,
+      "upweighted": 7743
+    },
+    {
+      "fold": 5,
+      "rows": 20000,
+      "wrong": 5598,
+      "low_confidence": 4000,
+      "upweighted": 7748
+    }
+  ],
+  "upweighted": 38556
+}
