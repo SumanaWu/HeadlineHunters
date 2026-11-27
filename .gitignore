@@ -40,10 +40,8 @@ output/dataset_v4/
 output/dataset_v5/*
 !output/dataset_v5/README.md
 !output/dataset_v5/manifest.json
+output/v5/
 
-# Share the final student checkpoint and fitted fusion through Git LFS
-!results/v4_bert_student/best.pt
-!results/v4_fusion/fusion.joblib
 # Machine-specific process identifier
 results/*.pid
 

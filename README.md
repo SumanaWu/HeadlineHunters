@@ -93,6 +93,8 @@ if ((Get-FileHash $csv -Algorithm SHA256).Hash -ne '25ceaf139e573d699f3f0ff66cd0
 | 课程评测与实验记录 | [课程评测器](Final%20Proj%20B/eval_project_b.py)、[官方结果](results/v5_official.json)、[实验进度](results/v5_progress.json) |
 | 英文报告与图表 | [五页 PDF](output/report/Project_B_Report_DRAFT.pdf)、[LaTeX 源文件](output/report/Project_B_Report_DRAFT.tex)、[成绩图](output/report/v5_official_accuracy.png) |
 
+当前分支通过 Git LFS 分发 v5 发布权重。较早候选保留实验配置、指标和官方记录；如需重跑对照，使用对应训练脚本重新生成权重。
+
 ## 最终交付
 
 - **Leaderboard 模型包。** 上传 `submission/v5_release/` 的权重、模型代码和预处理脚本。
