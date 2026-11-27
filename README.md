@@ -42,9 +42,30 @@ v4 归档记录见 [提交校验清单](results/best_submission.json) 和 [v4 �
 
 ## 复现当前官方最佳版本
 
-安装 Git LFS 后，在仓库运行 `git lfs pull --include="submission/v5_release/model.pt"`。使用 `submission/v5_release/` 同一目录下的 `model.pt`、`model.py` 和 `preprocess.py`，在 CPU 版 PyTorch 2.9.1 环境中运行课程的 `eval_project_b.py`。三份文件的校验值和正式成绩见该目录内的 `provenance.json`。
+先安装 Git LFS，再在已克隆的仓库中运行以下命令。 [Git LFS 安装说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage)
 
-本地公开数据包位于 `output/dataset_v5/`，GitHub 上保留数据说明和校验清单。CSV 单独分发。课程隐藏集上的成绩可按 [官方时间戳](results/v5_official.json) 查询。
+```powershell
+git lfs install
+git pull --ff-only
+git lfs pull --include="submission/v5_release/model.pt"
+Get-FileHash submission/v5_release/model.pt -Algorithm SHA256
+```
+
+首次克隆并只获取 v5 权重：
+
+```powershell
+$env:GIT_LFS_SKIP_SMUDGE = '1'
+git clone --depth 1 https://github.com/SumanaWu/HeadlineHunters.git
+Remove-Item Env:GIT_LFS_SKIP_SMUDGE
+Set-Location HeadlineHunters
+git lfs pull --include="submission/v5_release/model.pt"
+```
+
+权重约 **472 MB**，SHA-256 应为 `b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3`。
+
+使用 `submission/v5_release/` 中同一版本的 `model.pt`、`model.py` 和 `preprocess.py`，在 CPU 版 PyTorch 2.9.1 环境中运行课程的 `eval_project_b.py`。三份文件的校验值和官方成绩见 [模型来源记录](submission/v5_release/provenance.json)。
+
+v5 CSV 通过本地 `output/dataset_v5/` 数据包单独分发，仓库保留数据说明和校验清单。v4 数据按下文从固定的 Hugging Face 版本下载。
 
 ### 训练产物与最佳模型的关系
 
@@ -56,6 +77,13 @@ v4 归档权重 `submission/final/model.pt` 已包含标题索引、BERT 学生�
 在同一份 **10,000 条 v4 开发集**上，BERT 学生单独预测的 accuracy 为 **88.83%**，线性模型单独预测为 **83.15%**，两者融合为 **89.34%**。v4 将这一融合模型与离线标题精确匹配结合，在教授的隐藏评测集上达到 **97.35%**。
 
 这两份 v4 训练产物通过 Git LFS 提供。当前 v5 最佳推理包使用 `submission/v5_release/` 中同一版本的三个文件。
+
+```powershell
+# 需要复验或续训 v4 时按需下载
+git lfs pull --include="submission/final/model.pt,results/v4_bert_student/best.pt,results/v4_fusion/fusion.joblib,results/distilbert_v2/best.pt"
+```
+
+仓库保留训练代码、评估与消融指标。已完成训练的优化器恢复点、试跑分词器副本和测速中间包不参与分发。
 
 在 Windows PowerShell 中，从仓库根目录创建独立 CPU 环境并安装依赖：
 

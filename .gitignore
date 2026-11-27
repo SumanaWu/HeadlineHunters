@@ -64,3 +64,14 @@ submission/v5_release/*
 !submission/v5_release/model.pt
 !submission/v5_release/provenance.json
 results/v5_smoke/
+
+# Disposable model copies from profiling and completed comparison runs
+results/v5_gpu_bench_*/config.json
+results/v5_gpu_bench_*/tokenizer/
+results/v5_bert_lr*/tokenizer/
+results/v5_deberta_lr*/tokenizer/
+results/v5_followup_bert_s42_a*/tokenizer/
+results/v5_gpu_quality_*/tokenizer/
+results/v5_half_epoch_*/tokenizer/
+results/v4_roberta_*/tokenizer/
+results/distilbert_4090_v4_warm/tokenizer/
