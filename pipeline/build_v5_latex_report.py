@@ -1,11 +1,52 @@
 """Create the course report from the supplied LaTeX template and measured results."""
 import argparse
+import json
 import re
-import shutil
 from pathlib import Path
 
-from build_v5_report import leaderboard_plot, load, RESULTS, ROOT
+from PIL import Image, ImageDraw, ImageFont
 from v5_policy import approved_gpu_profile, missing_correct, officially_met, target_percent
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT/'results'
+BASELINE = 75.5
+
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def leaderboard_plot(official, path):
+    points = [('Course','baseline',BASELINE),('Weighted','SVM',84.0625),
+              ('Refit','fusion',89.5),('v4','retained',97.35),
+              ('v5','combined',98.325),('v5','coverage',98.4875)]
+    batch_b = next((row for row in official if 'batch_b' in row['candidate']),None)
+    if batch_b:
+        points.append(('v5','batch B',batch_b['Accuracy']*100))
+    compact = next((row for row in official if row['candidate'].replace(chr(92),'/').endswith('/compact')),None)
+    if compact:
+        points.append(('v5','compact',compact['Accuracy']*100))
+    chart = Image.new('RGB',(1400,438),'white')
+    draw = ImageDraw.Draw(chart)
+    font_dir = Path('C:/Windows/Fonts')
+    font = ImageFont.truetype(str(font_dir/'arial.ttf'),25)
+    bold = ImageFont.truetype(str(font_dir/'arialbd.ttf'),25)
+    left, right, top, bottom = 94, 1285, 44, 315
+    def y(value):
+        return bottom-(value-73)*(bottom-top)/28
+    for value in (75,80,85,90,95,100):
+        draw.line((left,y(value),right,y(value)),fill='#d9e3e8',width=2)
+        draw.text((left-14,y(value)),f'{value}%',font=font,fill='#343e46',anchor='rm')
+    axes = [(left+38+i*(right-left-76)/(len(points)-1),y(score))
+            for i,(_,_,score) in enumerate(points)]
+    draw.line(axes,fill='#146782',width=5)
+    for (x, py),(label,sub,score) in zip(axes,points):
+        draw.ellipse((x-7,py-7,x+7,py+7),fill='#146782')
+        draw.text((x,py-12),f'{score:.4f}'.rstrip('0').rstrip('.')+'%',font=bold,fill='#164f66',anchor='mb')
+        draw.text((x,bottom+19),label,font=font,fill='#343e46',anchor='mt')
+        draw.text((x,bottom+49),sub,font=font,fill='#343e46',anchor='mt')
+    chart.save(path)
 
 
 def build(output):
@@ -77,7 +118,7 @@ def build(output):
     body = (ROOT/'pipeline/v5_report_body.latex').read_text(encoding='utf-8')
     body = re.sub(r'@@([A-Z_]+)@@',lambda match:substitutions[match.group(1)],body)
     output.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(leaderboard_plot(history),output/'v5_official_accuracy.png')
+    leaderboard_plot(history,output/'v5_official_accuracy.png')
     source = output/'Project_B_Report_DRAFT.tex'
     source.write_text(preamble+r'''
 \usepackage{graphicx,booktabs,tabularx}
