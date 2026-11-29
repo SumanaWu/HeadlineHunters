@@ -8,7 +8,7 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 清洗后的标题，�
 | --- | ---: | ---: | ---: |
 | **v6 带索引发布版** | **98.5250%** | **7,882** | **9.145 秒** |
 | v6 BERT 上下文修正版 | 98.5000% | 7,880 | 9.144 秒 |
-| 组长 v5 紧凑索引版 | 98.4875% | 7,879 | 9.041 秒 |
+| 原版 v5 紧凑索引版 | 98.4875% | 7,879 | 9.041 秒 |
 | v6 校准字符 CNN 版 | 98.4750% | 7,878 | 9.626 秒 |
 
 以官方准确率为准，v6 带索引版比 v5 紧凑索引版多答对 **3 条**，提高 **0.0375 个百分点**。官方推理用时增加 **0.104 秒**，仍低于课程的 **420 秒**限制。官方结果提供汇总指标，隐藏集的索引命中率及逐条预测差异未知。 [官方成绩与记录来源](results/v6_official.json)
@@ -21,7 +21,7 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 清洗后的标题，�
 
 ## 本地评估
 
-| 历史评估集 | 样本数 | 组长 v5 | v6 发布版 | 变化 |
+| 历史评估集 | 样本数 | 原版 v5 | v6 发布版 | 变化 |
 | --- | ---: | ---: | ---: | ---: |
 | v5 Dev | 10,000 | 68.84% | **72.33%** | +3.49 个百分点 |
 | v5 Audit | 10,000 | 70.98% | **72.02%** | +1.04 个百分点 |
@@ -36,7 +36,7 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 清洗后的标题，�
 | 完整性校验 | [发布清单](results/release_manifest.json)，包含文件大小、SHA-256、索引校验值和修改的 20 个张量 |
 | 评估数据 | [数据说明](data/README.md)和[固定快照清单](output/dataset_v5/manifest.json) |
 | 课程材料 | [项目要求](CIS_5190_Final%20Project.pdf)和[本地 Evaluator](Final%20Proj%20B/eval_project_b.py) |
-| 研究进展 | [v6 完成情况与后续计划](Plan.md)、[组长原始路线](output/report/V6_TEAM_PLAN.md)、[英文实验总结](output/report/V6_CHANGES.md) |
+| 研究进展 | [v6 完成情况与后续计划](Plan.md)、[原版原始路线](output/report/V6_TEAM_PLAN.md)、[英文实验总结](output/report/V6_CHANGES.md) |
 | 复现与测试 | [复现说明](pipeline/README.md)和[发布包测试](tests/test_release.py) |
 
 ## 1. 获取 v6 模型
