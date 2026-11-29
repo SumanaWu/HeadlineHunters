@@ -1,47 +1,47 @@
 # HeadlineHunters · CIS 5190 Project B · v6
 
-This local review folder contains the **98.5250% official indexed v6 release** for news source classification. Group **151595**, alias **HeadlineHunters**. The model classifies course-cleaned URL headline text as Fox News or NBC News.
+HeadlineHunters（Group ID **151595**）根据新闻 URL 清洗后的标题，判断来源是 **Fox News** 还是 **NBC News**。当前发布的是**带索引的 v6 最佳版**，官方准确率为 **98.5250%**，使用 CPU 离线推理。
 
-## Official results
+## 当前成果
 
-| Version | Accuracy | Correct / 8,000 | Total CPU inference |
+| 版本 | 官方准确率 | 答对数（共 8,000 条） | CPU 总推理时间 |
 | --- | ---: | ---: | ---: |
-| **Released indexed v6** | **98.5250%** | **7,882** | **9.145 s** |
-| v6 with BERT context correction | 98.5000% | 7,880 | 9.144 s |
-| Team v5 compact release | 98.4875% | 7,879 | 9.041 s |
-| v6 with calibrated character CNN | 98.4750% | 7,878 | 9.626 s |
+| **v6 带索引发布版** | **98.5250%** | **7,882** | **9.145 秒** |
+| v6 BERT 上下文修正版 | 98.5000% | 7,880 | 9.144 秒 |
+| 组长 v5 紧凑索引版 | 98.4875% | 7,879 | 9.041 秒 |
+| v6 校准字符 CNN 版 | 98.4750% | 7,878 | 9.626 秒 |
 
-Official accuracy selected the release. It makes **3 more correct predictions** than the team v5 compact release, an improvement of **0.0375 percentage points**. Official runtime increased by **0.104 seconds**, within the course limit of **420 seconds**. The leaderboard aggregates leave its exact-match coverage and individual prediction disagreements unknown. [Course results and attribution](results/v6_official.json)
+以官方准确率为准，v6 带索引版比 v5 紧凑索引版多答对 **3 条**，提高 **0.0375 个百分点**。官方推理用时增加 **0.104 秒**，仍低于课程的 **420 秒**限制。官方结果提供汇总指标，隐藏集的索引命中率及逐条预测差异未知。 [官方成绩与记录来源](results/v6_official.json)
 
-## What changed in v6
+## v6 做了哪些改进
 
-- **The classifier on lookup misses.** Fine-tuned the final BERT block, pooler and classifier on 16,384 publisher-balanced examples from the frozen v5 A snapshot. The first 11 BERT blocks, the word TF-IDF SVM and the affine fusion were retained.
-- **The index and input contract.** Carried forward the same compact index with **1,241,173** keys and the same preprocessing bytes. All 20 changed tensors belong to the BERT block, pooler and classifier. Input remains the cleaned headline. On a lookup miss, the model computes BERT and word SVM scores and applies the existing fusion.
-- **Matched experiments.** Compared two article/video training mixtures with the same number of examples and updates. Later character and contextual additions remained experimental after official comparison. [Changes, ablations and limitations](output/report/V6_CHANGES.md)
+- **改进索引未命中时的分类。** 从冻结的 v5 A 快照中选取 **16,384 条**来源均衡的标题，续训 BERT 最后一层、池化层和分类头。保留前 11 层 BERT、词级 TF-IDF SVM 和原有融合参数。
+- **沿用紧凑索引和预处理。** 保留 **1,241,173 条**索引和相同的标题清洗逻辑。更新的 20 个权重张量均来自 BERT 最后一层、池化层和分类头。模型仍只接收清洗后的标题，索引未命中时计算 BERT 和 SVM 分数，再用原有融合方法分类。
+- **比较训练数据组成。** 在样本量和训练步数相同的条件下，对比两种普通文章与视频标题的配比。后续的字符 CNN 和 BERT 上下文修正保留为对照实验。 [改进说明、消融与局限](output/report/V6_CHANGES.md)
 
-## Public local evaluation
+## 本地评估
 
-| Historical cohort | Rows | Team v5 | Released v6 | Change |
+| 历史评估集 | 样本数 | 组长 v5 | v6 发布版 | 变化 |
 | --- | ---: | ---: | ---: | ---: |
-| v5 Dev | 10,000 | 68.84% | **72.33%** | +3.49 pp |
-| v5 Audit | 10,000 | 70.98% | **72.02%** | +1.04 pp |
+| v5 Dev | 10,000 | 68.84% | **72.33%** | +3.49 个百分点 |
+| v5 Audit | 10,000 | 70.98% | **72.02%** | +1.04 个百分点 |
 
-Both cohorts have **zero index hits**. Their results measure the classifier used on lookup misses. They remain historical comparisons. The controlled mixed diagnostic contains 2,000 deliberately index-exposed rows and verified that both indexed releases agree on all 2,000 predictions. [Original paired evaluation](results/v6_indexed_local.json) · [Reproduction from this folder](results/v6_eval_reproduction.json)
+两套历史评估集的**索引命中数均为 0**，因此表中的结果衡量索引未命中时的分类能力。另有一套混合验证数据，特意包含 **2,000 条**已在索引中的标题，v5 和 v6 对这 2,000 条标题的预测逐条一致。 [原始配对评估](results/v6_indexed_local.json) · [发布目录复测记录](results/v6_eval_reproduction.json)
 
-## Files and reproduction
+## 项目文件
 
-- [Three release files](submission/v6_release/) contain the inference code, preprocessing and a single final checkpoint.
-- [Release manifest](results/release_manifest.json) gives file sizes, SHA-256 hashes, the inherited index fingerprint and the 20 changed tensors.
-- [Data guide](data/README.md) explains the frozen v5 A snapshot and how to place the public evaluation CSVs. [Dataset manifest](output/dataset_v5/manifest.json)
-- [Official project requirements](CIS_5190_Final%20Project.pdf) and [local Evaluator](Final%20Proj%20B/eval_project_b.py) are copied from the team checkout.
-- [V6 status and next steps](Plan.md) tracks each original direction against the released model. [Original team roadmap](output/report/V6_TEAM_PLAN.md) · [Experiment write-up](output/report/V6_CHANGES.md)
-- [Pipeline guide](pipeline/README.md) documents the local validation workflow and training provenance. [Release tests](tests/test_release.py) cover package loading, preprocessing and review receipts.
+| 用途 | 文件 |
+| --- | --- |
+| 发布包 | [模型、预处理和权重三个文件](submission/v6_release/) |
+| 完整性校验 | [发布清单](results/release_manifest.json)，包含文件大小、SHA-256、索引校验值和修改的 20 个张量 |
+| 评估数据 | [数据说明](data/README.md)和[固定快照清单](output/dataset_v5/manifest.json) |
+| 课程材料 | [项目要求](CIS_5190_Final%20Project.pdf)和[本地 Evaluator](Final%20Proj%20B/eval_project_b.py) |
+| 研究进展 | [v6 完成情况与后续计划](Plan.md)、[组长原始路线](output/report/V6_TEAM_PLAN.md)、[英文实验总结](output/report/V6_CHANGES.md) |
+| 复现与测试 | [复现说明](pipeline/README.md)和[发布包测试](tests/test_release.py) |
 
-### Download from the team repository
+## 1. 获取 v6 模型
 
-The team's `main` branch contains the released v6 files. Team members with
-access to the private repository can fetch the released checkpoint using Git LFS.
-Run these commands in a macOS shell or Git Bash with Git LFS installed.
+有团队私有仓库访问权限的组员，可以从 `main` 获取 v6。安装 Git LFS 后，在 macOS 终端或 Git Bash 运行。
 
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --branch main \
@@ -51,18 +51,16 @@ git lfs install --local
 git lfs pull --include="submission/v6_release/model.pt" --exclude=""
 ```
 
-### Set up and test the release
+## 2. 在本地评估 v6
 
-Use Python 3.12. The team’s `news312` environment on macOS ARM64 was used for the
-full local replay. [Direct dependencies](requirements.txt) · [macOS lock](requirements.lock.txt)
+使用 Python 3.12。现有复测在 macOS ARM64 上使用团队的 `news312` 环境完成。 [直接依赖](requirements.txt) · [macOS 依赖锁](requirements.lock.txt)
 
 ```sh
 python -m pip install -r requirements.lock.txt
 python -B -m unittest discover -s tests -v
 ```
 
-For the full local replay, use the pinned public v5 A Dev and Audit CSVs.
-From the repository root, download them once and run the verifier.
+完整复测使用公开的 v5 A 固定版 Dev 和 Audit。请在仓库根目录下载数据并运行验证脚本。
 
 ```sh
 revision="d909f72f7e88fc10b9518d24953684f85a4b5838"
@@ -73,18 +71,9 @@ curl -fL "$dataset/resolve/$revision/audit.csv" -o data/v5/audit.csv
 python -B pipeline/verify_release.py --dataset-dir data/v5
 ```
 
-If you already have both pinned files, pass their directory with
-`--dataset-dir /path/to/pinned-v5-csvs`. Expected historical accuracy is
-**72.33% on Dev** and **72.02% on Audit**.
+若本地已有这两个固定版本的 CSV，可用 `--dataset-dir /path/to/pinned-v5-csvs` 指向所在目录。预期复现 **Dev 72.33%** 和 **Audit 72.02%**。单元测试核对文件哈希、权重的 CPU 严格加载、批推理接口、预处理与结果记录。完整复测还会核对两个 CSV 的哈希并调用课程 Evaluator。模型推理使用包内状态，可离线运行。公开 CSV 用于评估。
 
-The tests verify the file hashes, strict CPU load, batch contract, preprocessing and
-recorded result provenance. The verification command additionally checks both public
-CSV hashes and runs the copied course Evaluator. The model uses its packaged state for
-offline inference. The public data is needed only for evaluation.
-
-For Windows x64, use the CPU wheel and the [Windows lock](requirements.windows.lock.txt).
-These instructions use the team’s Windows pins for this inference-only dependency subset.
-A full v6 Windows replay remains pending.
+Windows x64 使用 CPU 版 PyTorch 和[Windows 依赖锁](requirements.windows.lock.txt)。依赖版本沿用团队 Windows 配置中推理所需的部分，v6 的 Windows 完整复测待完成。
 
 ```powershell
 python -m pip install torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
@@ -92,18 +81,17 @@ python -m pip install -r requirements.windows.lock.txt
 python -B -m unittest discover -s tests -v
 ```
 
-For an authorized course submission, select the three files together from `submission/v6_release/`. Confirm course approval for formal use of the inherited exact-match index. The release receipt records the three files associated with the reported course score.
+## 3. 课程提交
 
-## Retrieve the previous v5 release
+获准正式提交时，从 `submission/v6_release/` 选择同一版的三个文件。标题精确匹配用于正式推理前，须经课程方确认。发布清单保存了与已报告官方成绩对应的三文件校验值。
 
-The previous main snapshot is commit
-`adfdf4068c346d933ed7fdc032d27f02406258f0`. Its released files are under
-`submission/v5_release/`. From a full checkout of the team repository, use a
-separate worktree and fetch only the old model's Git LFS object.
+## 获取历史 v5 发布版
+
+更新 v6 前的 `main` 快照为提交 `adfdf4068c346d933ed7fdc032d27f02406258f0`，发布文件位于 `submission/v5_release/`。在团队仓库的完整克隆中创建单独的 worktree，再通过 Git LFS 下载 v5 权重。
 
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach ../HeadlineHunters-v5 adfdf4068c346d933ed7fdc032d27f02406258f0
 git -C ../HeadlineHunters-v5 lfs pull --include="submission/v5_release/model.pt" --exclude=""
 ```
 
-The v5 model checksum is recorded in that snapshot's release provenance.
+v5 权重的 SHA-256 可在该快照的发布记录中核对。
