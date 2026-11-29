@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "dependencies": {
+    "torch": "2.9.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "strict_tensor_count": 209,
+  "exact_index_entries": 1241173,
+  "edge_cases": "Passed empty, Unicode, duplicate, long-title and batch-order fixtures",
+  "package_sha256": {
+    "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+    "model.pt": "f40bd8bf96688ab3929b0eb03879855fd65554eeca3360bde40f1d05a28f8dd6",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+  },
+  "historical_public_cohorts": {
+    "dev": {
+      "rows": 10000,
+      "correct": 7233,
+      "accuracy": 0.7233,
+      "cpu_inference_s": 66.764,
+      "mean_inference_ms": 6.676,
+      "data_sha256": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b"
+    },
+    "audit": {
+      "rows": 10000,
+      "correct": 7202,
+      "accuracy": 0.7202,
+      "cpu_inference_s": 67.871,
+      "mean_inference_ms": 6.787,
+      "data_sha256": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355"
+    }
+  }
+}

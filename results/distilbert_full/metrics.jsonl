@@ -1,1 +1,0 @@
-{"epoch": 1, "dev_accuracy": null, "dev_rows": 0, "train_rows": 221667, "device": "mps", "step": 13855, "full_refit": true}

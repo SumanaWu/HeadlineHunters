@@ -1,0 +1,61 @@
+{
+  "release": "HeadlineHunters v6 indexed",
+  "directory": "submission/v6_release",
+  "source_directory_in_v5_checkout": "experiments/v6_a_mix/indexed_local",
+  "official_receipt": "results/v6_official.json",
+  "files": {
+    "model.py": {
+      "sha256": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "bytes": 11908
+    },
+    "model.pt": {
+      "sha256": "f40bd8bf96688ab3929b0eb03879855fd65554eeca3360bde40f1d05a28f8dd6",
+      "bytes": 472165615
+    },
+    "preprocess.py": {
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "bytes": 769
+    }
+  },
+  "total_bytes": 472178292,
+  "checkpoint_tensor_count": 209,
+  "team_v5_sha256": {
+    "model.pt": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+    "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+  },
+  "changed_tensors_vs_team_v5": [
+    "base.neural.bert.encoder.layer.11.attention.output.LayerNorm.bias",
+    "base.neural.bert.encoder.layer.11.attention.output.LayerNorm.weight",
+    "base.neural.bert.encoder.layer.11.attention.output.dense.bias",
+    "base.neural.bert.encoder.layer.11.attention.output.dense.weight",
+    "base.neural.bert.encoder.layer.11.attention.self.key.bias",
+    "base.neural.bert.encoder.layer.11.attention.self.key.weight",
+    "base.neural.bert.encoder.layer.11.attention.self.query.bias",
+    "base.neural.bert.encoder.layer.11.attention.self.query.weight",
+    "base.neural.bert.encoder.layer.11.attention.self.value.bias",
+    "base.neural.bert.encoder.layer.11.attention.self.value.weight",
+    "base.neural.bert.encoder.layer.11.intermediate.dense.bias",
+    "base.neural.bert.encoder.layer.11.intermediate.dense.weight",
+    "base.neural.bert.encoder.layer.11.output.LayerNorm.bias",
+    "base.neural.bert.encoder.layer.11.output.LayerNorm.weight",
+    "base.neural.bert.encoder.layer.11.output.dense.bias",
+    "base.neural.bert.encoder.layer.11.output.dense.weight",
+    "base.neural.bert.pooler.dense.bias",
+    "base.neural.bert.pooler.dense.weight",
+    "base.neural.classifier.bias",
+    "base.neural.classifier.weight"
+  ],
+  "exact_index": {
+    "entries": 1241173,
+    "sha256": "22e3c9496cbd12d4075de1c3e258ad448c268ec5864174c621bce0c8c6a7364b",
+    "same_tensor_as_team_v5": true
+  },
+  "frozen_inputs": {
+    "CIS_5190_Final Project.pdf": "d2dfe9829bb935a4ac93d29d451f970f34f7d5107279b1ea97e9dfe24f04a26c",
+    "Final Proj B/eval_project_b.py": "041655c38d246a4ff35d823b1f9df6ea8db97d9ff720fcb44136ca22b1f77921",
+    "output/dataset_v5/manifest.json": "855e55f4ba7fd0a283c31505ad6f154dae64904663a940f93ed72afcfeb9c939",
+    "results/v6_indexed_local.json": "9d599f97ea2e43382860878c61d30bf79a9945aefc82288543b0bffd8b1facb6",
+    "output/report/V6_TEAM_PLAN.md": "a33fca673f9ec1797795d70c1b4bda1c12ef02cde1572b34263024a88e171e78"
+  }
+}

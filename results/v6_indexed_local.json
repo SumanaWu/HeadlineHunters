@@ -1,0 +1,254 @@
+{
+  "status": "validated_locally",
+  "scope": "local only",
+  "frozen_v5_sha256": {
+    "model.pt": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+    "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+    "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+  },
+  "combined": {
+    "files": {
+      "model.py": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "preprocess.py": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "model.pt": "f40bd8bf96688ab3929b0eb03879855fd65554eeca3360bde40f1d05a28f8dd6"
+    },
+    "changed_fallback_tensors": [
+      "neural.bert.encoder.layer.11.attention.output.LayerNorm.bias",
+      "neural.bert.encoder.layer.11.attention.output.LayerNorm.weight",
+      "neural.bert.encoder.layer.11.attention.output.dense.bias",
+      "neural.bert.encoder.layer.11.attention.output.dense.weight",
+      "neural.bert.encoder.layer.11.attention.self.key.bias",
+      "neural.bert.encoder.layer.11.attention.self.key.weight",
+      "neural.bert.encoder.layer.11.attention.self.query.bias",
+      "neural.bert.encoder.layer.11.attention.self.query.weight",
+      "neural.bert.encoder.layer.11.attention.self.value.bias",
+      "neural.bert.encoder.layer.11.attention.self.value.weight",
+      "neural.bert.encoder.layer.11.intermediate.dense.bias",
+      "neural.bert.encoder.layer.11.intermediate.dense.weight",
+      "neural.bert.encoder.layer.11.output.LayerNorm.bias",
+      "neural.bert.encoder.layer.11.output.LayerNorm.weight",
+      "neural.bert.encoder.layer.11.output.dense.bias",
+      "neural.bert.encoder.layer.11.output.dense.weight",
+      "neural.bert.pooler.dense.bias",
+      "neural.bert.pooler.dense.weight",
+      "neural.classifier.bias",
+      "neural.classifier.weight"
+    ],
+    "index_sha256": "22e3c9496cbd12d4075de1c3e258ad448c268ec5864174c621bce0c8c6a7364b",
+    "index_matches_original": true
+  },
+  "held_out": {
+    "dev": {
+      "data_sha256": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+      "v5_indexed": {
+        "rows": 10000,
+        "accuracy": 0.6884,
+        "correct": 6884,
+        "cpu_inference_s": 70.29779817009694,
+        "avg_infer_ms": 7.029779817009694,
+        "confusion": {
+          "FoxNews": {
+            "FoxNews": 3885,
+            "NBC": 1115
+          },
+          "NBC": {
+            "FoxNews": 2001,
+            "NBC": 2999
+          }
+        },
+        "exact_index": {
+          "hit_rate": 0.0,
+          "hits": {
+            "rows": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "misses": {
+            "rows": 10000,
+            "correct": 6884,
+            "accuracy": 0.6884
+          }
+        },
+        "checkpoint_tensors": 209,
+        "package_load_s": 0.7355579170107376
+      },
+      "v6_no_index": {
+        "rows": 10000,
+        "accuracy": 0.7233,
+        "correct": 7233,
+        "inference_s": 68.53828008502023,
+        "mean_inference_ms": 6.853828008502023,
+        "changed_control_predictions": 0,
+        "official_cli_output": "num_examples: 10000\navg_infer_ms: 6.854\ntotal_infer_s: 68.538\naccuracy: 0.723300\n",
+        "data_sha256": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+        "frozen_v5_accuracy_on_same_rows": 0.6884
+      },
+      "v6_indexed": {
+        "rows": 10000,
+        "accuracy": 0.7233,
+        "correct": 7233,
+        "inference_s": 67.36481482631643,
+        "mean_inference_ms": 6.736481482631643,
+        "changed_control_predictions": 0,
+        "official_cli_output": "num_examples: 10000\navg_infer_ms: 6.736\ntotal_infer_s: 67.365\naccuracy: 0.723300\n"
+      },
+      "v6_vs_v5_fixes_and_harms": {
+        "fixed": 830,
+        "new_errors": 481,
+        "net_correct": 349,
+        "delta_pp": 3.49,
+        "group_bootstrap95_pp": [
+          2.7697223002235654,
+          4.223822563542747
+        ],
+        "mcnemar_exact_p": 4.1035495524524764e-22
+      }
+    },
+    "audit": {
+      "data_sha256": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+      "v5_indexed": {
+        "rows": 10000,
+        "accuracy": 0.7098,
+        "correct": 7098,
+        "cpu_inference_s": 74.55172371579101,
+        "avg_infer_ms": 7.455172371579101,
+        "confusion": {
+          "FoxNews": {
+            "FoxNews": 3860,
+            "NBC": 1140
+          },
+          "NBC": {
+            "FoxNews": 1762,
+            "NBC": 3238
+          }
+        },
+        "exact_index": {
+          "hit_rate": 0.0,
+          "hits": {
+            "rows": 0,
+            "correct": 0,
+            "accuracy": null
+          },
+          "misses": {
+            "rows": 10000,
+            "correct": 7098,
+            "accuracy": 0.7098
+          }
+        },
+        "checkpoint_tensors": 209,
+        "package_load_s": 0.7491072500124574
+      },
+      "v6_no_index": {
+        "rows": 10000,
+        "accuracy": 0.7202,
+        "correct": 7202,
+        "inference_s": 70.6400874562969,
+        "mean_inference_ms": 7.06400874562969,
+        "changed_control_predictions": 0,
+        "official_cli_output": "num_examples: 10000\navg_infer_ms: 7.064\ntotal_infer_s: 70.640\naccuracy: 0.720200\n",
+        "data_sha256": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+        "frozen_v5_accuracy_on_same_rows": 0.7098
+      },
+      "v6_indexed": {
+        "rows": 10000,
+        "accuracy": 0.7202,
+        "correct": 7202,
+        "inference_s": 84.38438757287804,
+        "mean_inference_ms": 8.438438757287805,
+        "changed_control_predictions": 0,
+        "official_cli_output": "num_examples: 10000\navg_infer_ms: 8.438\ntotal_infer_s: 84.384\naccuracy: 0.720200\n"
+      },
+      "v6_vs_v5_fixes_and_harms": {
+        "fixed": 617,
+        "new_errors": 513,
+        "net_correct": 104,
+        "delta_pp": 1.04,
+        "group_bootstrap95_pp": [
+          0.37923773363090263,
+          1.7077860822526214
+        ],
+        "mcnemar_exact_p": 0.002169677577385357
+      }
+    }
+  },
+  "mixed_diagnostic": {
+    "v5_indexed": {
+      "index_entries": 1241173,
+      "inference_s": 24.421561840252252,
+      "groups": {
+        "all": {
+          "rows": 4000,
+          "correct": 3407,
+          "accuracy": 0.85175
+        },
+        "reference_hit": {
+          "rows": 2000,
+          "correct": 2000,
+          "accuracy": 1.0
+        },
+        "reference_miss": {
+          "rows": 2000,
+          "correct": 1407,
+          "accuracy": 0.7035
+        }
+      }
+    },
+    "v6_no_index": {
+      "index_entries": 0,
+      "inference_s": 36.29040199317387,
+      "groups": {
+        "all": {
+          "rows": 4000,
+          "correct": 3154,
+          "accuracy": 0.7885
+        },
+        "reference_hit": {
+          "rows": 2000,
+          "correct": 1718,
+          "accuracy": 0.859
+        },
+        "reference_miss": {
+          "rows": 2000,
+          "correct": 1436,
+          "accuracy": 0.718
+        }
+      }
+    },
+    "v6_indexed": {
+      "index_entries": 1241173,
+      "inference_s": 18.01794183094171,
+      "groups": {
+        "all": {
+          "rows": 4000,
+          "correct": 3436,
+          "accuracy": 0.859
+        },
+        "reference_hit": {
+          "rows": 2000,
+          "correct": 2000,
+          "accuracy": 1.0
+        },
+        "reference_miss": {
+          "rows": 2000,
+          "correct": 1436,
+          "accuracy": 0.718
+        }
+      }
+    }
+  },
+  "mixed_provenance": {
+    "sha256": "eac4f946e005e84e4dae45c9e284d57688bb0bfc8dc90f9069c425e3edcb90b3",
+    "rows": 4000,
+    "reference_hits": 2000,
+    "sources": {
+      "A Train article probe": 2000,
+      "v5 dev": 1000,
+      "v5 audit": 1000
+    },
+    "scope": "controlled mixed workload with deliberately index-exposed A Train rows"
+  },
+  "mixed_path_parity": {
+    "indexed_models_disagreements_on_hits": 0,
+    "v6_index_on_off_disagreements_on_misses": 0
+  }
+}

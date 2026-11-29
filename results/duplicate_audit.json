@@ -1,8 +1,0 @@
-{
-  "raw_rows": 4800,
-  "unique_headlines": 4670,
-  "naive_random_row_train_rows": 3360,
-  "naive_random_row_dev_rows": 720,
-  "naive_random_row_dev_exact_overlap_rows": 27,
-  "stable_group_dev_exact_overlap_rows": 0
-}

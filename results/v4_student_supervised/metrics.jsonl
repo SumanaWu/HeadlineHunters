@@ -1,3 +1,0 @@
-{"epoch": 1, "dev_accuracy": 0.8786666666666667, "dev_rows": 3000, "train_rows": 714852, "device": "cuda", "step": 22340, "full_refit": false}
-{"epoch": 2, "dev_accuracy": 0.883, "dev_rows": 3000, "train_rows": 714852, "device": "cuda", "step": 44680, "full_refit": false}
-{"epoch": 3, "dev_accuracy": 0.8853333333333333, "dev_rows": 3000, "train_rows": 714852, "device": "cuda", "step": 67020, "full_refit": false}

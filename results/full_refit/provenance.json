@@ -1,7 +1,0 @@
-{
-  "rows": 221667,
-  "scope": "all collected public rows after independent evaluation; no remaining internal holdout for this refitted version",
-  "neural_component": "unchanged epoch-2 model",
-  "fusion_calibration": "unchanged OOF/held-out-train calibration",
-  "linear_configuration": "locked word SVM C=0.25, original-data weight 10"
-}

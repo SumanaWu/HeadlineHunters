@@ -1,0 +1,42 @@
+{
+  "group_id": 151595,
+  "alias": "HeadlineHunters",
+  "evaluation_rows": 8000,
+  "scope": "Reported course leaderboard aggregates. Row-level labels and exact-index coverage are unavailable.",
+  "best_by_official_accuracy": "v6_indexed",
+  "submission_attribution": "V6 screenshot rows are identified from the users corresponding submission reports. The screenshot does not contain artifact checksums.",
+  "screenshot": {
+    "path": "results/evidence/leaderboard-v6.png",
+    "sha256": "fdc90832dcb99b7691467e540a8eee00691d83359f5718659782cc72163686d2"
+  },
+  "results": {
+    "v5_compact": {
+      "accuracy": 0.984875,
+      "correct": 7879,
+      "total_inference_seconds": 9.040589072974399,
+      "source": "Team V5 official record",
+      "course_timestamp": "20261127T035814Z"
+    },
+    "v6_indexed": {
+      "accuracy": 0.98525,
+      "correct": 7882,
+      "total_inference_seconds": 9.145029751118273,
+      "source": "results/evidence/leaderboard-v6.png",
+      "average_inference_ms": 1.1431287188897985
+    },
+    "v6_context": {
+      "accuracy": 0.985,
+      "correct": 7880,
+      "total_inference_seconds": 9.14363019214943,
+      "source": "results/evidence/leaderboard-v6.png",
+      "average_inference_ms": 1.1429537740186788
+    },
+    "v6_calibrated_cnn": {
+      "accuracy": 0.98475,
+      "correct": 7878,
+      "total_inference_seconds": 9.625640519196168,
+      "source": "results/evidence/leaderboard-v6.png",
+      "average_inference_ms": 1.203205064899521
+    }
+  }
+}
