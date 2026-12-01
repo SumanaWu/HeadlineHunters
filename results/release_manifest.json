@@ -54,8 +54,7 @@
   "frozen_inputs": {
     "CIS_5190_Final Project.pdf": "d2dfe9829bb935a4ac93d29d451f970f34f7d5107279b1ea97e9dfe24f04a26c",
     "Final Proj B/eval_project_b.py": "041655c38d246a4ff35d823b1f9df6ea8db97d9ff720fcb44136ca22b1f77921",
-    "output/dataset_v5/manifest.json": "855e55f4ba7fd0a283c31505ad6f154dae64904663a940f93ed72afcfeb9c939",
-    "results/v6_indexed_local.json": "9d599f97ea2e43382860878c61d30bf79a9945aefc82288543b0bffd8b1facb6",
-    "output/report/V6_TEAM_PLAN.md": "a33fca673f9ec1797795d70c1b4bda1c12ef02cde1572b34263024a88e171e78"
+    "data/v6_reproduction/frozen_corpus_manifest.json": "855e55f4ba7fd0a283c31505ad6f154dae64904663a940f93ed72afcfeb9c939",
+    "results/v6_indexed_local.json": "9d599f97ea2e43382860878c61d30bf79a9945aefc82288543b0bffd8b1facb6"
   }
 }

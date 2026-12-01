@@ -59,9 +59,9 @@ def verify_package(root, manifest):
 
 
 def evaluate(root, folder, evaluator, dataset_dir):
-    dataset_manifest = root / 'output/dataset_v5/manifest.json'
+    dataset_manifest = root / 'data/v6_reproduction/frozen_corpus_manifest.json'
     release = read_json(root / 'results/release_manifest.json')
-    if digest(dataset_manifest) != release['frozen_inputs']['output/dataset_v5/manifest.json']:
+    if digest(dataset_manifest) != release['frozen_inputs']['data/v6_reproduction/frozen_corpus_manifest.json']:
         raise ValueError('Public dataset manifest checksum differs')
     recorded = root / 'results/v6_indexed_local.json'
     if digest(recorded) != release['frozen_inputs']['results/v6_indexed_local.json']:

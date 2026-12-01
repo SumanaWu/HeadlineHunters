@@ -43,7 +43,7 @@ class Pool:
 def stage(args, prep, read_json, release):
     start = time.monotonic()
     path = args.repo / 'experiments/v6/data/a'
-    manifest = read_json(args.repo / 'output/dataset_v5/manifest.json')
+    manifest = read_json(args.repo / 'data/v6_reproduction/frozen_corpus_manifest.json')
     source = {f'{r}.csv': path / f'{r}.csv' for r in ROLES}
     checked = prep.checked(source, manifest['files'])
     groups, masks = prep.Groups(), bytearray()

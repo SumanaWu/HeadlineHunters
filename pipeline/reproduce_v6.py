@@ -13,11 +13,11 @@ from verify_release import digest, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'pipeline/v6'
-DATA = ROOT / 'data/v5'
+DATA = ROOT / 'data/frozen_corpus'
 V5 = ROOT / 'data/v5_release_reference'
 ASSETS = ROOT / 'data/v6_reproduction'
 SELECTED = ASSETS / 'selected_run'
-DATA_MANIFEST = ROOT / 'output/dataset_v5/manifest.json'
+DATA_MANIFEST = ROOT / 'data/v6_reproduction/frozen_corpus_manifest.json'
 FILES = ('model.py', 'preprocess.py', 'model.pt')
 SPLITS = ('train', 'calibration', 'dev', 'audit')
 
@@ -74,13 +74,12 @@ def original_layout():
         work = Path(directory)
         links = {
             'submission/v5_release': V5,
-            'output/dataset_v5/manifest.json': DATA_MANIFEST,
+            'data/v6_reproduction/frozen_corpus_manifest.json': DATA_MANIFEST,
             'Final Proj B/eval_project_b.py': ROOT / 'Final Proj B/eval_project_b.py',
             'pipeline/common.py': ROOT / 'pipeline/common.py',
             'experiments/v6/data/a': DATA,
             'experiments/v6/split': ASSETS / 'earlier_split',
             'experiments/v6/prepare.py': SCRIPTS / 'prepare.py',
-            'experiments/v6/fit_sparse.py': SCRIPTS / 'fit_sparse.py',
             'experiments/v6_next/inputs/replay': ASSETS / 'baseline_replay',
         }
         for rel, source in links.items():
@@ -122,7 +121,7 @@ def export(args, release):
     source = args.training_run or SELECTED
     with TemporaryDirectory(prefix='headlinehunters-v6-pack-') as directory:
         interim = Path(directory) / 'without_index'
-        tail_sha, keys = package_trial.pack(ROOT, interim, source, V5, release['team_v5_sha256'])
+        tail_sha, keys = package_trial.pack(interim, source, V5, release['team_v5_sha256'])
         result = compare_indexed.build(V5, interim, args.output, {'overwritten_tensor_keys': keys}, package_trial)
     if result['index_sha256'] != release['exact_index']['sha256']:
         raise ValueError('The frozen V5 title index changed')

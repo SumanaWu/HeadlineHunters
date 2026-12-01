@@ -143,17 +143,14 @@ def write_report(source, output, x):
                'format-dependent trade-off on the sampled data. Neither arm qualified as a general fallback replacement.\n')
     report += dedent('''
 
-    Advancement to an official submission requires an independent article audit, full deployment validation and explicit submission authorization. The experiment outputs research tails only. The two states passed strict CPU reload and digest verification. The published v5 files retained their official SHA-256 values.
+    The two states passed strict CPU reload and digest verification. The archived official comparison is recorded separately in the project results.
 
     ## Reproduction
 
-    Run from the v5 repository root in `news312`. Use a different experiment directory to preserve this run. The staged command accepts an absolute epoch deadline.
+    From the current repository root with the frozen inputs in place:
 
     ```sh
-    new_run="$PWD/experiments/v6_a_mix_reproduction"
-    experiment="$PWD/experiments/v6_a_mix"
-    python -B "$experiment/train_mix.py" --repo "$PWD" --output "$new_run" --deadline "$(($(date +%s) + 1800))"
-    python -B "$experiment/report_mix.py" --input "$new_run" --output "$new_run"
+    python -B pipeline/reproduce_v6.py report --output experiments/v6_paired_report
     ```
 
     AI assistance was used for the selection protocol, controlled training, paired analysis and artifact verification.

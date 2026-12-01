@@ -12,7 +12,7 @@ The experiment starts with the team’s v5 compact release and frozen public A T
 
 The first 11 BERT blocks are frozen. Both arms use the same encoded prefix, seed 42, 512 updates, batch size 32, AdamW at `2e-5`, weight decay 0.01 and gradient clipping at 1.0. The final transformer block, pooler and two-class head account for all 20 changed checkpoint tensors. The exported inference code and preprocessing match v5 byte for byte. The compact 1,241,173-key A index, TF-IDF SVM and linear fusion parameters stay the same.
 
-The experiment logic and original configuration are archived in `experiments/v6_a_mix/` in the sibling v5 checkout. Its `train_mix.py` and `prepare_mix.py` reproduce the controlled training from that checkout with its pinned snapshots. `package_trial.py` and `compare_indexed.py` describe how the trained tail was exported and combined with the frozen index. This review folder contains the final model, the evaluator and the package verification workflow.
+The v6 pipeline guide identifies the sampling, training and packaging code. The repository contains the final model, the course evaluator, and the release verification workflow. [Pipeline guide](../../pipeline/README.md)
 
 ## Paired public readout
 
@@ -39,8 +39,8 @@ The team v5 work supplies the compact reference index, model runtime, public dat
 
 The [validation receipt](../../results/v6_eval_reproduction.json) records the strict load, edge cases, full local CPU runs, and package hashes for this release copy.
 
-## Individual Contribution — Yongyan Zhou
+## Individual contributions
 
-Yongyan Zhou focused on improving classification for headlines that fell outside the exact-match index. He analyzed errors on short and media-format headlines and evaluated character features, pooled BERT representations, and a gated media specialist. For v6, he designed a controlled comparison of article and video training mixtures. Both groups used 16,384 publisher-balanced headlines and the same training budget. One group replaced 4,096 NBC video headlines with length-matched NBC article headlines. The released model used the mixture with more video headlines and fine-tuned BERT’s final block, pooler, and classification head while retaining the team’s v5 title index, word-level TF-IDF SVM, and fusion parameters.
-
-He compared corrected predictions and new errors on the same historical Dev and Audit samples. The selected v6 model improved accuracy from **68.84% to 72.33%** on Dev and from **70.98% to 72.02%** on Audit. On the course leaderboard, it improved from **98.4875% to 98.5250%**, a net gain of **three correct predictions out of 8,000**, with **9.145 seconds** of CPU inference. He also evaluated character CNN and BERT context corrections, documented the differences between local and official results, and verified the three-file release using checkpoint checksums and the course Evaluator.
+- **Geyang Wu** led data collection and cleaning, lexical and neural model comparisons, teacher–student distillation, BERT/SVM fusion, compact indexing, and CPU acceptance. His iterations raised official accuracy from the 75.50% course baseline to 98.4875% in v5. He contributed to the video presentation.
+- **Yongyan Zhou** analyzed short and media-format headline errors, compared matched article/video training mixtures, and fine-tuned the last BERT block and classifier. The selected v6 update reached 98.5250% officially, three additional correct predictions over v5. He contributed to the video presentation.
+- **Jiayi Pan** created the Google Slides presentation and contributed to the video presentation.

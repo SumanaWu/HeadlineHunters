@@ -5,6 +5,7 @@ __pycache__/
 .env
 .env.*
 .cache/
+.local-archive/
 data/*
 !data/README.md
 !data/v6_reproduction/
