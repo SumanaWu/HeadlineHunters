@@ -1,0 +1,7 @@
+{
+  "device": "mps",
+  "rows": 20480,
+  "seconds": 33.157593375013676,
+  "cache_storage": "active tokens only, float16, in-memory",
+  "cls_max_abs_margin_error": 1.9073486328125e-06
+}

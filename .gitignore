@@ -7,6 +7,7 @@ __pycache__/
 .cache/
 data/*
 !data/README.md
+!data/v6_reproduction/
 experiments/
 *.pt
 *.pth
@@ -16,3 +17,5 @@ experiments/
 *.log
 *.tmp
 !submission/v6_release/model.pt
+!data/v6_reproduction/selected_run/control_tail.pt
+!data/v6_reproduction/selected_run/treatment_tail.pt

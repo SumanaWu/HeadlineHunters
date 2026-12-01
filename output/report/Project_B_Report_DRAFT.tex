@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\hypersetup{pdftitle={HeadlineHunters: News Source Classification},
+  pdfauthor={Geyang Wu, Yongyan Zhou, Jiayi Pan}}
+
+\begin{document}
+\begin{center}
+    {\Large\bfseries CIS 4190/5190: Applied Machine Learning}\\[4pt]
+    {\large Fall 2026 Final Project}\\[8pt]
+    {\Large\bfseries HeadlineHunters News Source Classification}\\[5pt]
+    {\normalsize Project B (Track 2) \enspace|\enspace Group 151595}
+\end{center}
+\noindent Geyang Wu \hfill \texttt{geyangwu@engineering.upenn.edu}\\
+Yongyan Zhou \hfill \texttt{yongyanz@engineering.upenn.edu}\\
+Jiayi Pan \hfill \texttt{jiayipan@engineering.upenn.edu}
+
+\section{Task, data collection, and evaluation design}
+Our task is to distinguish Fox News from NBC News using only the cleaned
+headline in a URL. The released v6 system reached \textbf{98.5250\% accuracy}
+at \textbf{9.145 seconds} of CPU inference on the course's fixed 8,000-headline
+evaluation. The course baseline, a small neural network, scored 75.50\%.
+V6 retains the compact v5 title index and improves the classifier used on misses.
+
+\paragraph{Collection and cleaning.}
+Starting with 4,800 course links, we collected article and media links from
+Fox News and NBC News public sitemaps. We followed sitemap indexes, cached XML,
+and waited at least 1.1 seconds between requests to the same publisher.
+Records retain the source sitemap, collection time, and available last-modified
+time. The last-modified field tracks sitemap updates, while publication dates
+require separate evidence. Publisher domains provide training labels. To match
+the evaluator, we percent-decode the final URL path segment, strip supported
+suffixes, split on hyphens and underscores, discard entire tokens containing
+digits, and lowercase the remainder. Inference consumes the resulting headline.
+
+\smallskip
+\noindent\begin{tabular}{@{}lrrp{2.16in}@{}}
+\toprule
+Snapshot & Training pool & Indexed titles & Evaluation design \\
+\midrule
+v4 & 831,621 & 897,822 & Three grouped sets of 10,000 \\
+v5 A & 1,174,976 & 1,241,173 & New calibration, Dev, and Audit \\
+v5 B & +197,534 Fox & 1,438,545 & A holdouts, fixed fallback \\
+v6 & 16,384 sampled & 1,241,173 & Frozen A data and index \\
+\bottomrule
+\end{tabular}
+
+A added 249,062 Fox and 129,524 NBC titles before allocation. B added 197,534
+eligible Fox titles, and the NBC follow-up yielded zero eligible new titles.
+We merged identical normalized titles and quarantined conflicting labels.
+Identical word multisets or shared consecutive five-word spans form connected
+groups. Each 10,000-row holdout contains 5,000 titles per publisher.
+The held-out groups are excluded from base training and the corresponding
+title indexes. Calibration fits fusion, Dev supports selection, and Audit
+measures historical comparison. The official hidden set remained
+outside these development steps. \href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/d909f72f7e88fc10b9518d24953684f85a4b5838}{Hugging Face Dataset, frozen v5 A revision}.
+
+\clearpage
+\section{Model development and exploratory comparisons}
+The course baseline established the input contract. We compared lexical models
+for efficiency, pretrained encoders for contextual signals, and fusion for
+complementary errors. The table distinguishes scores by evaluation cohort.
+Each local comparison uses the corresponding experiment's fixed inputs.
+
+\smallskip
+\noindent\begin{tabular}{@{}p{1.37in}p{\dimexpr\linewidth-1.37in-2\tabcolsep\relax}@{}}
+\toprule
+{\raggedright Model direction\par} & Motivation and evidence \\
+\midrule
+{\raggedright Course neural baseline\par} & Establish the task benchmark. Official accuracy was 75.50\%. \\
+{\raggedright Lexical classifiers\par} & Word and character TF--IDF, Logistic Regression, Linear SVM, and NB--SVM tested sparse style cues. The starter-weighted SVM reached 84.0625\% officially. V5 word and character SVMs reached 73.54\% and 72.17\% on v5 Dev. \\
+{\raggedright DistilBERT and early fusion\par} & A compact encoder and word-SVM fusion captured different signals and reached 89.50\% officially after refitting. \\
+{\raggedright V4 teachers and students\par} & DeBERTa and RoBERTa teachers and DistilBERT and BERT students explored the accuracy--cost trade-off. V4 retained a distilled BERT student and word-SVM margins combined by Logistic Regression. With its exact index, the system reached 97.3500\% officially. \\
+{\raggedright V5 teacher and fusion\par} & The expanded DeBERTa teacher reached 82.27\% on v5 Dev. With matched 200,000-title student training, distillation raised one seed from 80.12\% to 80.90\%. Calibrated BERT/SVM fusion reached 81.28\%. \\
+{\raggedright Character, pooled, and media variants\par} & Character SVM scaling added 0.036 points on grouped fusion validation. Pooled BERT and DistilBERT gains on reused Dev reversed on two audits. A gated media specialist improved a locked 3,200-title media-heavy cohort from 68.81\% to 70.72\%. \\
+{\raggedright ELECTRA and selective routes\par} & ELECTRA-small with a lexical model offered a faster fallback, scoring 84.22\% versus the original fallback's 86.25\% on Historical Test. Selective fusion and hard-example adaptation showed cross-domain trade-offs. \\
+{\raggedright Adaptive fusion and quantization\par} & Polynomial and histogram-boosted fusion produced small exploratory gains. Dynamic INT8 reduced v4 Dev accuracy from 89.34\% to 88.91\%, so the release stayed in FP32. \\
+{\raggedright V6 residual branches\par} & Word/character residual training improved Calibration while reducing Fox recall. The calibrated CNN and BERT context head were evaluated as alternatives to the released v6 tail. Their official outcomes are on p.~4. \\
+\bottomrule
+\end{tabular}
+
+\paragraph{What the errors showed.}
+In v4 Dev, 1,020 of 1,066 errors occurred on titles of at most ten words,
+and both fallback classifiers missed 599 of those short titles. A gated
+media specialist corrected 107 errors and introduced 46 on its 3,200-title
+cohort. That cohort paired Fox articles with predominantly NBC videos.
+These results motivated controlled article/video training mixtures and
+paired measurements for the final model.
+
+\clearpage
+\section{Final v6 model: a controlled BERT adaptation}
+\paragraph{Two-stage inference.}
+The released system receives one cleaned headline per CSV row and preserves input
+order. It first looks up the string in the frozen 1,241,173-key compact public
+index. It sends misses to the distilled BERT-base classifier and word TF--IDF
+Linear SVM. The v5 Logistic Regression fusion combines their margins.
+The index, headline preprocessing, SVM, and fusion are byte-identical to
+the v5 release. All 20 changed weight tensors belong to BERT's last block,
+pooler, and classifier. The first 11 BERT blocks are frozen.
+
+\paragraph{Matched training mixtures.}
+Both arms started with the same v5 weights and used 16,384 public titles,
+one per connected group, with 8,192 from each publisher. The released mixture
+used 8,192 Fox ordinary articles, 2,048 NBC ordinary articles, and 6,144 NBC
+videos. The comparison replaced 4,096 NBC videos with length-matched NBC
+articles. The same title-length quotas, seed 42, batch size 32, and 512 updates
+isolated the format change. Training used AdamW at \(2\times10^{-5}\), weight
+decay 0.01, and gradient clipping at 1.0. Both arms reused the frozen prefix
+cache and excluded the historical holdout and prior split groups from adaptation.
+
+\smallskip
+\noindent\begin{tabular}{@{}p{2.26in}rrr@{}}
+\toprule
+Historical local evaluation & v5 compact & v6 article-heavy & v6 released \\
+\midrule
+v5 Dev, 10,000 lookup misses & 68.84\% & 69.01\% & \textbf{72.33\%} \\
+v5 Audit, 10,000 lookup misses & 70.98\% & 70.38\% & \textbf{72.02\%} \\
+A Train article probe (lookup off) & 89.30\% & 89.60\% & 85.90\% \\
+\bottomrule
+\end{tabular}
+
+\paragraph{Paired comparison with v5.}
+The released tail fixed 830 Dev predictions and introduced 481 errors.
+On Audit it fixed 617 and introduced 513. Paired group-bootstrap 95\% intervals
+were \(+2.77\) to \(+4.22\) points on Dev and \(+0.38\) to \(+1.71\) on Audit.
+Both historical splits had zero exact hits. The A Train article probe is
+group-disjoint from the adaptation sample and intentionally index-exposed.
+Its article-heavy gain exposes a format trade-off for the released mixture.
+
+\paragraph{Lookup ablation.}
+A separate 4,000-row workload mixed 2,000 known index hits with 2,000 misses.
+V5 and v6 gave identical predictions on all known hits. With the v6 index
+enabled and disabled, the v6 classifier made identical predictions on every
+known miss. On that controlled mix, accuracy was 85.90\% with lookup and
+78.85\% with lookup bypassed. The mix is a deployment diagnostic with
+known index exposure. The official hit rate is unknown.
+
+\clearpage
+\section{Official accuracy and CPU deployment}
+\begin{center}
+\includegraphics[width=\linewidth]{v6_official_progression.pdf}
+\end{center}
+\noindent\textbf{Figure 1.} Panel A shows official accuracy milestones, including the
+course baseline. Panel B shows the net number of correct answers relative to
+compact v5 on the same 8,000-title course evaluation.
+
+\smallskip
+\noindent\begin{tabular}{@{}p{3.53in}rr@{}}
+\toprule
+Course submission & Accuracy & CPU inference \\
+\midrule
+v4 retained & 97.3500\% & 13.98 s \\
+v5 A with new fusion & 98.3250\% & 9.90 s \\
+v5 A and B coverage, v4 fallback & 98.4875\% & 9.83 / 10.23 s \\
+v5 compact index & 98.4875\% & 9.041 s \\
+\textbf{v6 indexed BERT adaptation} & \textbf{98.5250\%} & \textbf{9.145 s} \\
+v6 calibrated character CNN & 98.4750\% & 9.626 s \\
+v6 BERT context correction & 98.5000\% & 9.144 s \\
+\bottomrule
+\end{tabular}
+
+\paragraph{Why the final system was selected.}
+Extending v4 to the A index with the fallback fixed added 91 correct answers.
+With the A index fixed, the new v5 fusion gained 11.17 points on the
+historical Audit and lost 13 correct answers officially. B added index coverage
+with tied accuracy, and the compact representation shortened CPU time.
+V6 then fixed the A index and gained three correct answers over compact v5.
+Its context branch scored 74.18\% and 74.66\% on the historical Dev and Audit,
+and reached 98.5000\% officially. We selected the indexed adaptation by the
+highest official accuracy among the evaluated candidates.
+
+\paragraph{CPU acceptance.}
+The package runs offline on CPU PyTorch 2.9.1.
+The files \texttt{model.py} and \texttt{preprocess.py} use a tensor-only
+\texttt{model.pt}. Strict loading verified all 209 tensors. Tests covered
+empty, Unicode, duplicate, and long titles, plus batch order.
+The official local Evaluator reproduced v6 Dev in 66.764 s and Audit in
+67.871 s on macOS ARM64, each for 10,000 lookup misses. The earlier compact
+v5 16,000-row all-miss cold tests took at most 114.25 s on Windows and
+121.75 s on Ubuntu. The released v6 official run was within the 420-second limit.
+
+\clearpage
+\section{Conclusions and individual contributions}
+The v4--v5 comparison isolated the benefit of a larger public index.
+V6 fixed that index and tested the fallback. The official gain and the
+local format trade-offs support evaluating these two paths separately.
+
+\paragraph{Limitations.}
+Historical v5 holdouts largely pair Fox articles with NBC video. A fresh,
+group-isolated article audit would test transfer more directly. Official
+per-title changes and hit coverage are unknown. Formal lookup use remains
+subject to course guidance.
+
+\paragraph{Artifacts.}
+The \href{https://github.com/SumanaWu/HeadlineHunters}{team repository}
+contains the CPU release and validation records. The research archive retains
+collection and training scripts. The frozen dataset is linked on p.~1.
+
+\subsection*{Individual contributions}
+\paragraph{Geyang Wu.}
+Led public data collection and cleaning, baseline and sparse comparisons,
+neural experiments, teacher--student training, fusion, public-title retrieval
+and CPU validation. His iterations raised official accuracy from 75.50\%
+to 98.4875\%. He led integration and reporting.
+
+\paragraph{Yongyan Zhou.}
+He focused on improving classification for headlines that fell outside the
+exact-match index. He analyzed errors on short and media-format headlines and
+evaluated character features, pooled BERT representations, and a gated media
+specialist. For v6, he designed a controlled comparison of article and video
+training mixtures. Both groups used 16,384 publisher-balanced headlines and
+the same training budget. One group replaced 4,096 NBC video headlines with
+length-matched NBC article headlines. The released model used the mixture with
+more video headlines and fine-tuned BERT's final block, pooler, and
+classification head while retaining the team's v5 title index, word-level
+TF-IDF SVM, and fusion parameters.
+
+He compared corrected predictions and new errors on the same historical Dev
+and Audit samples. The selected v6 model improved accuracy from
+\textbf{68.84\% to 72.33\%} on Dev and from \textbf{70.98\% to 72.02\%} on
+Audit. On the course leaderboard, it improved from \textbf{98.4875\% to
+98.5250\%}, a net gain of \textbf{three correct predictions out of 8,000},
+with \textbf{9.145 seconds} of CPU inference. He also evaluated character CNN
+and BERT context corrections, documented the differences between local and
+official results, and verified the three-file release using checkpoint
+checksums and the course Evaluator.
+
+\paragraph{Jiayi Pan.}
+\textit{Contribution statement pending team confirmation.}
+
+\paragraph{Acknowledgment.}
+AI assistance was used for implementation, statistical readouts, and
+local release packaging.
+
+\subsection*{References}
+{\small CIS 4190/5190 Fall 2026 Final Project, Sections 1.5, 2.3.2 and 4.
+Wang and Manning (2012), \emph{Baselines and Bigrams}. Devlin et al. (2019),
+\emph{BERT}. Sanh et al. (2019), \emph{DistilBERT}. He et al. (2021),
+\emph{DeBERTaV3}.}
+\end{document}

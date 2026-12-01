@@ -3,3 +3,6 @@
 submission/v6_release/model.pt filter=lfs diff=lfs merge=lfs -text
 submission/v6_release/model.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 submission/v6_release/preprocess.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+data/v6_reproduction/** -text
+data/v6_reproduction/selected_run/control_tail.pt filter=lfs diff=lfs merge=lfs -text
+data/v6_reproduction/selected_run/treatment_tail.pt filter=lfs diff=lfs merge=lfs -text

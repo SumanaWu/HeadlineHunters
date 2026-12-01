@@ -1,0 +1,106 @@
+{
+  "source_data": {
+    "train.csv": {
+      "sha256": "e512c9e96460fcadab164bf6c88a1d5819217afc24570bdf499d2b966b118f76",
+      "file": "train.csv"
+    },
+    "dev.csv": {
+      "sha256": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+      "file": "dev.csv"
+    },
+    "calibration.csv": {
+      "sha256": "05a1b7453e47e02199edb686af23a47cb878de880985c0c6f554b4b29024375d",
+      "file": "calibration.csv"
+    },
+    "audit.csv": {
+      "sha256": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+      "file": "audit.csv"
+    }
+  },
+  "source_revision": "d909f72f7e88fc10b9518d24953684f85a4b5838",
+  "release_sha256": {
+    "model.py": {
+      "sha256": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "file": "model.py"
+    },
+    "preprocess.py": {
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "file": "preprocess.py"
+    },
+    "model.pt": {
+      "sha256": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+      "file": "model.pt"
+    }
+  },
+  "selection_sha256": "65e7fc081b23773cd6ac983d8e69c6e48e0d5db4956c1496b5ce664858844de6",
+  "a_eval_groups_sha256": "461e2b3ec208587000698ce1ffb3ee5ad159835519f6ee244874f350a455e872",
+  "prevent_overlap_with_previous_v6_splits": {
+    "dev": {
+      "sha256": "dd8fb0472babb2580a3ccad965646389ee25722d3123ea16edca7417db179280",
+      "rows": 2000,
+      "labels": {
+        "FoxNews": 1000,
+        "NBC": 1000
+      }
+    },
+    "calibration": {
+      "sha256": "7e4f736b3b4ab4a1e6a610df50ce6646dbcb3f77fa52b93b50c9c43f22d3c38e",
+      "rows": 2000,
+      "labels": {
+        "FoxNews": 1000,
+        "NBC": 1000
+      }
+    },
+    "audit": {
+      "sha256": "ffb6f756d37345e69610c86764c5b802e823b8d7ba0e6506d66c0e53a6406619",
+      "rows": 2000,
+      "labels": {
+        "FoxNews": 1000,
+        "NBC": 1000
+      }
+    },
+    "train": {
+      "sha256": "7b4724491a0dc34a147014b08212213a810c2fc7ec6b5d81025dded95347b2b9",
+      "rows": 20000,
+      "labels": {
+        "FoxNews": 10000,
+        "NBC": 10000
+      }
+    }
+  },
+  "group_rule": "connected exact word-bag or consecutive five-word signatures",
+  "group_exclusions": 55105,
+  "eligible_article_or_video_groups": 965816,
+  "coverage": {
+    "FoxNews:ordinary_article:01\u201306": 82383,
+    "FoxNews:ordinary_article:07\u201310": 309886,
+    "FoxNews:ordinary_article:11+": 217802,
+    "NBC:ordinary_article:01\u201306": 48848,
+    "NBC:ordinary_article:07\u201310": 181963,
+    "NBC:ordinary_article:11+": 5671,
+    "NBC:video:01\u201306": 21944,
+    "NBC:video:07\u201310": 68804,
+    "NBC:video:11+": 28515
+  },
+  "membership_counts": {
+    "shared": 12288,
+    "control": 4096,
+    "treatment": 4096,
+    "article_probe": 2000
+  },
+  "training_formats": {
+    "control": {
+      "FoxNews/ordinary_article": 8192,
+      "NBC/ordinary_article": 2048,
+      "NBC/video": 6144
+    },
+    "treatment": {
+      "FoxNews/ordinary_article": 8192,
+      "NBC/ordinary_article": 6144,
+      "NBC/video": 2048
+    }
+  },
+  "seed": 42,
+  "probe_scope": "A-internal, group-disjoint from adaptation; v5 release index is exposed",
+  "seconds": 15.262070541997673
+}

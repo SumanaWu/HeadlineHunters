@@ -37,7 +37,9 @@ HeadlineHunters（Group ID **151595**）根据新闻 URL 清洗后的标题，�
 | 评估数据 | [数据说明](data/README.md)和[固定快照清单](output/dataset_v5/manifest.json) |
 | 课程材料 | [项目要求](CIS_5190_Final%20Project.pdf)和[本地 Evaluator](Final%20Proj%20B/eval_project_b.py) |
 | 研究进展 | [v6 完成情况与后续计划](Plan.md)、[原版原始路线](output/report/V6_TEAM_PLAN.md)、[英文实验总结](output/report/V6_CHANGES.md) |
-| 复现与测试 | [复现说明](pipeline/README.md)和[发布包测试](tests/test_release.py) |
+| 训练与导出源码 | [Pipeline 指南](pipeline/README.md) · [v6 训练](pipeline/v6/train_mix.py) · [v6 抽样](pipeline/v6/prepare_mix.py) · [v6 导出](pipeline/v6/compare_indexed.py) |
+| 复现与测试 | [本地复现入口](pipeline/reproduce_v6.py)和[发布包测试](tests/test_release.py) |
+| 课程报告 | [五页 PDF 草稿](output/report/Project_B_Report_DRAFT.pdf)和[LaTeX 源文件](output/report/Project_B_Report_DRAFT.tex) |
 
 ## 1. 获取 v6 模型
 
@@ -60,7 +62,14 @@ python -m pip install -r requirements.lock.txt
 python -B -m unittest discover -s tests -v
 ```
 
-完整复测使用公开的 v5 A 固定版 Dev 和 Audit。请在仓库根目录下载数据并运行验证脚本。
+完整复测使用公开的 v5 A 固定版 Dev 和 Audit。已有数据放在
+`data/v5/` 时，可直接运行以下命令。
+
+```sh
+python -B pipeline/verify_release.py --dataset-dir data/v5
+```
+
+如果手边只有 GitHub 发布包，在仓库根目录用下列命令获取固定的 Dev 和 Audit。
 
 ```sh
 revision="d909f72f7e88fc10b9518d24953684f85a4b5838"
@@ -81,7 +90,22 @@ python -m pip install -r requirements.windows.lock.txt
 python -B -m unittest discover -s tests -v
 ```
 
-## 3. 课程提交
+## 3. 复现 v6 训练和导出
+
+仓库包含 v4/v5 的 pipeline 源码，以及实际生成 v6 的抽样、训练和导出脚本。
+完整复现还需要固定版 v5 A 的四个 CSV、历史 v5 的参考发布包和 v6 的两个归档末层。
+[数据目录说明](data/README.md) · [从 GitHub 克隆后的输入准备与完整 Pipeline 指南](pipeline/README.md)
+
+```sh
+python -B pipeline/reproduce_v6.py check
+python -B pipeline/reproduce_v6.py prepare --output experiments/v6_prepared
+python -B pipeline/reproduce_v6.py export --output experiments/v6_rebuilt
+```
+
+`prepare` 复算选样和分组，`export` 从已保存的 control 末层重建带索引的三文件。
+完整重训命令、可选对照报告及各脚本用途见 Pipeline 指南。
+
+## 4. 课程提交
 
 获准正式提交时，从 `submission/v6_release/` 选择同一版的三个文件。标题精确匹配用于正式推理前，须经课程方确认。发布清单保存了与已报告官方成绩对应的三文件校验值。
 

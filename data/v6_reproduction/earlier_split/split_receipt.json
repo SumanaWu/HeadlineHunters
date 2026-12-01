@@ -1,0 +1,210 @@
+{
+  "source": "v5_a",
+  "revision": "d909f72f7e88fc10b9518d24953684f85a4b5838",
+  "source_manifest_sha256": "855e55f4ba7fd0a283c31505ad6f154dae64904663a940f93ed72afcfeb9c939",
+  "v5_release": {
+    "model.pt": {
+      "sha256": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+      "file": "model.pt"
+    },
+    "model.py": {
+      "sha256": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "file": "model.py"
+    },
+    "preprocess.py": {
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "file": "preprocess.py"
+    }
+  },
+  "v4_csv": {
+    "train.csv": {
+      "sha256": "feb024668d18bf23dd08767e098b0394114adbf5fa85c1e7144e095d71185309",
+      "file": "train.csv"
+    },
+    "dev.csv": {
+      "sha256": "b3485fd23251c4421d594ab66789ebb0ad3b8a71ef804ff87f24dca55760436c",
+      "file": "dev.csv"
+    },
+    "calibration.csv": {
+      "sha256": "169087dd291bb46703a645ccab2dec92163606301c9b700c9143fc44c970ba7a",
+      "file": "calibration.csv"
+    },
+    "audit.csv": {
+      "sha256": "02b86c574a69f7e668eac7b140d28929814c0b3f3b74c2824514d7e44ecc5991",
+      "file": "audit.csv"
+    },
+    "historical_dev.csv": {
+      "sha256": "cd9f45d14fb2639d4def1f3ecf97024db30e8ef62d03c5d649635185263b2d25",
+      "file": "historical_dev.csv"
+    },
+    "historical_test.csv": {
+      "sha256": "29491863698aaadbc688b4a4bf5f6a49f055454736d378e4c8e323c0d72c00f3",
+      "file": "historical_test.csv"
+    }
+  },
+  "source_csv": {
+    "train.csv": {
+      "sha256": "e512c9e96460fcadab164bf6c88a1d5819217afc24570bdf499d2b966b118f76",
+      "file": "train.csv"
+    },
+    "dev.csv": {
+      "sha256": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+      "file": "dev.csv"
+    },
+    "calibration.csv": {
+      "sha256": "05a1b7453e47e02199edb686af23a47cb878de880985c0c6f554b4b29024375d",
+      "file": "calibration.csv"
+    },
+    "audit.csv": {
+      "sha256": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+      "file": "audit.csv"
+    }
+  },
+  "blocked_inputs": {
+    "/Users/yongyan/CIS5190/v5/Final Proj B/url_train.csv": "e2ca652689a6dc5cafeab28ce05a315953530e0b9d0164796a6d5ff34529667a",
+    "/private/tmp/headlinehunters-v6-20261128/data/a/dev.csv": "25ceaf139e573d699f3f0ff66cd078984cb679a6bb61789804fd563923ef535b",
+    "/private/tmp/headlinehunters-v6-20261128/data/a/calibration.csv": "05a1b7453e47e02199edb686af23a47cb878de880985c0c6f554b4b29024375d",
+    "/private/tmp/headlinehunters-v6-20261128/data/a/audit.csv": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+    "/Users/yongyan/CIS5190/HeadlineHunters/data/v4/dev.csv": "b3485fd23251c4421d594ab66789ebb0ad3b8a71ef804ff87f24dca55760436c",
+    "/Users/yongyan/CIS5190/HeadlineHunters/data/v4/calibration.csv": "169087dd291bb46703a645ccab2dec92163606301c9b700c9143fc44c970ba7a",
+    "/Users/yongyan/CIS5190/HeadlineHunters/data/v4/audit.csv": "02b86c574a69f7e668eac7b140d28929814c0b3f3b74c2824514d7e44ecc5991",
+    "/Users/yongyan/CIS5190/HeadlineHunters/data/v4/historical_dev.csv": "cd9f45d14fb2639d4def1f3ecf97024db30e8ef62d03c5d649635185263b2d25",
+    "/Users/yongyan/CIS5190/HeadlineHunters/data/v4/historical_test.csv": "29491863698aaadbc688b4a4bf5f6a49f055454736d378e4c8e323c0d72c00f3",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/from_scratch/data/dev.csv": "7e8e0172a2e55de12d5b5e548f03b236a4f9aabdbfde9a839e32be6eb1e6e8e5",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/from_scratch/data/cal.csv": "a54048e9872fa371fd66f298377c8e01bdf61ccb3287148cdd7d9cdeb677d4ed",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/from_scratch/data/test.csv": "0a9c140f96a596947e657c55b850575650ec4be1dbc1bf7464cbedf72ae7ca04",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/fresh_archive_audit.csv": "259f908be86c2d6b745e9abbe228a39e809f0e30a4849c669d9af44de37d837c",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/fresh_audit.csv": "2dbd9bfe03b319a819156f6f2967a4a5771bef02e944a7106ad7a14b3d76110e",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/format_pilot/dev.csv": "6686906fa69f9850e2a6c5387069b94f528f381c112fc926cf68fea98bd6fd2f",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/format_pilot/calibration.csv": "4f4cd35fc613c13cd81508b3c0d937565dd67786084c35e36d0cd35dbc47f338",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/format_pilot/test.csv": "9ca7a5f01e492c778ca2ec5ac1ac0e175ac933a079f98c1252f4595b8fdcf498",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/training_stage/media_calibration.csv": "6722c297320ef08afdc8ff74fc8444847dc42ce1ecaa23b5591e6becc4d0f447",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/training_stage/media_locked_test.csv": "9045d9edf4d3b5ac54f2d57e3bc89ebf35b87e547d19cf4bd6699599b275b6ff",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/transfer_stage/transfer_test.csv": "b19c82f4d6b2e04075fb94bb4188963f04f1274c38beab4844f3c7bfbba59c77",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/adaptive_fusion/optimization_results/post_leaderboard/archive_holdout.csv": "87ebaf2e88fb0030290fc736fbf0a7f91ac5f0e6c1a07934bfbed9ccb56acdb4",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/round5/results/round5_reserve.csv": "0056f14379f10112fe442884420446543838ed65fa57b732096f824038da3930",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/original_next/results/round6_audit.csv": "0ddecf42504517a1ed0cbb74cc6b3229490779b65f5c4f02a88471f5d85ad1d1"
+  },
+  "absent_optional_exclusions": [],
+  "publication_metadata": {
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/round8/pilot_data/FoxNews/urls.csv": "4e8829e678014964addf923471259a807dce94da90f9e9586bf28d087c48a85f",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/round8/pilot_data/NBC/urls.csv": "cedb54ae989abcb300949e899d620a61b4917158ed367e3ac8071ca675cb01f9",
+    "/Users/yongyan/CIS5190/HeadlineHunters/experiments/round8/pilot_data/FoxNews/article_metadata.json": "b1bda59b0085814f1ac89c47e00c1015bb7a7ffc20e6b611278e67b72adb6ac3"
+  },
+  "training_source_rows": 1174976,
+  "format_length_counts": {
+    "FoxNews/election/01\u201306": 1101,
+    "FoxNews/election/07\u201310": 4538,
+    "FoxNews/election/11+": 3639,
+    "FoxNews/ordinary_article/01\u201306": 86498,
+    "FoxNews/ordinary_article/07\u201310": 340503,
+    "FoxNews/ordinary_article/11+": 243741,
+    "FoxNews/shopping/01\u201306": 957,
+    "FoxNews/shopping/07\u201310": 125,
+    "FoxNews/shopping/11+": 4,
+    "FoxNews/unknown/01\u201306": 5904,
+    "FoxNews/unknown/07\u201310": 9675,
+    "FoxNews/unknown/11+": 8159,
+    "NBC/election/01\u201306": 1138,
+    "NBC/election/07\u201310": 5038,
+    "NBC/election/11+": 125,
+    "NBC/ordinary_article/01\u201306": 52557,
+    "NBC/ordinary_article/07\u201310": 204844,
+    "NBC/ordinary_article/11+": 6591,
+    "NBC/other_format/01\u201306": 312,
+    "NBC/other_format/07\u201310": 750,
+    "NBC/other_format/11+": 88,
+    "NBC/shopping/01\u201306": 2582,
+    "NBC/shopping/07\u201310": 325,
+    "NBC/slideshow_gallery/01\u201306": 2700,
+    "NBC/slideshow_gallery/07\u201310": 2416,
+    "NBC/unknown/01\u201306": 20244,
+    "NBC/unknown/07\u201310": 29141,
+    "NBC/video/01\u201306": 22861,
+    "NBC/video/07\u201310": 80860,
+    "NBC/video/11+": 37560
+  },
+  "strict_coverage_by_publication_year_and_length": {
+    "2026/01\u201306": {
+      "FoxNews": 2,
+      "NBC": 1,
+      "paired": 1
+    },
+    "2026/07\u201310": {
+      "FoxNews": 65,
+      "NBC": 2,
+      "paired": 2
+    },
+    "2026/11+": {
+      "FoxNews": 116,
+      "NBC": 0,
+      "paired": 0
+    }
+  },
+  "exploratory_coverage_by_length": {
+    "all/01\u201306": {
+      "FoxNews": 82212,
+      "NBC": 50796,
+      "paired": 50796
+    },
+    "all/07\u201310": {
+      "FoxNews": 308408,
+      "NBC": 189382,
+      "paired": 189382
+    },
+    "all/11+": {
+      "FoxNews": 208524,
+      "NBC": 5355,
+      "paired": 5355
+    }
+  },
+  "ordinary_groups_after_exclusions": 844677,
+  "verified_dated_groups": {
+    "FoxNews": 183,
+    "NBC": 3
+  },
+  "paired_verified_article_groups": 3,
+  "minimum_rows_per_role_publisher": 1000,
+  "per_role_publisher": 1000,
+  "used_strict_date_matching": false,
+  "audit_scored": false,
+  "old_model_exposure": "v5 A or v4 train source; old fallback descriptive only",
+  "seed": 42,
+  "group_rule": "connected by equal word multisets or a shared five-word span",
+  "status": "ready",
+  "files": {
+    "dev": {
+      "sha256": "dd8fb0472babb2580a3ccad965646389ee25722d3123ea16edca7417db179280",
+      "rows": 2000,
+      "labels": {
+        "FoxNews": 1000,
+        "NBC": 1000
+      }
+    },
+    "calibration": {
+      "sha256": "7e4f736b3b4ab4a1e6a610df50ce6646dbcb3f77fa52b93b50c9c43f22d3c38e",
+      "rows": 2000,
+      "labels": {
+        "FoxNews": 1000,
+        "NBC": 1000
+      }
+    },
+    "audit": {
+      "sha256": "ffb6f756d37345e69610c86764c5b802e823b8d7ba0e6506d66c0e53a6406619",
+      "rows": 2000,
+      "labels": {
+        "FoxNews": 1000,
+        "NBC": 1000
+      }
+    },
+    "train": {
+      "sha256": "7b4724491a0dc34a147014b08212213a810c2fc7ec6b5d81025dded95347b2b9",
+      "rows": 20000,
+      "labels": {
+        "FoxNews": 10000,
+        "NBC": 10000
+      }
+    }
+  },
+  "seconds": 19.822294499987038
+}

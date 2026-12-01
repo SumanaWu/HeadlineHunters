@@ -1,18 +1,21 @@
-# Evaluation data for indexed v6
+# v6 本地数据与复现输入
 
-V6 uses the frozen team **v5 A** public dataset. Its revision is
-`d909f72f7e88fc10b9518d24953684f85a4b5838`. The data release keeps its original name
-because this model release reuses the same snapshot. The canonical hashes,
-split counts and grouping rule live in the [dataset manifest](../output/dataset_v5/manifest.json).
+v6 使用冻结的 **v5 A** 数据，版本
+`d909f72f7e88fc10b9518d24953684f85a4b5838`。
+[Hugging Face Dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/d909f72f7e88fc10b9518d24953684f85a4b5838) · [文件清单与 SHA-256](../output/dataset_v5/manifest.json)
 
-For a full local CPU reproduction, put the pinned `dev.csv` and `audit.csv` in a
-single directory and run the following from the release root.
+| 本地路径 | 内容与用途 |
+| --- | --- |
+| `data/v5/train.csv` | 1,174,976 条冻结训练池标题，供 v6 重新分组和抽样 |
+| `data/v5/calibration.csv`、`dev.csv`、`audit.csv` | 各 10,000 条，保留原标注和近重复分组划分 |
+| `data/v5_release_reference/` | v5 的三个发布文件及来源清单，供 v6 续训和组装索引 |
+| `data/v6_reproduction/earlier_split/` | 早期 v6 分组及校验文件，原实验用来隔离重叠组 |
+| `data/v6_reproduction/baseline_replay/` | 冻结 v5 Dev/Audit 的有序预测和校验记录，用于配对对照 |
+| `data/v6_reproduction/selected_run/` | v6 抽样记录、评估分组、两组 BERT 末层权重、训练配置和配对结果。control 用于发布，treatment 用于对照 |
 
-```sh
-python -B pipeline/verify_release.py --dataset-dir /path/to/pinned-v5-csvs
-```
-
-Alternatively, store the CSVs under `data/v5/` and pass `--dataset-dir data/v5`.
-Bulk CSVs in this folder are ignored. The Evaluator extracts the labels and
-masks the source and other URL components before calling the model. The two
-10,000-title splits serve historical comparison. [Pinned public dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/d909f72f7e88fc10b9518d24953684f85a4b5838)
+课程提交模型在 `submission/v6_release/`，完整推理权重和索引已包含在
+`model.pt`。GitHub 保留 `data/v6_reproduction/` 冻结归档，两份末层权重通过 Git LFS 下载。
+完整 CSV 由固定版 Hugging Face Dataset 提供，参考 v5 发布包由 Git 历史提供。
+`data/v5/` 和 `data/v5_release_reference/` 是本地输入目录。
+按 [训练与导出指南](../pipeline/README.md) 下载后，用
+`python -B pipeline/reproduce_v6.py check` 核对所有冻结输入。

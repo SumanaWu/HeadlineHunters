@@ -1,0 +1,2418 @@
+{
+  "status": "complete",
+  "device": "mps",
+  "cohorts": {
+    "dev": {
+      "rows": 10000,
+      "scope": "historical v5 held-out",
+      "index_hits_in_frozen_v5": 0,
+      "computed_v5_vs_archive_label_differences": 0,
+      "seconds_shared_fp32_prefix_and_three_tails": 21.836938499996904,
+      "models": {
+        "v5": {
+          "rows": 10000,
+          "correct": 6884,
+          "errors": 3116,
+          "accuracy": 0.6884,
+          "accuracy_wilson95": [
+            0.6792515887473821,
+            0.697403720666547
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 5000,
+              "recall": 0.777,
+              "precision": 0.6600407747196738,
+              "f1": 0.7137607936799559,
+              "predicted": {
+                "FoxNews": 3885,
+                "NBC": 1115
+              }
+            },
+            "NBC": {
+              "support": 5000,
+              "recall": 0.5998,
+              "precision": 0.728974234321828,
+              "f1": 0.6581084046521835,
+              "predicted": {
+                "NBC": 2999,
+                "FoxNews": 2001
+              }
+            }
+          }
+        },
+        "control": {
+          "rows": 10000,
+          "correct": 7233,
+          "errors": 2767,
+          "accuracy": 0.7233,
+          "accuracy_wilson95": [
+            0.7144472880862291,
+            0.7319812182414267
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 5000,
+              "recall": 0.749,
+              "precision": 0.7123834886817576,
+              "f1": 0.7302330116018328,
+              "predicted": {
+                "FoxNews": 3745,
+                "NBC": 1255
+              }
+            },
+            "NBC": {
+              "support": 5000,
+              "recall": 0.6976,
+              "precision": 0.7353995361585495,
+              "f1": 0.7160012316534948,
+              "predicted": {
+                "NBC": 3488,
+                "FoxNews": 1512
+              }
+            }
+          }
+        },
+        "treatment": {
+          "rows": 10000,
+          "correct": 6901,
+          "errors": 3099,
+          "accuracy": 0.6901,
+          "accuracy_wilson95": [
+            0.6809645527688655,
+            0.6990894510506034
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 5000,
+              "recall": 0.8024,
+              "precision": 0.6552343622407316,
+              "f1": 0.7213881147172525,
+              "predicted": {
+                "FoxNews": 4012,
+                "NBC": 988
+              }
+            },
+            "NBC": {
+              "support": 5000,
+              "recall": 0.5778,
+              "precision": 0.7451637864328089,
+              "f1": 0.6508955728286583,
+              "predicted": {
+                "NBC": 2889,
+                "FoxNews": 2111
+              }
+            }
+          }
+        }
+      },
+      "control_vs_v5": {
+        "fixed": 830,
+        "new_errors": 481,
+        "net_correct": 349,
+        "delta_pp": 3.49,
+        "group_bootstrap95_pp": [
+          2.7697223002235654,
+          4.223822563542747
+        ],
+        "mcnemar_exact_p": 4.1035495524524764e-22
+      },
+      "treatment_vs_v5": {
+        "fixed": 475,
+        "new_errors": 458,
+        "net_correct": 17,
+        "delta_pp": 0.16999999999999998,
+        "group_bootstrap95_pp": [
+          -0.41912507894762846,
+          0.7968187030695588
+        ],
+        "mcnemar_exact_p": 0.6004298532642384
+      },
+      "treatment_vs_control": {
+        "fixed": 344,
+        "new_errors": 676,
+        "net_correct": -332,
+        "delta_pp": -3.32,
+        "group_bootstrap95_pp": [
+          -3.9536741214057507,
+          -2.6926198463855378
+        ],
+        "mcnemar_exact_p": 1.350625759653814e-25
+      },
+      "by_format": {
+        "election": {
+          "v5": {
+            "rows": 40,
+            "correct": 28,
+            "errors": 12,
+            "accuracy": 0.7,
+            "accuracy_wilson95": [
+              0.5456998118185507,
+              0.8192515477025347
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 40,
+                "recall": 0.7,
+                "precision": 1.0,
+                "f1": 0.8235294117647058,
+                "predicted": {
+                  "FoxNews": 28,
+                  "NBC": 12
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 40,
+            "correct": 28,
+            "errors": 12,
+            "accuracy": 0.7,
+            "accuracy_wilson95": [
+              0.5456998118185507,
+              0.8192515477025347
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 40,
+                "recall": 0.7,
+                "precision": 1.0,
+                "f1": 0.8235294117647058,
+                "predicted": {
+                  "FoxNews": 28,
+                  "NBC": 12
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 40,
+            "correct": 30,
+            "errors": 10,
+            "accuracy": 0.75,
+            "accuracy_wilson95": [
+              0.5980603857923197,
+              0.858128813609037
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 40,
+                "recall": 0.75,
+                "precision": 1.0,
+                "f1": 0.8571428571428571,
+                "predicted": {
+                  "FoxNews": 30,
+                  "NBC": 10
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          }
+        },
+        "ordinary_article": {
+          "v5": {
+            "rows": 4959,
+            "correct": 3857,
+            "errors": 1102,
+            "accuracy": 0.7777777777777778,
+            "accuracy_wilson95": [
+              0.7659942023285429,
+              0.7891313286519819
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 4959,
+                "recall": 0.7777777777777778,
+                "precision": 1.0,
+                "f1": 0.875,
+                "predicted": {
+                  "FoxNews": 3857,
+                  "NBC": 1102
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 4959,
+            "correct": 3716,
+            "errors": 1243,
+            "accuracy": 0.7493446259326477,
+            "accuracy_wilson95": [
+              0.7370924407505571,
+              0.7612108035742479
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 4959,
+                "recall": 0.7493446259326477,
+                "precision": 1.0,
+                "f1": 0.8567146974063401,
+                "predicted": {
+                  "FoxNews": 3716,
+                  "NBC": 1243
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 4959,
+            "correct": 3981,
+            "errors": 978,
+            "accuracy": 0.8027828191167574,
+            "accuracy_wilson95": [
+              0.7914758009949353,
+              0.8136211026473571
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 4959,
+                "recall": 0.8027828191167574,
+                "precision": 1.0,
+                "f1": 0.8906040268456376,
+                "predicted": {
+                  "FoxNews": 3981,
+                  "NBC": 978
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          }
+        },
+        "shopping": {
+          "v5": {
+            "rows": 1,
+            "correct": 0,
+            "errors": 1,
+            "accuracy": 0.0,
+            "accuracy_wilson95": [
+              0.0,
+              0.7934506856227626
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 1
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "accuracy_wilson95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1,
+                "recall": 1.0,
+                "precision": 1.0,
+                "f1": 1.0,
+                "predicted": {
+                  "FoxNews": 1,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": null,
+                "f1": null,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 1,
+            "correct": 1,
+            "errors": 0,
+            "accuracy": 1.0,
+            "accuracy_wilson95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1,
+                "recall": 1.0,
+                "precision": 1.0,
+                "f1": 1.0,
+                "predicted": {
+                  "FoxNews": 1,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 0,
+                "recall": null,
+                "precision": null,
+                "f1": null,
+                "predicted": {
+                  "NBC": 0,
+                  "FoxNews": 0
+                }
+              }
+            }
+          }
+        },
+        "video": {
+          "v5": {
+            "rows": 5000,
+            "correct": 2999,
+            "errors": 2001,
+            "accuracy": 0.5998,
+            "accuracy_wilson95": [
+              0.5861482216785173,
+              0.6132985450132492
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 5000,
+                "recall": 0.5998,
+                "precision": 1.0,
+                "f1": 0.7498437304663083,
+                "predicted": {
+                  "NBC": 2999,
+                  "FoxNews": 2001
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 5000,
+            "correct": 3488,
+            "errors": 1512,
+            "accuracy": 0.6976,
+            "accuracy_wilson95": [
+              0.6847214410285974,
+              0.7101751631627161
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 5000,
+                "recall": 0.6976,
+                "precision": 1.0,
+                "f1": 0.82186616399623,
+                "predicted": {
+                  "NBC": 3488,
+                  "FoxNews": 1512
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 5000,
+            "correct": 2889,
+            "errors": 2111,
+            "accuracy": 0.5778,
+            "accuracy_wilson95": [
+              0.5640551612961461,
+              0.5914253842812031
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 5000,
+                "recall": 0.5778,
+                "precision": 1.0,
+                "f1": 0.7324122195462036,
+                "predicted": {
+                  "NBC": 2889,
+                  "FoxNews": 2111
+                }
+              }
+            }
+          }
+        }
+      },
+      "by_length": {
+        "01\u201306": {
+          "v5": {
+            "rows": 3406,
+            "correct": 2244,
+            "errors": 1162,
+            "accuracy": 0.6588373458602467,
+            "accuracy_wilson95": [
+              0.6427444414623422,
+              0.6745723643384218
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1424,
+                "recall": 0.5681179775280899,
+                "precision": 0.5966076696165191,
+                "f1": 0.5820143884892086,
+                "predicted": {
+                  "FoxNews": 809,
+                  "NBC": 615
+                }
+              },
+              "NBC": {
+                "support": 1982,
+                "recall": 0.7240161453077699,
+                "precision": 0.7,
+                "f1": 0.7118055555555556,
+                "predicted": {
+                  "NBC": 1435,
+                  "FoxNews": 547
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 3406,
+            "correct": 2438,
+            "errors": 968,
+            "accuracy": 0.7157956547269524,
+            "accuracy_wilson95": [
+              0.7004118115770079,
+              0.730693275786322
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1424,
+                "recall": 0.5751404494382022,
+                "precision": 0.6928934010152284,
+                "f1": 0.6285495011511896,
+                "predicted": {
+                  "FoxNews": 819,
+                  "NBC": 605
+                }
+              },
+              "NBC": {
+                "support": 1982,
+                "recall": 0.8168516649848637,
+                "precision": 0.7279676258992805,
+                "f1": 0.7698525915359011,
+                "predicted": {
+                  "NBC": 1619,
+                  "FoxNews": 363
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 3406,
+            "correct": 2330,
+            "errors": 1076,
+            "accuracy": 0.6840869054609513,
+            "accuracy_wilson95": [
+              0.6682746952858217,
+              0.699484338424121
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1424,
+                "recall": 0.6004213483146067,
+                "precision": 0.6277533039647577,
+                "f1": 0.6137832017229002,
+                "predicted": {
+                  "FoxNews": 855,
+                  "NBC": 569
+                }
+              },
+              "NBC": {
+                "support": 1982,
+                "recall": 0.7441977800201817,
+                "precision": 0.7216242661448141,
+                "f1": 0.7327372081470442,
+                "predicted": {
+                  "NBC": 1475,
+                  "FoxNews": 507
+                }
+              }
+            }
+          }
+        },
+        "07\u201310": {
+          "v5": {
+            "rows": 3140,
+            "correct": 2024,
+            "errors": 1116,
+            "accuracy": 0.6445859872611465,
+            "accuracy_wilson95": [
+              0.6276772471704382,
+              0.6611413882134864
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1471,
+                "recall": 0.7824609109449354,
+                "precision": 0.591165896250642,
+                "f1": 0.6734932709186658,
+                "predicted": {
+                  "FoxNews": 1151,
+                  "NBC": 320
+                }
+              },
+              "NBC": {
+                "support": 1669,
+                "recall": 0.5230677052127022,
+                "precision": 0.7317686504610227,
+                "f1": 0.610062893081761,
+                "predicted": {
+                  "NBC": 873,
+                  "FoxNews": 796
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 3140,
+            "correct": 2145,
+            "errors": 995,
+            "accuracy": 0.6831210191082803,
+            "accuracy_wilson95": [
+              0.6666322506827915,
+              0.6991622765105052
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1471,
+                "recall": 0.7063222297756628,
+                "precision": 0.6485642946317104,
+                "f1": 0.6762121705174097,
+                "predicted": {
+                  "FoxNews": 1039,
+                  "NBC": 432
+                }
+              },
+              "NBC": {
+                "support": 1669,
+                "recall": 0.6626722588376274,
+                "precision": 0.7191157347204161,
+                "f1": 0.6897411911443717,
+                "predicted": {
+                  "NBC": 1106,
+                  "FoxNews": 563
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 3140,
+            "correct": 2006,
+            "errors": 1134,
+            "accuracy": 0.6388535031847133,
+            "accuracy_wilson95": [
+              0.6218926167475548,
+              0.6554750595242319
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1471,
+                "recall": 0.8035350101971448,
+                "precision": 0.5831277750370005,
+                "f1": 0.6758147512864494,
+                "predicted": {
+                  "FoxNews": 1182,
+                  "NBC": 289
+                }
+              },
+              "NBC": {
+                "support": 1669,
+                "recall": 0.493708807669263,
+                "precision": 0.7403414195867026,
+                "f1": 0.5923795830337887,
+                "predicted": {
+                  "NBC": 824,
+                  "FoxNews": 845
+                }
+              }
+            }
+          }
+        },
+        "11+": {
+          "v5": {
+            "rows": 3454,
+            "correct": 2616,
+            "errors": 838,
+            "accuracy": 0.7573827446438911,
+            "accuracy_wilson95": [
+              0.7428061882055905,
+              0.7713874268499683
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 2105,
+                "recall": 0.9144893111638955,
+                "precision": 0.7452574525745257,
+                "f1": 0.8212457337883959,
+                "predicted": {
+                  "FoxNews": 1925,
+                  "NBC": 180
+                }
+              },
+              "NBC": {
+                "support": 1349,
+                "recall": 0.5122312824314307,
+                "precision": 0.7933409873708381,
+                "f1": 0.6225225225225225,
+                "predicted": {
+                  "NBC": 691,
+                  "FoxNews": 658
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 3454,
+            "correct": 2650,
+            "errors": 804,
+            "accuracy": 0.7672264041690793,
+            "accuracy_wilson95": [
+              0.7528408411359758,
+              0.7810182215145086
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 2105,
+                "recall": 0.896437054631829,
+                "precision": 0.763040841083704,
+                "f1": 0.8243774574049804,
+                "predicted": {
+                  "FoxNews": 1887,
+                  "NBC": 218
+                }
+              },
+              "NBC": {
+                "support": 1349,
+                "recall": 0.5656041512231282,
+                "precision": 0.7777777777777778,
+                "f1": 0.6549356223175966,
+                "predicted": {
+                  "NBC": 763,
+                  "FoxNews": 586
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 3454,
+            "correct": 2565,
+            "errors": 889,
+            "accuracy": 0.7426172553561089,
+            "accuracy_wilson95": [
+              0.7277732755404848,
+              0.7569221681226855
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 2105,
+                "recall": 0.9382422802850356,
+                "precision": 0.7223847841989759,
+                "f1": 0.8162843562719571,
+                "predicted": {
+                  "FoxNews": 1975,
+                  "NBC": 130
+                }
+              },
+              "NBC": {
+                "support": 1349,
+                "recall": 0.43736100815418827,
+                "precision": 0.8194444444444444,
+                "f1": 0.5703238279362011,
+                "predicted": {
+                  "NBC": 590,
+                  "FoxNews": 759
+                }
+              }
+            }
+          }
+        }
+      },
+      "predictions_sha256": "efc70e12e74e07710a189ae17cc997a9f2dc4d1a1816347576b7d81e602a60d4"
+    },
+    "article_probe": {
+      "rows": 2000,
+      "scope": "A-internal exploratory probe",
+      "index_hits_in_frozen_v5": 2000,
+      "computed_v5_vs_archive_label_differences": null,
+      "seconds_shared_fp32_prefix_and_three_tails": 3.3685946250043344,
+      "models": {
+        "v5": {
+          "rows": 2000,
+          "correct": 1786,
+          "errors": 214,
+          "accuracy": 0.893,
+          "accuracy_wilson95": [
+            0.8786914023121892,
+            0.905801798524746
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 1000,
+              "recall": 0.851,
+              "precision": 0.9290393013100436,
+              "f1": 0.8883089770354906,
+              "predicted": {
+                "FoxNews": 851,
+                "NBC": 149
+              }
+            },
+            "NBC": {
+              "support": 1000,
+              "recall": 0.935,
+              "precision": 0.8625461254612546,
+              "f1": 0.8973128598848369,
+              "predicted": {
+                "NBC": 935,
+                "FoxNews": 65
+              }
+            }
+          }
+        },
+        "control": {
+          "rows": 2000,
+          "correct": 1718,
+          "errors": 282,
+          "accuracy": 0.859,
+          "accuracy_wilson95": [
+            0.8430584362486597,
+            0.8735651238034006
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 1000,
+              "recall": 0.838,
+              "precision": 0.8747390396659708,
+              "f1": 0.8559754851889684,
+              "predicted": {
+                "FoxNews": 838,
+                "NBC": 162
+              }
+            },
+            "NBC": {
+              "support": 1000,
+              "recall": 0.88,
+              "precision": 0.8445297504798465,
+              "f1": 0.861900097943193,
+              "predicted": {
+                "NBC": 880,
+                "FoxNews": 120
+              }
+            }
+          }
+        },
+        "treatment": {
+          "rows": 2000,
+          "correct": 1792,
+          "errors": 208,
+          "accuracy": 0.896,
+          "accuracy_wilson95": [
+            0.8818537493786969,
+            0.9086279491745508
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 1000,
+              "recall": 0.863,
+              "precision": 0.923982869379015,
+              "f1": 0.8924508790072389,
+              "predicted": {
+                "FoxNews": 863,
+                "NBC": 137
+              }
+            },
+            "NBC": {
+              "support": 1000,
+              "recall": 0.929,
+              "precision": 0.8714821763602252,
+              "f1": 0.8993223620522749,
+              "predicted": {
+                "NBC": 929,
+                "FoxNews": 71
+              }
+            }
+          }
+        }
+      },
+      "control_vs_v5": {
+        "fixed": 39,
+        "new_errors": 107,
+        "net_correct": -68,
+        "delta_pp": -3.4000000000000004,
+        "group_bootstrap95_pp": [
+          -4.55,
+          -2.25
+        ],
+        "mcnemar_exact_p": 1.6312842830886962e-08
+      },
+      "treatment_vs_v5": {
+        "fixed": 46,
+        "new_errors": 40,
+        "net_correct": 6,
+        "delta_pp": 0.3,
+        "group_bootstrap95_pp": [
+          -0.5512499999999996,
+          1.2
+        ],
+        "mcnemar_exact_p": 0.5900356111485566
+      },
+      "treatment_vs_control": {
+        "fixed": 95,
+        "new_errors": 21,
+        "net_correct": 74,
+        "delta_pp": 3.6999999999999997,
+        "group_bootstrap95_pp": [
+          2.65,
+          4.75
+        ],
+        "mcnemar_exact_p": 1.972638273199072e-12
+      },
+      "by_format": {
+        "ordinary_article": {
+          "v5": {
+            "rows": 2000,
+            "correct": 1786,
+            "errors": 214,
+            "accuracy": 0.893,
+            "accuracy_wilson95": [
+              0.8786914023121892,
+              0.905801798524746
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1000,
+                "recall": 0.851,
+                "precision": 0.9290393013100436,
+                "f1": 0.8883089770354906,
+                "predicted": {
+                  "FoxNews": 851,
+                  "NBC": 149
+                }
+              },
+              "NBC": {
+                "support": 1000,
+                "recall": 0.935,
+                "precision": 0.8625461254612546,
+                "f1": 0.8973128598848369,
+                "predicted": {
+                  "NBC": 935,
+                  "FoxNews": 65
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 2000,
+            "correct": 1718,
+            "errors": 282,
+            "accuracy": 0.859,
+            "accuracy_wilson95": [
+              0.8430584362486597,
+              0.8735651238034006
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1000,
+                "recall": 0.838,
+                "precision": 0.8747390396659708,
+                "f1": 0.8559754851889684,
+                "predicted": {
+                  "FoxNews": 838,
+                  "NBC": 162
+                }
+              },
+              "NBC": {
+                "support": 1000,
+                "recall": 0.88,
+                "precision": 0.8445297504798465,
+                "f1": 0.861900097943193,
+                "predicted": {
+                  "NBC": 880,
+                  "FoxNews": 120
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 2000,
+            "correct": 1792,
+            "errors": 208,
+            "accuracy": 0.896,
+            "accuracy_wilson95": [
+              0.8818537493786969,
+              0.9086279491745508
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1000,
+                "recall": 0.863,
+                "precision": 0.923982869379015,
+                "f1": 0.8924508790072389,
+                "predicted": {
+                  "FoxNews": 863,
+                  "NBC": 137
+                }
+              },
+              "NBC": {
+                "support": 1000,
+                "recall": 0.929,
+                "precision": 0.8714821763602252,
+                "f1": 0.8993223620522749,
+                "predicted": {
+                  "NBC": 929,
+                  "FoxNews": 71
+                }
+              }
+            }
+          }
+        }
+      },
+      "by_length": {
+        "01\u201306": {
+          "v5": {
+            "rows": 400,
+            "correct": 354,
+            "errors": 46,
+            "accuracy": 0.885,
+            "accuracy_wilson95": [
+              0.850008455984224,
+              0.9126670773783676
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 200,
+                "recall": 0.84,
+                "precision": 0.9230769230769231,
+                "f1": 0.8795811518324608,
+                "predicted": {
+                  "FoxNews": 168,
+                  "NBC": 32
+                }
+              },
+              "NBC": {
+                "support": 200,
+                "recall": 0.93,
+                "precision": 0.8532110091743119,
+                "f1": 0.8899521531100478,
+                "predicted": {
+                  "NBC": 186,
+                  "FoxNews": 14
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 400,
+            "correct": 345,
+            "errors": 55,
+            "accuracy": 0.8625,
+            "accuracy_wilson95": [
+              0.8252880733424808,
+              0.8928155132651543
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 200,
+                "recall": 0.845,
+                "precision": 0.8756476683937824,
+                "f1": 0.8600508905852418,
+                "predicted": {
+                  "FoxNews": 169,
+                  "NBC": 31
+                }
+              },
+              "NBC": {
+                "support": 200,
+                "recall": 0.88,
+                "precision": 0.8502415458937198,
+                "f1": 0.8648648648648649,
+                "predicted": {
+                  "NBC": 176,
+                  "FoxNews": 24
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 400,
+            "correct": 346,
+            "errors": 54,
+            "accuracy": 0.865,
+            "accuracy_wilson95": [
+              0.8280190157519688,
+              0.8950370093839947
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 200,
+                "recall": 0.825,
+                "precision": 0.8967391304347826,
+                "f1": 0.859375,
+                "predicted": {
+                  "FoxNews": 165,
+                  "NBC": 35
+                }
+              },
+              "NBC": {
+                "support": 200,
+                "recall": 0.905,
+                "precision": 0.8379629629629629,
+                "f1": 0.8701923076923077,
+                "predicted": {
+                  "NBC": 181,
+                  "FoxNews": 19
+                }
+              }
+            }
+          }
+        },
+        "07\u201310": {
+          "v5": {
+            "rows": 1400,
+            "correct": 1248,
+            "errors": 152,
+            "accuracy": 0.8914285714285715,
+            "accuracy_wilson95": [
+              0.8740484168892876,
+              0.9066665229022054
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 700,
+                "recall": 0.8371428571428572,
+                "precision": 0.9391025641025641,
+                "f1": 0.8851963746223565,
+                "predicted": {
+                  "FoxNews": 586,
+                  "NBC": 114
+                }
+              },
+              "NBC": {
+                "support": 700,
+                "recall": 0.9457142857142857,
+                "precision": 0.8530927835051546,
+                "f1": 0.8970189701897019,
+                "predicted": {
+                  "NBC": 662,
+                  "FoxNews": 38
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 1400,
+            "correct": 1191,
+            "errors": 209,
+            "accuracy": 0.8507142857142858,
+            "accuracy_wilson95": [
+              0.8310880135426454,
+              0.8684211752121412
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 700,
+                "recall": 0.8185714285714286,
+                "precision": 0.8748091603053435,
+                "f1": 0.8457564575645756,
+                "predicted": {
+                  "FoxNews": 573,
+                  "NBC": 127
+                }
+              },
+              "NBC": {
+                "support": 700,
+                "recall": 0.8828571428571429,
+                "precision": 0.8295302013422818,
+                "f1": 0.855363321799308,
+                "predicted": {
+                  "NBC": 618,
+                  "FoxNews": 82
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 1400,
+            "correct": 1258,
+            "errors": 142,
+            "accuracy": 0.8985714285714286,
+            "accuracy_wilson95": [
+              0.8816508603384481,
+              0.9133107024419409
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 700,
+                "recall": 0.8585714285714285,
+                "precision": 0.9332298136645962,
+                "f1": 0.8943452380952381,
+                "predicted": {
+                  "FoxNews": 601,
+                  "NBC": 99
+                }
+              },
+              "NBC": {
+                "support": 700,
+                "recall": 0.9385714285714286,
+                "precision": 0.8690476190476191,
+                "f1": 0.9024725274725275,
+                "predicted": {
+                  "NBC": 657,
+                  "FoxNews": 43
+                }
+              }
+            }
+          }
+        },
+        "11+": {
+          "v5": {
+            "rows": 200,
+            "correct": 184,
+            "errors": 16,
+            "accuracy": 0.92,
+            "accuracy_wilson95": [
+              0.874010511732856,
+              0.9501594141102401
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 100,
+                "recall": 0.97,
+                "precision": 0.8818181818181818,
+                "f1": 0.9238095238095239,
+                "predicted": {
+                  "FoxNews": 97,
+                  "NBC": 3
+                }
+              },
+              "NBC": {
+                "support": 100,
+                "recall": 0.87,
+                "precision": 0.9666666666666667,
+                "f1": 0.9157894736842105,
+                "predicted": {
+                  "NBC": 87,
+                  "FoxNews": 13
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 200,
+            "correct": 182,
+            "errors": 18,
+            "accuracy": 0.91,
+            "accuracy_wilson95": [
+              0.8622342812328346,
+              0.9423125511378069
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 100,
+                "recall": 0.96,
+                "precision": 0.8727272727272727,
+                "f1": 0.9142857142857143,
+                "predicted": {
+                  "FoxNews": 96,
+                  "NBC": 4
+                }
+              },
+              "NBC": {
+                "support": 100,
+                "recall": 0.86,
+                "precision": 0.9555555555555556,
+                "f1": 0.9052631578947369,
+                "predicted": {
+                  "NBC": 86,
+                  "FoxNews": 14
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 200,
+            "correct": 188,
+            "errors": 12,
+            "accuracy": 0.94,
+            "accuracy_wilson95": [
+              0.8980683070423372,
+              0.9653478057456681
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 100,
+                "recall": 0.97,
+                "precision": 0.9150943396226415,
+                "f1": 0.941747572815534,
+                "predicted": {
+                  "FoxNews": 97,
+                  "NBC": 3
+                }
+              },
+              "NBC": {
+                "support": 100,
+                "recall": 0.91,
+                "precision": 0.9680851063829787,
+                "f1": 0.9381443298969072,
+                "predicted": {
+                  "NBC": 91,
+                  "FoxNews": 9
+                }
+              }
+            }
+          }
+        }
+      },
+      "predictions_sha256": "052f92e5d2911abb25ee42d000722ae8f08dbfb0f57b95089ca7eec84d73da11"
+    },
+    "audit": {
+      "rows": 10000,
+      "scope": "historical v5 held-out",
+      "index_hits_in_frozen_v5": 0,
+      "computed_v5_vs_archive_label_differences": 0,
+      "seconds_shared_fp32_prefix_and_three_tails": 22.459044457995333,
+      "models": {
+        "v5": {
+          "rows": 10000,
+          "correct": 7098,
+          "errors": 2902,
+          "accuracy": 0.7098,
+          "accuracy_wilson95": [
+            0.700825394450253,
+            0.7186134798334111
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 5000,
+              "recall": 0.772,
+              "precision": 0.6865884027036642,
+              "f1": 0.7267934475616644,
+              "predicted": {
+                "FoxNews": 3860,
+                "NBC": 1140
+              }
+            },
+            "NBC": {
+              "support": 5000,
+              "recall": 0.6476,
+              "precision": 0.7396071265417999,
+              "f1": 0.690552356579228,
+              "predicted": {
+                "NBC": 3238,
+                "FoxNews": 1762
+              }
+            }
+          }
+        },
+        "control": {
+          "rows": 10000,
+          "correct": 7202,
+          "errors": 2798,
+          "accuracy": 0.7202,
+          "accuracy_wilson95": [
+            0.7113184319011969,
+            0.7289124552163571
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 5000,
+              "recall": 0.7402,
+              "precision": 0.7117307692307693,
+              "f1": 0.7256862745098039,
+              "predicted": {
+                "FoxNews": 3701,
+                "NBC": 1299
+              }
+            },
+            "NBC": {
+              "support": 5000,
+              "recall": 0.7002,
+              "precision": 0.729375,
+              "f1": 0.7144897959183674,
+              "predicted": {
+                "NBC": 3501,
+                "FoxNews": 1499
+              }
+            }
+          }
+        },
+        "treatment": {
+          "rows": 10000,
+          "correct": 7038,
+          "errors": 2962,
+          "accuracy": 0.7038,
+          "accuracy_wilson95": [
+            0.6947743079899423,
+            0.7126691742741699
+          ],
+          "labels": {
+            "FoxNews": {
+              "support": 5000,
+              "recall": 0.7974,
+              "precision": 0.6716644204851752,
+              "f1": 0.729151426481346,
+              "predicted": {
+                "FoxNews": 3987,
+                "NBC": 1013
+              }
+            },
+            "NBC": {
+              "support": 5000,
+              "recall": 0.6102,
+              "precision": 0.750738188976378,
+              "f1": 0.6732127096204766,
+              "predicted": {
+                "NBC": 3051,
+                "FoxNews": 1949
+              }
+            }
+          }
+        }
+      },
+      "control_vs_v5": {
+        "fixed": 617,
+        "new_errors": 513,
+        "net_correct": 104,
+        "delta_pp": 1.04,
+        "group_bootstrap95_pp": [
+          0.37923773363090263,
+          1.7077860822526214
+        ],
+        "mcnemar_exact_p": 0.002169677577385357
+      },
+      "treatment_vs_v5": {
+        "fixed": 412,
+        "new_errors": 472,
+        "net_correct": -60,
+        "delta_pp": -0.6,
+        "group_bootstrap95_pp": [
+          -1.1981010203853653,
+          -0.02003767113467135
+        ],
+        "mcnemar_exact_p": 0.047151706050286415
+      },
+      "treatment_vs_control": {
+        "fixed": 373,
+        "new_errors": 537,
+        "net_correct": -164,
+        "delta_pp": -1.6400000000000001,
+        "group_bootstrap95_pp": [
+          -2.234754506333284,
+          -1.0347542420150535
+        ],
+        "mcnemar_exact_p": 6.04334489119224e-08
+      },
+      "by_format": {
+        "election": {
+          "v5": {
+            "rows": 48,
+            "correct": 40,
+            "errors": 8,
+            "accuracy": 0.8333333333333334,
+            "accuracy_wilson95": [
+              0.7042217159874441,
+              0.9130448642351444
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 42,
+                "recall": 0.8333333333333334,
+                "precision": 0.9722222222222222,
+                "f1": 0.8974358974358975,
+                "predicted": {
+                  "FoxNews": 35,
+                  "NBC": 7
+                }
+              },
+              "NBC": {
+                "support": 6,
+                "recall": 0.8333333333333334,
+                "precision": 0.4166666666666667,
+                "f1": 0.5555555555555556,
+                "predicted": {
+                  "NBC": 5,
+                  "FoxNews": 1
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 48,
+            "correct": 33,
+            "errors": 15,
+            "accuracy": 0.6875,
+            "accuracy_wilson95": [
+              0.5466692858410841,
+              0.8005431655341219
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 42,
+                "recall": 0.7380952380952381,
+                "precision": 0.8857142857142857,
+                "f1": 0.8051948051948052,
+                "predicted": {
+                  "FoxNews": 31,
+                  "NBC": 11
+                }
+              },
+              "NBC": {
+                "support": 6,
+                "recall": 0.3333333333333333,
+                "precision": 0.15384615384615385,
+                "f1": 0.21052631578947367,
+                "predicted": {
+                  "NBC": 2,
+                  "FoxNews": 4
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 48,
+            "correct": 40,
+            "errors": 8,
+            "accuracy": 0.8333333333333334,
+            "accuracy_wilson95": [
+              0.7042217159874441,
+              0.9130448642351444
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 42,
+                "recall": 0.8333333333333334,
+                "precision": 0.9722222222222222,
+                "f1": 0.8974358974358975,
+                "predicted": {
+                  "FoxNews": 35,
+                  "NBC": 7
+                }
+              },
+              "NBC": {
+                "support": 6,
+                "recall": 0.8333333333333334,
+                "precision": 0.4166666666666667,
+                "f1": 0.5555555555555556,
+                "predicted": {
+                  "NBC": 5,
+                  "FoxNews": 1
+                }
+              }
+            }
+          }
+        },
+        "ordinary_article": {
+          "v5": {
+            "rows": 5063,
+            "correct": 3910,
+            "errors": 1153,
+            "accuracy": 0.7722694054908157,
+            "accuracy_wilson95": [
+              0.7605139949121901,
+              0.7836119704267156
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 4958,
+                "recall": 0.7714804356595402,
+                "precision": 0.9947984395318595,
+                "f1": 0.8690219243439736,
+                "predicted": {
+                  "FoxNews": 3825,
+                  "NBC": 1133
+                }
+              },
+              "NBC": {
+                "support": 105,
+                "recall": 0.8095238095238095,
+                "precision": 0.06978653530377668,
+                "f1": 0.12849584278155707,
+                "predicted": {
+                  "NBC": 85,
+                  "FoxNews": 20
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 5063,
+            "correct": 3748,
+            "errors": 1315,
+            "accuracy": 0.7402725656725262,
+            "accuracy_wilson95": [
+              0.7280154998653936,
+              0.7521653030615407
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 4958,
+                "recall": 0.7402178297700686,
+                "precision": 0.9926967811739248,
+                "f1": 0.8480647024841133,
+                "predicted": {
+                  "FoxNews": 3670,
+                  "NBC": 1288
+                }
+              },
+              "NBC": {
+                "support": 105,
+                "recall": 0.7428571428571429,
+                "precision": 0.05710102489019034,
+                "f1": 0.10605030591434399,
+                "predicted": {
+                  "NBC": 78,
+                  "FoxNews": 27
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 5063,
+            "correct": 4036,
+            "errors": 1027,
+            "accuracy": 0.7971558364605965,
+            "accuracy_wilson95": [
+              0.7858560952033197,
+              0.8080049964560084
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 4958,
+                "recall": 0.7970956030657523,
+                "precision": 0.9947143216712812,
+                "f1": 0.8850072780203785,
+                "predicted": {
+                  "FoxNews": 3952,
+                  "NBC": 1006
+                }
+              },
+              "NBC": {
+                "support": 105,
+                "recall": 0.8,
+                "precision": 0.07706422018348624,
+                "f1": 0.14058577405857742,
+                "predicted": {
+                  "NBC": 84,
+                  "FoxNews": 21
+                }
+              }
+            }
+          }
+        },
+        "other_format": {
+          "v5": {
+            "rows": 167,
+            "correct": 134,
+            "errors": 33,
+            "accuracy": 0.8023952095808383,
+            "accuracy_wilson95": [
+              0.7355001653490778,
+              0.8556912275200506
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 167,
+                "recall": 0.8023952095808383,
+                "precision": 1.0,
+                "f1": 0.8903654485049833,
+                "predicted": {
+                  "NBC": 134,
+                  "FoxNews": 33
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 167,
+            "correct": 118,
+            "errors": 49,
+            "accuracy": 0.7065868263473054,
+            "accuracy_wilson95": [
+              0.6335068419504756,
+              0.7703763868413053
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 167,
+                "recall": 0.7065868263473054,
+                "precision": 1.0,
+                "f1": 0.8280701754385965,
+                "predicted": {
+                  "NBC": 118,
+                  "FoxNews": 49
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 167,
+            "correct": 125,
+            "errors": 42,
+            "accuracy": 0.7485029940119761,
+            "accuracy_wilson95": [
+              0.6776156776763093,
+              0.8082148728993112
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 167,
+                "recall": 0.7485029940119761,
+                "precision": 1.0,
+                "f1": 0.8561643835616438,
+                "predicted": {
+                  "NBC": 125,
+                  "FoxNews": 42
+                }
+              }
+            }
+          }
+        },
+        "shopping": {
+          "v5": {
+            "rows": 88,
+            "correct": 73,
+            "errors": 15,
+            "accuracy": 0.8295454545454546,
+            "accuracy_wilson95": [
+              0.7376312908544664,
+              0.8938917788436729
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 88,
+                "recall": 0.8295454545454546,
+                "precision": 1.0,
+                "f1": 0.906832298136646,
+                "predicted": {
+                  "NBC": 73,
+                  "FoxNews": 15
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 88,
+            "correct": 65,
+            "errors": 23,
+            "accuracy": 0.7386363636363636,
+            "accuracy_wilson95": [
+              0.6382422002911137,
+              0.8190676088006423
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 88,
+                "recall": 0.7386363636363636,
+                "precision": 1.0,
+                "f1": 0.8496732026143791,
+                "predicted": {
+                  "NBC": 65,
+                  "FoxNews": 23
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 88,
+            "correct": 66,
+            "errors": 22,
+            "accuracy": 0.75,
+            "accuracy_wilson95": [
+              0.6503697004398789,
+              0.828716766227675
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 88,
+                "recall": 0.75,
+                "precision": 1.0,
+                "f1": 0.8571428571428571,
+                "predicted": {
+                  "NBC": 66,
+                  "FoxNews": 22
+                }
+              }
+            }
+          }
+        },
+        "unknown": {
+          "v5": {
+            "rows": 230,
+            "correct": 199,
+            "errors": 31,
+            "accuracy": 0.8652173913043478,
+            "accuracy_wilson95": [
+              0.8150394237917507,
+              0.9033960531645393
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 230,
+                "recall": 0.8652173913043478,
+                "precision": 1.0,
+                "f1": 0.9277389277389277,
+                "predicted": {
+                  "NBC": 199,
+                  "FoxNews": 31
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 230,
+            "correct": 193,
+            "errors": 37,
+            "accuracy": 0.8391304347826087,
+            "accuracy_wilson95": [
+              0.7861398097547371,
+              0.8809788474189607
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 230,
+                "recall": 0.8391304347826087,
+                "precision": 1.0,
+                "f1": 0.9125295508274232,
+                "predicted": {
+                  "NBC": 193,
+                  "FoxNews": 37
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 230,
+            "correct": 195,
+            "errors": 35,
+            "accuracy": 0.8478260869565217,
+            "accuracy_wilson95": [
+              0.7957214878159328,
+              0.8885027759519625
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 230,
+                "recall": 0.8478260869565217,
+                "precision": 1.0,
+                "f1": 0.9176470588235294,
+                "predicted": {
+                  "NBC": 195,
+                  "FoxNews": 35
+                }
+              }
+            }
+          }
+        },
+        "video": {
+          "v5": {
+            "rows": 4404,
+            "correct": 2742,
+            "errors": 1662,
+            "accuracy": 0.6226158038147139,
+            "accuracy_wilson95": [
+              0.6081986301543133,
+              0.6368192567387764
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 4404,
+                "recall": 0.6226158038147139,
+                "precision": 1.0,
+                "f1": 0.7674223341729639,
+                "predicted": {
+                  "NBC": 2742,
+                  "FoxNews": 1662
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 4404,
+            "correct": 3045,
+            "errors": 1359,
+            "accuracy": 0.69141689373297,
+            "accuracy_wilson95": [
+              0.6776129211243883,
+              0.7048872245253793
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 4404,
+                "recall": 0.69141689373297,
+                "precision": 1.0,
+                "f1": 0.8175594039468385,
+                "predicted": {
+                  "NBC": 3045,
+                  "FoxNews": 1359
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 4404,
+            "correct": 2576,
+            "errors": 1828,
+            "accuracy": 0.5849227974568574,
+            "accuracy_wilson95": [
+              0.5703024229757635,
+              0.5993951505390801
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 0,
+                "recall": null,
+                "precision": 0.0,
+                "f1": 0.0,
+                "predicted": {
+                  "FoxNews": 0,
+                  "NBC": 0
+                }
+              },
+              "NBC": {
+                "support": 4404,
+                "recall": 0.5849227974568574,
+                "precision": 1.0,
+                "f1": 0.73810888252149,
+                "predicted": {
+                  "NBC": 2576,
+                  "FoxNews": 1828
+                }
+              }
+            }
+          }
+        }
+      },
+      "by_length": {
+        "01\u201306": {
+          "v5": {
+            "rows": 3323,
+            "correct": 2296,
+            "errors": 1027,
+            "accuracy": 0.6909419199518507,
+            "accuracy_wilson95": [
+              0.6750172473769003,
+              0.7064256364237116
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1424,
+                "recall": 0.5723314606741573,
+                "precision": 0.6609894566098946,
+                "f1": 0.6134738426797139,
+                "predicted": {
+                  "FoxNews": 815,
+                  "NBC": 609
+                }
+              },
+              "NBC": {
+                "support": 1899,
+                "recall": 0.779884149552396,
+                "precision": 0.7086124401913876,
+                "f1": 0.742541990473803,
+                "predicted": {
+                  "NBC": 1481,
+                  "FoxNews": 418
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 3323,
+            "correct": 2362,
+            "errors": 961,
+            "accuracy": 0.7108034908215468,
+            "accuracy_wilson95": [
+              0.69515167920888,
+              0.7259684785568074
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1424,
+                "recall": 0.5575842696629213,
+                "precision": 0.7057777777777777,
+                "f1": 0.6229894076108278,
+                "predicted": {
+                  "FoxNews": 794,
+                  "NBC": 630
+                }
+              },
+              "NBC": {
+                "support": 1899,
+                "recall": 0.8256977356503423,
+                "precision": 0.7133757961783439,
+                "f1": 0.7654381254576519,
+                "predicted": {
+                  "NBC": 1568,
+                  "FoxNews": 331
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 3323,
+            "correct": 2326,
+            "errors": 997,
+            "accuracy": 0.6999699067108035,
+            "accuracy_wilson95": [
+              0.6841649432628095,
+              0.7153130650673821
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1424,
+                "recall": 0.5912921348314607,
+                "precision": 0.669848846459825,
+                "f1": 0.628123834390153,
+                "predicted": {
+                  "FoxNews": 842,
+                  "NBC": 582
+                }
+              },
+              "NBC": {
+                "support": 1899,
+                "recall": 0.7814639283833597,
+                "precision": 0.718296224588577,
+                "f1": 0.7485498108448928,
+                "predicted": {
+                  "NBC": 1484,
+                  "FoxNews": 415
+                }
+              }
+            }
+          }
+        },
+        "07\u201310": {
+          "v5": {
+            "rows": 2724,
+            "correct": 1830,
+            "errors": 894,
+            "accuracy": 0.6718061674008811,
+            "accuracy_wilson95": [
+              0.6539417575716094,
+              0.6891866881719543
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1471,
+                "recall": 0.7709041468388851,
+                "precision": 0.6706091070372561,
+                "f1": 0.7172675521821632,
+                "predicted": {
+                  "FoxNews": 1134,
+                  "NBC": 337
+                }
+              },
+              "NBC": {
+                "support": 1253,
+                "recall": 0.5554668794892259,
+                "precision": 0.6737657308809293,
+                "f1": 0.6089238845144357,
+                "predicted": {
+                  "NBC": 696,
+                  "FoxNews": 557
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 2724,
+            "correct": 1888,
+            "errors": 836,
+            "accuracy": 0.6930983847283406,
+            "accuracy_wilson95": [
+              0.6755167709792682,
+              0.7101361402624293
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1471,
+                "recall": 0.7097212780421482,
+                "precision": 0.7185134205092911,
+                "f1": 0.7140902872777017,
+                "predicted": {
+                  "FoxNews": 1044,
+                  "NBC": 427
+                }
+              },
+              "NBC": {
+                "support": 1253,
+                "recall": 0.6735833998403831,
+                "precision": 0.6640440597954367,
+                "f1": 0.6687797147385103,
+                "predicted": {
+                  "NBC": 844,
+                  "FoxNews": 409
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 2724,
+            "correct": 1807,
+            "errors": 917,
+            "accuracy": 0.6633627019089574,
+            "accuracy_wilson95": [
+              0.6453976266697293,
+              0.6808676689625054
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 1471,
+                "recall": 0.7906186267845003,
+                "precision": 0.6563205417607223,
+                "f1": 0.7172371261177922,
+                "predicted": {
+                  "FoxNews": 1163,
+                  "NBC": 308
+                }
+              },
+              "NBC": {
+                "support": 1253,
+                "recall": 0.5139664804469274,
+                "precision": 0.6764705882352942,
+                "f1": 0.5841269841269842,
+                "predicted": {
+                  "NBC": 644,
+                  "FoxNews": 609
+                }
+              }
+            }
+          }
+        },
+        "11+": {
+          "v5": {
+            "rows": 3953,
+            "correct": 2972,
+            "errors": 981,
+            "accuracy": 0.7518340500885403,
+            "accuracy_wilson95": [
+              0.7381285540001017,
+              0.7650505651838653
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 2105,
+                "recall": 0.9078384798099762,
+                "precision": 0.7083024462564863,
+                "f1": 0.7957526545908807,
+                "predicted": {
+                  "FoxNews": 1911,
+                  "NBC": 194
+                }
+              },
+              "NBC": {
+                "support": 1848,
+                "recall": 0.5741341991341992,
+                "precision": 0.8454183266932271,
+                "f1": 0.6838543345149855,
+                "predicted": {
+                  "NBC": 1061,
+                  "FoxNews": 787
+                }
+              }
+            }
+          },
+          "control": {
+            "rows": 3953,
+            "correct": 2952,
+            "errors": 1001,
+            "accuracy": 0.746774601568429,
+            "accuracy_wilson95": [
+              0.7329834394459352,
+              0.7600866065248931
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 2105,
+                "recall": 0.8850356294536817,
+                "precision": 0.7105263157894737,
+                "f1": 0.7882377829490163,
+                "predicted": {
+                  "FoxNews": 1863,
+                  "NBC": 242
+                }
+              },
+              "NBC": {
+                "support": 1848,
+                "recall": 0.5892857142857143,
+                "precision": 0.8181818181818182,
+                "f1": 0.6851211072664359,
+                "predicted": {
+                  "NBC": 1089,
+                  "FoxNews": 759
+                }
+              }
+            }
+          },
+          "treatment": {
+            "rows": 3953,
+            "correct": 2905,
+            "errors": 1048,
+            "accuracy": 0.7348848975461675,
+            "accuracy_wilson95": [
+              0.7209018696725532,
+              0.7484118542474
+            ],
+            "labels": {
+              "FoxNews": {
+                "support": 2105,
+                "recall": 0.9415676959619953,
+                "precision": 0.6818025455796354,
+                "f1": 0.790901835594573,
+                "predicted": {
+                  "FoxNews": 1982,
+                  "NBC": 123
+                }
+              },
+              "NBC": {
+                "support": 1848,
+                "recall": 0.49945887445887444,
+                "precision": 0.8824091778202677,
+                "f1": 0.6378714581893573,
+                "predicted": {
+                  "NBC": 923,
+                  "FoxNews": 925
+                }
+              }
+            }
+          }
+        }
+      },
+      "predictions_sha256": "877cc7ed2b5d82211a668cd70fddfd9e0bea5a3c163091e13c2a474c4eee249e"
+    }
+  },
+  "guards": {
+    "positive_ordinary_treatment_gain_0_50_pp": true,
+    "no_more_than_0_50_pp_historical_overall_loss": false,
+    "no_more_than_0_50_pp_historical_publisher_recall_loss": false,
+    "historical_dev_minimum_gain_0_50_pp": false,
+    "fresh_independent_article_holdout": false
+  },
+  "advances_to_fresh_article_review": false,
+  "advanced_to_deployment": false,
+  "frozen_release_before_and_after": {
+    "model.py": {
+      "sha256": "84155fc098d649e0f2b372b81184abc05016717d167364811523527cb6913630",
+      "file": "model.py"
+    },
+    "preprocess.py": {
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2",
+      "file": "preprocess.py"
+    },
+    "model.pt": {
+      "sha256": "b1ce83b3aa24c778406939f5a4f9ec13656eed08858445523b8ede0e915a56b3",
+      "file": "model.pt"
+    }
+  }
+}

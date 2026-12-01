@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "seconds": 127.6059391660092,
+  "train_rows_per_arm": 16384,
+  "batch_size": 32,
+  "seed": 42,
+  "learning_rate": 2e-05,
+  "deadline_unix": 1795893150.0
+}
