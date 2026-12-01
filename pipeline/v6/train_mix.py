@@ -240,7 +240,7 @@ def experiment(args, prep):
     training = [r for r in selection if r['membership'] != 'article_probe']
     probe = [r for r in selection if r['membership'] == 'article_probe']
     package = args.repo / 'submission/v5_release'
-    official = prep.module('v6_a_mix_course', args.repo / 'Final Proj B/eval_project_b.py')
+    official = prep.module('v6_a_mix_course', args.repo / 'eval/eval_project_b.py')
     code = official._dynamic_import(str(package / 'model.py'), 'v6_a_mix_v5')
     model = official._instantiate_model(code).eval()
     model.load_state_dict(torch.load(package / 'model.pt', map_location='cpu', weights_only=True, mmap=True), strict=True)

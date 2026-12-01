@@ -34,8 +34,8 @@ def verify_package(root, manifest):
             raise ValueError(f'Release bytes do not match the manifest: {path}')
         print(f'{name} SHA-256 {record["sha256"]}', flush=True)
 
-    evaluator_path = root / 'Final Proj B/eval_project_b.py'
-    if digest(evaluator_path) != manifest['frozen_inputs']['Final Proj B/eval_project_b.py']:
+    evaluator_path = root / 'eval/eval_project_b.py'
+    if digest(evaluator_path) != manifest['frozen_inputs']['eval/eval_project_b.py']:
         raise ValueError('Course evaluator checksum differs')
     spec = importlib.util.spec_from_file_location('v6_course_eval', evaluator_path)
     evaluator = importlib.util.module_from_spec(spec)

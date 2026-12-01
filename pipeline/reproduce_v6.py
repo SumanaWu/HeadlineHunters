@@ -75,7 +75,7 @@ def original_layout():
         links = {
             'submission/v5_release': V5,
             'data/v6_reproduction/frozen_corpus_manifest.json': DATA_MANIFEST,
-            'Final Proj B/eval_project_b.py': ROOT / 'Final Proj B/eval_project_b.py',
+            'eval/eval_project_b.py': ROOT / 'eval/eval_project_b.py',
             'pipeline/common.py': ROOT / 'pipeline/common.py',
             'experiments/v6/data/a': DATA,
             'experiments/v6/split': ASSETS / 'earlier_split',
