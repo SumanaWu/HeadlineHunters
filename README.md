@@ -1,21 +1,9 @@
 # HeadlineHunters · CIS 5190 Project B
 
-HeadlineHunters (Group **151595**) identifies **Fox News** or **NBC News** from the cleaned headline portion of a URL. **v7**, the final repository release, scored **98.56%** on 8,000 examples in **7.95 seconds** of total inference time. The previous **indexed v6** scored **98.5250%** (7,882 of 8,000) in **9.145 seconds** of CPU inference on the course evaluation.
+HeadlineHunters (Group **151595**) identifies **Fox News** or **NBC News** from the cleaned headline portion of a URL. **v7**, the final repository release, scored **98.56%** on 8,000 examples in **7.95 seconds** of total inference time. 
 
 [Official course leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier) · [Published course dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Five-page report](output/report/Project_B_Report_DRAFT.pdf)
 
-## Final v7 release
-
-The official leaderboard lists v7 on `url_val16k` under **HeadlineHunters**, with **0.99 ms** average inference time and a timestamp of **2026-12-02 12:31:12 UTC**. Using the displayed timings, v7 reduced official total inference time by about **13.1%** compared with v6. [Official course leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)
-
-v7 uses the single-direction Fox-to-NBC classifier with fused Q/K/V projections, a CLS-only final encoder output, and linear layers that skip padding. In a local four-thread CPU benchmark with batches of 32, median inference dropped from **4.94 to 3.26 ms per headline** across the same 1,024 headlines, a **34.15%** reduction. All **15,972 prediction checks** matched the original single-direction model, including the historical Audit set (**74.83% accuracy**). The benchmark and Audit figures are local.
-
-```sh
-git lfs pull --include="submission/v7/model.pt" --exclude=""
-python -B pipeline/verify_v7_release.py
-```
-
-The verifier checks all three release files and loads the CPU checkpoint using the course evaluator. To replay the historical Audit, pass `--audit-csv data/frozen_corpus/audit.csv` after retrieving the pinned dataset. [v7 files](submission/v7/) · [v7 verification and benchmark](results/v7_release_manifest.json)
 
 ## How the model improved
 
@@ -26,16 +14,10 @@ The verifier checks all three release files and loads the CPU checkpoint using t
 | Neural–sparse fusion | DistilBERT and word SVM | 89.50% |
 | Indexed v4 | Exact headline lookup with a distilled BERT/SVM fallback | 97.3500% |
 | Compact v5 | Broader index coverage and a faster representation | 98.4875% |
-| **Indexed v6** | **Fine-tuned the final BERT block, pooler and classifier** | **98.5250%** |
+| Indexed v6 | Fine-tuned the final BERT block, pooler and classifier | 98.5250% |
 | **Final v7** | **Further BERT tail fine-tuning, two-tier format gating, one-way Fox → NBC correction, and faster CPU inference** | **98.56%** |
 
-The team collected public Fox and NBC sitemap URLs, normalized their final headline segments using the course preprocessing rule, and grouped near-duplicate headlines before splitting. v6 retains the 1,241,173-title compact index and adapts the classifier used on lookup misses. It got three more official predictions right than compact v5 and took 0.104 seconds longer. The selected v6 package had the highest official accuracy among the tested v6 variants. [Official v6 results](results/v6_official.json) · [Experiment summary and ablations](output/report/V6_CHANGES.md)
-
-**What v7 adds on top of v6**
-
-- **BERT tail fine-tuning.** v7 starts from the v6 weights and further trains the final encoder block, pooler, and classifier on a balanced sample of Fox and NBC headlines. It reuses the v6 title index, URL preprocessing, and word-level SVM.
-- **Two-tier format gating and one-way correction.** For video-like headlines, the format gate reduces the SVM contribution to half or, under stricter conditions, to a quarter of its original value. When BERT and the SVM disagree, a calibrated rule can switch an initial Fox prediction to NBC.
-- **Faster CPU inference.** The final package fuses the query, key, and value projections, computes only the `[CLS]` output in the last layer, and skips padded positions in the linear layers. The local verification compared its predictions with the original single-direction classifier. [v7 verification and benchmark](results/v7_release_manifest.json)
+The team collected public Fox and NBC sitemap URLs, normalized their final headline segments using the course preprocessing rule, and grouped near-duplicate headlines before splitting. v6 retained the compact index of 1,241,173 titles and adapted the classifier used on lookup misses. It had the highest official accuracy among the tested v6 variants, getting three more predictions right than compact v5 while taking 0.104 seconds longer. Building on v6, v7 reused the title index, URL preprocessing, and word-level SVM, and further fine-tuned BERT’s final encoder block, pooler, and classifier on a balanced sample of Fox and NBC headlines. Its two-tier format gate reduced the SVM contribution for video-like headlines to half its original value, or to a quarter under stricter conditions. When BERT and the SVM disagreed, a calibrated rule could switch an initial Fox prediction to NBC. The final CPU implementation fused the query, key, and value projections, computed only the `[CLS]` output in the last layer, and skipped padded positions in the linear layers. Local verification confirmed that its predictions matched those of the original single-direction classifier on the tested samples. [Official v6 results](results/v6_official.json) · [Experiment summary and ablations](output/report/V6_CHANGES.md) · [v7 verification and benchmark](results/v7_release_manifest.json)
 
 ## Verify the release
 
