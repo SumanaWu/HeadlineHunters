@@ -1,0 +1,127 @@
+{
+  "release": "HeadlineHunters v7",
+  "directory": "submission/v7",
+  "files": {
+    "model.pt": {
+      "bytes": 473552203,
+      "sha256": "17c4d44ab79c609b06bb707ba72e45fce16efb5c740d10893557b79e7081e7eb"
+    },
+    "preprocess.py": {
+      "bytes": 769,
+      "sha256": "e934f25d16a02ff61de33a8b5ff11a89ef54dc420838f3ab7eb6b48a61270df2"
+    },
+    "model.py": {
+      "bytes": 18392,
+      "sha256": "13ff79d393cb232edd69237c950fd7605dfd55877465534d05123015986a9d35"
+    }
+  },
+  "historical_audit_sha256": "6d4a7f818d4b8ef417f8ca9b5826825fb9203a8ed9f34de81e41b7638026d355",
+  "baseline_sha256": "aba87b45e55f5ad66d94e0ff2515ee4ac39f44e4549b3182635b038b9db717da",
+  "fused_checkpoint_sha256": "17c4d44ab79c609b06bb707ba72e45fce16efb5c740d10893557b79e7081e7eb",
+  "cpu": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "torch": "2.9.1"
+  },
+  "cpu_benchmark": {
+    "sample_rows": 1024,
+    "batch_size": 32,
+    "threads": 4,
+    "seconds_per_trial": {
+      "original": [
+        5.160013414000787,
+        5.063138416002403,
+        5.041010331005964
+      ],
+      "fused_cls": [
+        4.959160335003617,
+        4.835505624001598,
+        4.854679830998066
+      ],
+      "packed": [
+        3.310671459999867,
+        3.345919541992771,
+        3.334233168994615
+      ]
+    },
+    "median_seconds": {
+      "original": 5.063138416002403,
+      "fused_cls": 4.854679830998066,
+      "packed": 3.334233168994615
+    },
+    "median_ms_per_title": {
+      "original": 4.944471109377346,
+      "fused_cls": 4.740898272459049,
+      "packed": 3.2560870790963037
+    },
+    "relative_reduction": {
+      "original": 0.0,
+      "fused_cls": 0.04117181239712686,
+      "packed": 0.3414690859612808
+    },
+    "relative_reduction_vs_fused_cls": 0.31319195393589216,
+    "prediction_mismatches": {
+      "original": [
+        0,
+        0,
+        0
+      ],
+      "fused_cls": [
+        0,
+        0,
+        0
+      ],
+      "packed": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "verification": {
+    "audit": {
+      "rows": 10000,
+      "seconds_cpu": 42.38433662800162,
+      "mean_ms": 4.238433662800162,
+      "changed_predictions": 0,
+      "accuracy": 0.7483
+    },
+    "calibration_holdout": {
+      "rows": 4930,
+      "seconds_cpu": 21.317334961000597,
+      "mean_ms": 4.3240030346857194,
+      "changed_predictions": 0,
+      "accuracy": 0.7365111561866126
+    },
+    "recent": {
+      "rows": 158,
+      "seconds_cpu": 0.7146691250000003,
+      "mean_ms": 4.5232223101265845,
+      "changed_predictions": 0,
+      "accuracy": 0.8734177215189873
+    },
+    "recent_strict": {
+      "rows": 176,
+      "seconds_cpu": 0.7899119159992551,
+      "mean_ms": 4.488135886359404,
+      "changed_predictions": 0,
+      "accuracy": 0.7272727272727273
+    },
+    "recent_near": {
+      "rows": 196,
+      "seconds_cpu": 0.9024129159988661,
+      "mean_ms": 4.604147530606459,
+      "changed_predictions": 0,
+      "accuracy": 0.7397959183673469
+    },
+    "index_hits": {
+      "rows": 256,
+      "changed_predictions": 0
+    },
+    "interleaved_hits_and_misses": {
+      "rows": 256,
+      "changed_predictions": 0
+    }
+  },
+  "scope": "Local CPU measurements. Benchmarked against the original Fox-to-NBC single-direction package."
+}

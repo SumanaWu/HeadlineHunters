@@ -18,5 +18,8 @@ experiments/
 *.log
 *.tmp
 !submission/v6_release/model.pt
+!submission/v7/model.pt
+/submission/v7_*/
+/submission/v9_accuracy/
 !data/v6_reproduction/selected_run/control_tail.pt
 !data/v6_reproduction/selected_run/treatment_tail.pt

@@ -1,8 +1,19 @@
 # HeadlineHunters · CIS 5190 Project B
 
-HeadlineHunters (Group **151595**) identifies **Fox News** or **NBC News** from the cleaned headline portion of a URL. The final **indexed v6** scored **98.5250%** (7,882 of 8,000) in **9.145 seconds** of CPU inference on the course evaluation.
+HeadlineHunters (Group **151595**) identifies **Fox News** or **NBC News** from the cleaned headline portion of a URL. **v7** is the final repository release. The previous **indexed v6** scored **98.5250%** (7,882 of 8,000) in **9.145 seconds** of CPU inference on the course evaluation.
 
 [Official course leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier) · [Published course dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Five-page report](output/report/Project_B_Report_DRAFT.pdf)
+
+## Final v7 release
+
+v7 uses the single-direction Fox-to-NBC classifier with fused Q/K/V projections, a CLS-only final encoder output, and linear layers that skip padding. In a local four-thread CPU benchmark with batches of 32, median inference dropped from **4.94 to 3.26 ms per headline** across the same 1,024 headlines, a **34.15%** reduction. All **15,972 prediction checks** matched the original single-direction model, including the historical Audit set (**74.83% accuracy**). The benchmark and Audit figures are local.
+
+```sh
+git lfs pull --include="submission/v7/model.pt" --exclude=""
+python -B pipeline/verify_v7_release.py
+```
+
+The verifier checks all three release files and loads the CPU checkpoint using the course evaluator. To replay the historical Audit, pass `--audit-csv data/frozen_corpus/audit.csv` after retrieving the pinned dataset. [v7 files](submission/v7/) · [v7 verification and benchmark](results/v7_release_manifest.json)
 
 ## How the model improved
 
@@ -32,6 +43,8 @@ On macOS ARM64, install `requirements.lock.txt` in place of the two Windows depe
 
 ## Course deliverables
 
-- **Model.** Fetch and verify the three release files. For formal submission, confirm the course team's guidance on the inherited exact-match index, then upload the files together under Group ID **151595**, alias **HeadlineHunters**. [v6 model, preprocessing and weight](submission/v6_release/) · [Release hashes](results/release_manifest.json) · [Course leaderboard and submission portal](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)
+- **Model.** Fetch and verify the three v7 release files. For formal submission, confirm the course team's guidance on the inherited exact-match index, then upload the files together under Group ID **151595**, alias **HeadlineHunters**. [Final v7 package](submission/v7/) · [v7 release hashes](results/v7_release_manifest.json) · [Historical v6 package](submission/v6_release/) · [Course leaderboard and submission portal](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)
 - **Public dataset.** The course-required dataset is published on Hugging Face Datasets. It includes the frozen corpus, the v6 training selections and evaluation groups, and the earlier split used for overlap exclusion. [Dataset repository and files](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Data guide](data/README.md)
 - **Report, code, and demo.** Submit the five-page report, code link or archive, and team demo video through Gradescope. [Report PDF](output/report/Project_B_Report_DRAFT.pdf) · [LaTeX source](output/report/Project_B_Report_DRAFT.tex) · [Pipeline and full reproduction](pipeline/README.md) · [Course evaluator](eval/eval_project_b.py)
+
+The research pipeline includes the v7 article-mix comparison, the v8 DeBERTa fusion, and the v9 recall-constrained fusion. Running the research scripts recreates local outputs under the Git-ignored `experiments/` directory. [Research commands](pipeline/README.md#v7-训练与评估)
