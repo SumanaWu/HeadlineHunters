@@ -21,11 +21,10 @@ Yongyan Zhou \hfill \texttt{yongyanz@engineering.upenn.edu}\\
 Jiayi Pan \hfill \texttt{jiayipan@engineering.upenn.edu}
 
 \section{Task, data collection, and evaluation design}
-Our task is to distinguish Fox News from NBC News using only the cleaned
-headline in a URL. The released v6 system reached \textbf{98.5250\% accuracy}
-at \textbf{9.145 seconds} of CPU inference on the course's fixed 8,000-headline
-evaluation. The course baseline, a small neural network, scored 75.50\%.
-V6 retains the compact v5 title index and improves the classifier used on misses.
+We distinguish Fox News from NBC News using the cleaned headline in a URL.
+V7 reached \textbf{98.56\% accuracy} on 8,000 official examples, with
+\textbf{7.95 seconds} of total inference and \textbf{0.99 ms} per headline.
+The course neural baseline scored 75.50\%.
 
 \paragraph{Collection and cleaning.}
 Starting with 4,800 course links, we collected article and media links from
@@ -51,6 +50,7 @@ v4 & 831,621 & 897,822 & Three grouped sets of 10,000 \\
 v5 A & 1,174,976 & 1,241,173 & New calibration, Dev, and Audit \\
 v5 B & +197,534 Fox & 1,438,545 & A holdouts, fixed fallback \\
 v6 & 16,384 sampled & 1,241,173 & Frozen A data and index \\
+v7 & 16,384 sampled & 1,241,173 & Frozen A; grouped calibration \\
 \bottomrule
 \end{tabular}
 
@@ -65,9 +65,9 @@ measures historical comparison. The official hidden set remained
 outside these development steps.
 
 \paragraph{Published data.}
-The v6 dataset includes the four frozen corpus CSVs, the matched training and
-diagnostic selections, and the earlier split used to exclude overlapping
-groups. The manifests record the data revision and SHA-256 hashes.
+The published dataset includes the four frozen corpus CSVs, matched training
+and diagnostic selections, and the earlier split used to exclude overlapping
+groups. Manifests record the revision and SHA-256 hashes.
 \href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/aab5016ad494f1bd1830d866eb92417bebf9b217}{HeadlineHunters v6 dataset and frozen inputs}.
 
 \clearpage
@@ -102,68 +102,62 @@ The cohort paired Fox articles with mainly NBC videos, motivating the
 matched article/video comparison on the next page.
 
 \clearpage
-\section{Final v6 model: a controlled BERT adaptation}
+\section{Final v7 model}
 \paragraph{Two-stage inference.}
-The released system receives one cleaned headline per CSV row and preserves input
-order. It first looks up the string in the frozen 1,241,173-key compact public
-index. It sends misses to the distilled BERT-base classifier and word TF--IDF
-Linear SVM. The v5 Logistic Regression fusion combines their margins.
-The index, headline preprocessing, SVM, and fusion are byte-identical to
-the v5 release. All 20 changed weight tensors belong to BERT's last block,
-pooler, and classifier. The first 11 BERT blocks are frozen.
+V7 preserves input order and checks the inherited 1,241,173-title index.
+On misses, it combines BERT with a word TF--IDF linear SVM. A two-tier format
+gate reduces the SVM contribution to half for video-like titles and to a
+quarter when the format score is stronger and the first decision is close to
+the boundary. When BERT and the SVM disagree, a calibrated rule can change a
+Fox prediction to NBC.
 
 \paragraph{Matched training mixtures.}
-Both arms started with the same v5 weights and used 16,384 public titles,
-one per connected group, with 8,192 from each publisher. The released mixture
-used 8,192 Fox ordinary articles, 2,048 NBC ordinary articles, and 6,144 NBC
-videos. The comparison replaced 4,096 NBC videos with length-matched NBC
-articles. The same title-length quotas, seed 42, batch size 32, and 512 updates
-isolated the format change. Training used AdamW~\cite{loshchilov2019} at \(2\times10^{-5}\), weight
-decay 0.01, and gradient clipping at 1.0. Both arms reused the frozen prefix
-cache and excluded the historical holdout and prior split groups from adaptation.
+Both v7 arms started from the v6 weights and used 16,384 public titles,
+one per connected group and 8,192 per publisher. The selected mix used
+8,192 Fox articles, 2,048 NBC articles, and 6,144 NBC videos. The other arm
+replaced all 6,144 NBC videos with length-matched NBC articles. Both froze
+the first 11 BERT blocks and trained the final block, pooler, and classifier
+for 512 updates using batch size 32, seed 42, and
+AdamW~\cite{loshchilov2019} at \(2\times10^{-5}\). Dev selected the mix.
 
 \smallskip
 \noindent\begin{tabular}{@{}p{2.26in}rrr@{}}
 \toprule
-Historical local evaluation & v5 compact & v6 article-heavy & v6 released \\
+Local evaluation before gating & v6 reference & v7 articles & v7 selected mix \\
 \midrule
-v5 Dev, 10,000 lookup misses & 68.84\% & 69.01\% & \textbf{72.33\%} \\
-v5 Audit, 10,000 lookup misses & 70.98\% & 70.38\% & \textbf{72.02\%} \\
-A Train article probe (lookup off) & 89.30\% & 89.60\% & 85.90\% \\
+Historical Dev (10,000) & 72.33\% & 61.87\% & \textbf{72.97\%} \\
+Historical Audit (10,000) & 72.02\% & --- & \textbf{72.67\%} \\
+Recent article probe (158) & 89.87\% & 92.41\% & 87.34\% \\
 \bottomrule
 \end{tabular}
 
-\paragraph{Paired comparison with v5.}
-Both historical splits had zero exact hits. For each title, we recorded
-whether v6 corrected an error or turned a correct v5 answer into an error.
-We resampled connected headline groups to estimate uncertainty in the
-accuracy difference.
+\paragraph{Paired comparison with v6.}
+Both historical splits had zero exact hits. Dev compares the selected v7
+training mix with v6. Audit compares the final v7 package with v6.
+Intervals use 10,000 bootstrap resamples of connected title groups.
 
 \smallskip
 \noindent\begin{tabular}{@{}lrrrr@{}}
 \toprule
 Cohort & Corrections & New errors & Net correct & 95\% interval (pp) \\
 \midrule
-v5 Dev & 830 & 481 & +349 & $[+2.77,\,+4.22]$ \\
-v5 Audit & 617 & 513 & +104 & $[+0.38,\,+1.71]$ \\
+Historical Dev & 216 & 152 & +64 & $[+0.27,\,+1.02]$ \\
+Historical Audit & 566 & 285 & +281 & $[+2.24,\,+3.39]$ \\
 \bottomrule
 \end{tabular}
 
-The A Train article probe was group-disjoint from adaptation and present in
-the frozen index. With lookup bypassed, the article-heavy arm scored
-3.70 percentage points higher than the released arm on that probe.
-The released arm scored 3.32 points higher on historical Dev and 1.64
-points higher on historical Audit. The format mix therefore changed which
-cohort benefited most from adaptation.
+On Audit, the first gate raised v7 accuracy from 72.67\% to 73.89\%.
+The second raised it to 74.48\%, and the one-way rule brought it to 74.83\%.
 
-\paragraph{Lookup ablation.}
-A separate 4,000-row workload mixed 2,000 known index hits with 2,000 misses.
-V5 and v6 gave identical predictions on all known hits. With the v6 index
-enabled and disabled, the v6 classifier made identical predictions on every
-known miss. On that controlled mix, accuracy was 85.90\% with lookup and
-78.85\% with lookup bypassed. At the known 50\% hit rate, the index added 282 correct predictions.
-Those gains came from the hit subset. Treat the mixed workload as a
-deployment diagnostic with known exposure. The official hit rate is unknown.
+\paragraph{Lookup verification.}
+V7 retained the v6 index. Its optimized CPU package matched the original
+v7 classifier on all 256 known-hit checks and all 256 checks in batches that
+interleaved hits and misses. The official hit rate is unknown.
+
+\paragraph{V7 CPU optimization.}
+The final package fuses Q/K/V projections, computes only the final
+\texttt{[CLS]} output, and skips padded positions in linear layers.
+Audit accuracy remained 74.83\% after these changes.
 
 \clearpage
 \section{Official accuracy and CPU deployment}
@@ -171,8 +165,9 @@ deployment diagnostic with known exposure. The official hit rate is unknown.
 \includegraphics[width=\linewidth]{v6_official_progression.pdf}
 \end{center}
 \noindent\textbf{Figure 1.} Panel A shows official accuracy milestones, including the
-course baseline. Panel B shows the net number of correct answers relative to
-compact v5 on the same 8,000-title course evaluation.
+course baseline. Panel B shows net correct answers relative to compact v5
+on the 8,000-title evaluation. The v7 count is inferred from the rounded
+leaderboard accuracy.
 
 \smallskip
 \noindent\begin{tabular}{@{}p{3.53in}rr@{}}
@@ -183,46 +178,49 @@ v4 retained & 97.3500\% & 13.98 s \\
 v5 A with new fusion & 98.3250\% & 9.90 s \\
 v5 A and B coverage, v4 fallback & 98.4875\% & 9.83 / 10.23 s \\
 v5 compact index & 98.4875\% & 9.041 s \\
-\textbf{v6 indexed BERT adaptation} & \textbf{98.5250\%} & \textbf{9.145 s} \\
+v6 indexed BERT adaptation & 98.5250\% & 9.145 s \\
 v6 calibrated character CNN & 98.4750\% & 9.626 s \\
 v6 BERT context correction & 98.5000\% & 9.144 s \\
+\textbf{v7 final release} & \textbf{98.56\%} & \textbf{7.95 s} \\
 \bottomrule
 \end{tabular}
 
 \paragraph{Why the final system was selected.}
 Extending v4 to the A index with the fallback fixed added 91 correct answers.
-With the A index fixed, the new v5 fusion gained 11.17 points on the
-historical Audit and lost 13 correct answers officially. B added index coverage
-with tied accuracy, and the compact representation shortened CPU time.
-V6 then fixed the A index and gained three correct answers over compact v5.
-Its context branch scored 74.18\% and 74.66\% on the historical Dev and Audit,
-and reached 98.5000\% officially. We selected the indexed adaptation by the
-highest official accuracy among the evaluated candidates. It averaged
-1.143 ms per official title versus 1.130 ms for compact v5. The official
-aggregate shows the score and latency differences. The individual hidden
-test decisions and the official lookup hit rate are unavailable.
+The v5 fusion gained 11.17 points on historical Audit and lost 13 correct
+officially. B added index coverage with tied accuracy, and the compact
+representation shortened inference. Among v6 variants, the indexed adaptation
+had the highest official accuracy. Its context branch scored 74.66\% on Audit
+and 98.5000\% officially. V7 raised the reported official accuracy to 98.56\%
+and reduced total inference time by approximately 13.1\% relative to v6.
+The \href{https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier}{leaderboard}
+lists the v7 submission at 12:31:12 UTC on December 2, 2026.
 
 \paragraph{CPU acceptance.}
-The package runs offline on CPU PyTorch 2.9.1.
-The files \texttt{model.py} and \texttt{preprocess.py} use a tensor-only
-\texttt{model.pt}. Strict loading verified all 209 tensors. Tests covered
-empty, Unicode, duplicate, and long titles, plus batch order.
-The official local Evaluator reproduced v6 Dev in 66.764 s and Audit in
-67.871 s on macOS ARM64, each for 10,000 lookup misses. The earlier compact
-v5 16,000-row all-miss cold tests took at most 114.25 s on Windows and
-121.75 s on Ubuntu. The released v6 official run was within the 420-second limit.
+The three-file package runs offline on CPU PyTorch 2.9.1. The v7 CPU
+optimizations matched the original v7 single-direction classifier in all
+15,972 local prediction checks. Historical Audit accuracy was 74.83\%
+on 10,000 titles. In a local ARM64 benchmark with 1,024 Audit titles, batches
+of 32, and four threads, the median time across three runs fell from 4.94 to
+3.26 ms per headline, a 34.15\% reduction against the unoptimized v7 classifier.
 
 \clearpage
+\begingroup
+\setlength{\parskip}{3pt}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {1.75ex \@plus .3ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
 \section{Conclusions and individual contributions}
-Growing the public index improved official v4--v5 accuracy. Holding that
-index fixed, v6 improved the fallback on both historical holdouts and gained
-three more correct official predictions.
+Index growth improved official v4--v5 accuracy. With the index fixed, v6
+improved the fallback, and v7 added format-aware fusion and faster CPU
+inference. V7 reached 98.56\% accuracy in 7.95 seconds of official inference.
 
 \paragraph{Limitations and artifacts.}
 The historical holdouts pair Fox articles with predominantly NBC videos.
-The official per-title outcomes and index coverage are unavailable.
-The \href{https://github.com/SumanaWu/HeadlineHunters}{team repository}
-contains the model and validation records. The public dataset is linked on p.~1.
+Official per-title outcomes and index coverage are unavailable. The
+\href{https://github.com/SumanaWu/HeadlineHunters}{repository} contains the model
+and validation records. The dataset is linked on p.~1.
 
 \subsection*{Individual contributions}
 \paragraph{Geyang Wu.}
@@ -240,17 +238,22 @@ from 98.4875\% to 98.5250\%, or three additional correct predictions out
 of 8,000. He also contributed to the video presentation.
 
 \paragraph{Jiayi Pan.}
-Created the Google Slides presentation and contributed to the video presentation.
+Developed v7's two-tier format gate and one-way Fox-to-NBC correction.
+She compared candidates on historical Audit and recent article and video
+cohorts, tracking recall for each publisher. She benchmarked fused Q/K/V,
+CLS-only output, and padding-aware computation, confirmed label parity
+across 15,972 prediction checks, and packaged the final v7 model. She created
+the Google Slides presentation and contributed to the video.
 
 \paragraph{Acknowledgment.}
 AI assistance was used for implementation, statistical readouts, and
 local release packaging.
 
 \begingroup
-\fontsize{9.5}{11}\selectfont
+\fontsize{9.5}{10.5}\selectfont
 \raggedright
 \begin{thebibliography}{9}
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{0pt}
 \setlength{\parsep}{0pt}
 \bibitem{wang2012}
 Sida Wang and Christopher D. Manning. 2012.
@@ -291,5 +294,6 @@ Ilya Loshchilov and Frank Hutter. 2019.
 Decoupled Weight Decay Regularization. \emph{ICLR}.
 \href{https://openreview.net/forum?id=Bkg6RiCqY7}{OpenReview Bkg6RiCqY7}.
 \end{thebibliography}
+\endgroup
 \endgroup
 \end{document}
