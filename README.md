@@ -2,7 +2,7 @@
 
 HeadlineHunters (Group **151595**) identifies **Fox News** or **NBC News** from the cleaned headline portion of a URL. **v7**, the final repository release, scored **98.56%** on 8,000 examples in **7.95 seconds** of total inference time. 
 
-[Official course leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier) · [Published course dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Five-page report](output/report/Project_B_Report_DRAFT.pdf)
+[Official course leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier) · [Published course dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Five-page report](output/report/Project_B_Report_DRAFT.pdf) · [Presentation Slides](https://docs.google.com/presentation/d/1ze7G7xJ67eU1OL6UmMT6mfUdmwMw0Ab6bKYTWKcL6Hc/edit?usp=sharing)
 
 
 ## How the model improved
