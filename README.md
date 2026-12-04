@@ -23,14 +23,14 @@ The team collected public Fox and NBC sitemap URLs, applied the course title-cle
 From the repository root with Python 3.12 and Git LFS, run the following on Windows PowerShell.
 
 ```powershell
-git lfs pull --include="submission/v7_release/model.pt" --exclude=""
+git lfs pull --include="submission/v7_release/model.pt,data/frozen_corpus/audit.csv" --exclude=""
 python -m pip install torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.windows.lock.txt
 python -X utf8 -B -m unittest discover -s tests -v
 python -X utf8 -B pipeline/verify_v7_release.py
 ```
 
-On macOS ARM64, install `requirements.lock.txt` in place of the two Windows dependency commands. For a full CPU replay, download `audit.csv` from the pinned dataset into `data/frozen_corpus/` and run `python -X utf8 -B pipeline/verify_v7_release.py --audit-csv data/frozen_corpus/audit.csv`. UTF-8 mode lets the course evaluator handle Unicode headlines consistently on Windows. Expected local accuracy on 10,000 historical Audit titles is **74.83%**. [Pinned dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/aab5016ad494f1bd1830d866eb92417bebf9b217)
+On macOS ARM64, install `requirements.lock.txt` in place of the two Windows dependency commands. For a full CPU replay, use the Audit CSV fetched through Git LFS and run `python -X utf8 -B pipeline/verify_v7_release.py --audit-csv data/frozen_corpus/audit.csv`. UTF-8 mode lets the course evaluator handle Unicode headlines consistently on Windows. Expected local accuracy on 10,000 historical Audit titles is **74.83%**. [Frozen corpus and v6 reference](data/README.md)
 
 ## Course deliverables
 

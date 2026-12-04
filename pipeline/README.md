@@ -13,22 +13,12 @@ The verifier checks the three release files, the course evaluator, strict CPU lo
 
 ## Reproduce the v7 BERT candidates
 
-Download the four frozen CSVs into `data/frozen_corpus/` and obtain the v6 starting package. The separate worktree requires a full clone. The commands below use a Unix shell or Git Bash.
+Fetch the four frozen CSVs and the v6 starting checkpoint from this repository with Git LFS. The v6 runtime files are part of the regular checkout.
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach ../HeadlineHunters-v6 d2114013b79178801308c86a7d274e23c1deb15d
-git -C ../HeadlineHunters-v6 lfs pull --include="submission/v6_release/model.pt" --exclude=""
-mkdir -p data/v6_release_reference data/frozen_corpus
-cp ../HeadlineHunters-v6/submission/v6_release/{model.py,preprocess.py,model.pt} data/v6_release_reference/
-
-dataset="https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026"
-revision="aab5016ad494f1bd1830d866eb92417bebf9b217"
-for split in train dev calibration audit; do
-  curl -fL "$dataset/resolve/$revision/$split.csv" -o "data/frozen_corpus/$split.csv" || break
-done
-
-python -B -m pipeline.v7.train_v7 train --device cpu
-python -B -m pipeline.v7.train_v7 evaluate
+git lfs pull --include="submission/v7_release/model.pt,data/frozen_corpus/*.csv,data/v6_release_reference/model.pt" --exclude=""
+python -X utf8 -B -m pipeline.v7.train_v7 train --device cpu
+python -X utf8 -B -m pipeline.v7.train_v7 evaluate
 ```
 
 Training updates only the final BERT block, pooler, and classifier. Dev selects between the matched arms, then the historical Audit compares the winner with v6. For repeat runs, choose a new `--run-dir` for both commands and a new `--output` for evaluation.

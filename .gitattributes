@@ -4,4 +4,8 @@ submission/v7_release/model.pt filter=lfs diff=lfs merge=lfs -text
 submission/v7_release/model.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 submission/v7_release/preprocess.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 data/v7_training_manifest.json text eol=lf
+data/frozen_corpus/*.csv filter=lfs diff=lfs merge=lfs -text
+data/v6_release_reference/model.pt filter=lfs diff=lfs merge=lfs -text
+data/v6_release_reference/model.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+data/v6_release_reference/preprocess.py -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 eval/eval_project_b.py text eol=lf
