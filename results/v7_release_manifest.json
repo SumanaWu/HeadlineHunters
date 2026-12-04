@@ -1,6 +1,6 @@
 {
   "release": "HeadlineHunters v7",
-  "directory": "submission/v7",
+  "directory": "submission/v7_release",
   "files": {
     "model.pt": {
       "bytes": 473552203,
@@ -123,5 +123,7 @@
       "changed_predictions": 0
     }
   },
-  "scope": "Local CPU measurements. Benchmarked against the original Fox-to-NBC single-direction package."
+  "scope": "Local CPU measurements. Benchmarked against the original Fox-to-NBC single-direction package.",
+  "evaluator_sha256": "041655c38d246a4ff35d823b1f9df6ea8db97d9ff720fcb44136ca22b1f77921",
+  "training_manifest_sha256": "65aa74b1f889526b359e3abd7edfe0fa8223e355e234f31e0f66eba1d061d3c0"
 }

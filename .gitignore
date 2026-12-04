@@ -8,7 +8,7 @@ __pycache__/
 .local-archive/
 data/*
 !data/README.md
-!data/v6_reproduction/
+!data/v7_training_manifest.json
 experiments/
 *.pt
 *.pth
@@ -17,9 +17,6 @@ experiments/
 *.npz
 *.log
 *.tmp
-!submission/v6_release/model.pt
-!submission/v7/model.pt
 /submission/v7_*/
-/submission/v9_accuracy/
-!data/v6_reproduction/selected_run/control_tail.pt
-!data/v6_reproduction/selected_run/treatment_tail.pt
+!/submission/v7_release/
+!submission/v7_release/model.pt

@@ -1,12 +1,10 @@
 import csv
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
-from train_v7 import compare, historical_rows, load_module, ROOT
-from v7_data import article_rows, check_article_overlap, clean_title, training_samples
+from pipeline.v7.train_v7 import compare, historical_rows, load_module, ROOT
+from pipeline.v7.v7_data import article_rows, check_article_overlap, clean_title, training_samples
 
 
 class V7Tests(unittest.TestCase):

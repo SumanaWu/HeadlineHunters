@@ -1,4 +1,4 @@
-# V6 CPU inference lock from news312 on macOS ARM64 with Python 3.12.
+# CPU inference lock from news312 on macOS ARM64 with Python 3.12.
 # This is the dependency closure for the release verifier and Evaluator.
 
 cloudpickle==3.1.3

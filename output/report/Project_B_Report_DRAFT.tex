@@ -66,10 +66,10 @@ measures historical comparison. The official hidden set remained
 outside these development steps.
 
 \paragraph{Published data.}
-The published dataset includes the four frozen corpus CSVs, matched training
-and diagnostic selections, and the earlier split used to exclude overlapping
-groups. Manifests record the revision and SHA-256 hashes.
-\href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/aab5016ad494f1bd1830d866eb92417bebf9b217}{HeadlineHunters v6 dataset and frozen inputs}.
+The public dataset contains the four frozen corpus CSVs and the earlier v6
+selections and split records. V7 draws its training selections from the same
+corpus. Manifests record the revision and SHA-256 hashes.
+\href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/aab5016ad494f1bd1830d866eb92417bebf9b217}{Published HeadlineHunters corpus reused by v7}.
 
 \clearpage
 \section{Model development and exploratory comparisons}
@@ -163,7 +163,7 @@ Audit accuracy remained 74.83\% after these changes.
 \clearpage
 \section{Official accuracy and CPU deployment}
 \begin{center}
-\includegraphics[width=\linewidth]{v6_official_progression.pdf}
+\includegraphics[width=\linewidth]{v7_official_progression.pdf}
 \end{center}
 \noindent\textbf{Figure 1.} Panel A shows official accuracy milestones, including the
 course baseline. Panel B shows net correct answers relative to compact v5

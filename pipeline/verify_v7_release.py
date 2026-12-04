@@ -5,12 +5,13 @@ from pathlib import Path
 
 import torch
 
-from train_v7 import ROOT, checked, load_module
-from verify_release import read_json
+from v7.paths import EVALUATOR, RELEASE_MANIFEST, ROOT, TRAINING_MANIFEST, checked, read_json
+from v7.train_v7 import load_module
 
 
 def verify(audit_csv):
-    manifest = read_json(ROOT / 'results/v7_release_manifest.json')
+    manifest = read_json(RELEASE_MANIFEST)
+    checked(TRAINING_MANIFEST, manifest['training_manifest_sha256'])
     folder = ROOT / manifest['directory']
     for name, item in manifest['files'].items():
         path = folder / name
@@ -18,9 +19,8 @@ def verify(audit_csv):
             raise ValueError(f'{name}: unexpected size; run git lfs pull for the v7 weight')
         checked(path, item['sha256'])
 
-    evaluator_path = ROOT / 'eval/eval_project_b.py'
-    v6_manifest = read_json(ROOT / 'results/release_manifest.json')
-    checked(evaluator_path, v6_manifest['frozen_inputs']['eval/eval_project_b.py'])
+    evaluator_path = EVALUATOR
+    checked(evaluator_path, manifest['evaluator_sha256'])
     evaluator = load_module(evaluator_path, 'v7_course_evaluator')
     code = evaluator._dynamic_import(str(folder / 'model.py'), 'published_v7_model')
     preprocess = evaluator._dynamic_import(str(folder / 'preprocess.py'), 'published_v7_preprocess')

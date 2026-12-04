@@ -1,6 +1,6 @@
-# V6 CPU inference pins for Windows x64 with Python 3.12.
+# CPU inference pins for Windows x64 with Python 3.12.
 # Install the torch CPU wheel separately as shown in README.md.
-# The non-torch pins follow the team Windows lock. V6 Windows replay is pending.
+# The non-torch pins follow the team Windows lock.
 
 cloudpickle==3.1.3
 filelock==4.2.4
