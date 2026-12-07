@@ -2,7 +2,7 @@
 
 HeadlineHunters (Group **151595**) identifies **Fox News** or **NBC News** from the cleaned headline portion of a URL. The final **v7** release recorded **98.56%** official accuracy on 8,000 titles in **7.95 seconds** of CPU inference.
 
-[Official leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier) · [Published course dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Five-page report](output/report/Project_B_Report_DRAFT.pdf) · [Presentation slides](https://docs.google.com/presentation/d/1ze7G7xJ67eU1OL6UmMT6mfUdmwMw0Ab6bKYTWKcL6Hc/edit?usp=sharing)
+[Official leaderboard](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier) · [Published course dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Final report](output/report/Project_B_Report.pdf) · [Presentation slides](https://docs.google.com/presentation/d/1ze7G7xJ67eU1OL6UmMT6mfUdmwMw0Ab6bKYTWKcL6Hc/edit?usp=sharing)
 
 ## How the model improved
 
@@ -36,4 +36,4 @@ On macOS ARM64, install `requirements.lock.txt` in place of the two Windows depe
 
 - **Model.** The three v7 submission files go together under Group ID **151595**, alias **HeadlineHunters**. Follow the course guidance on the inherited lookup index. [Release package](submission/v7_release/) · [Release manifest](results/v7_release_manifest.json) · [Course submission portal](https://huggingface.co/spaces/cis5190-fall26/NewsHeadlineClassifier)
 - **Data.** The published corpus already contains the four CSVs used by v7. The BERT and format-gate training selections can be regenerated from those files. [Published dataset](https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/main) · [Data guide](data/README.md)
-- **Report, code, and demo.** Use the report, repository link or code archive, and team video for Gradescope. [PDF](output/report/Project_B_Report_DRAFT.pdf) · [LaTeX](output/report/Project_B_Report_DRAFT.tex) · [v7 pipeline](pipeline/README.md) · [Course evaluator](eval/eval_project_b.py)
+- **Report, code, and demo.** Use the report, repository link or code archive, and team video for Gradescope. [PDF](output/report/Project_B_Report.pdf) · [LaTeX](output/report/Project_B_Report.tex) · [v7 pipeline](pipeline/README.md) · [Course evaluator](eval/eval_project_b.py)

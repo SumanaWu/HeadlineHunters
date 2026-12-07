@@ -66,10 +66,10 @@ measures historical comparison. The official hidden set remained
 outside these development steps.
 
 \paragraph{Published data.}
-The public dataset contains the four frozen corpus CSVs and the earlier v6
-selections and split records. V7 draws its training selections from the same
-corpus. Manifests record the revision and SHA-256 hashes.
-\href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026/tree/aab5016ad494f1bd1830d866eb92417bebf9b217}{Published HeadlineHunters corpus reused by v7}.
+The public dataset contains the four frozen corpus CSVs and the reconstructed
+v7 training selections. The manifests record the source revision, random seeds,
+and SHA-256 hashes.
+\href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026}{HeadlineHunters dataset on Hugging Face}.
 
 \clearpage
 \section{Model development and exploratory comparisons}
@@ -147,8 +147,13 @@ Historical Audit & 566 & 285 & +281 & $[+2.24,\,+3.39]$ \\
 \bottomrule
 \end{tabular}
 
-On Audit, the first gate raised v7 accuracy from 72.67\% to 73.89\%.
-The second raised it to 74.48\%, and the one-way rule brought it to 74.83\%.
+\paragraph{Routing calibration and ablations.}
+The format classifier learned to distinguish NBC article and video titles
+from the frozen training pool. Calibration was split by title group to fit
+the routing policies and check them on held-out groups. The released
+Fox-to-NBC correction uses a threshold of 0.65. On Audit, the first gate
+raised v7 accuracy from 72.67\% to 73.89\%. The second raised it to 74.48\%,
+and the one-way correction brought it to 74.83\%.
 
 \paragraph{Lookup verification.}
 V7 retained the v6 index. Its optimized CPU package matched the original
@@ -204,6 +209,7 @@ optimizations matched the original v7 single-direction classifier in all
 on 10,000 titles. In a local ARM64 benchmark with 1,024 Audit titles, batches
 of 32, and four threads, the median time across three runs fell from 4.94 to
 3.26 ms per headline, a 34.15\% reduction against the unoptimized v7 classifier.
+The final official run was within the course's 420-second CPU limit.
 
 \clearpage
 \begingroup
@@ -217,15 +223,24 @@ Index growth improved official v4--v5 accuracy. With the index fixed, v6
 improved the fallback, and v7 added format-aware fusion and faster CPU
 inference. V7 reached 98.56\% accuracy in 7.95 seconds of official inference.
 
-\paragraph{Limitations and artifacts.}
-The historical holdouts pair Fox articles with predominantly NBC videos.
-Official per-title outcomes and index coverage are unavailable. The
-\href{https://github.com/SumanaWu/HeadlineHunters}{repository} contains the model
-and validation records. The dataset is linked on p.~1.
+\paragraph{Limitations.}
+The historical holdouts pair Fox articles with predominantly NBC videos,
+so gains on lookup misses may depend on the mix of formats. The article-only
+training arm performed best on the recent article probe but lost accuracy on
+historical Dev. The probe is a separate, smaller diagnostic and cannot
+estimate the official test distribution. Official per-title outcomes and
+index coverage are unavailable.
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/SumanaWu/HeadlineHunters}{project repository}
+provides the checkpoint, preprocessing, course evaluator, and checksums.
+The published model can replay the frozen Audit without retraining.
+Repeating the full packaging comparisons requires the recent diagnostics
+and per-title reference predictions. The public dataset is linked on p.~1.
 
 \subsection*{Individual contributions}
 \paragraph{Geyang Wu.}
-Led Fox and NBC data collection and cleaning, lexical and neural model
+Led Fox and NBC data collection and cleaning, lexical and neural
 comparisons, teacher--student distillation, and BERT/SVM fusion. Built the
 compact public-title index and led CPU acceptance, integration, and reporting.
 These iterations raised official accuracy from the 75.50\% course baseline to
@@ -240,16 +255,16 @@ of 8,000. He also contributed to the video presentation.
 
 \paragraph{Jiayi Pan.}
 Developed v7's two-tier format gate and one-way Fox-to-NBC correction.
-She compared candidates on historical Audit and recent article and video
-cohorts, tracking recall for each publisher. She benchmarked fused Q/K/V,
-CLS-only output, and padding-aware computation, confirmed label parity
-across 15,972 prediction checks, and packaged the final v7 model. She created
-the Google Slides presentation and contributed to the video.
+Compared historical and recent cohorts, benchmarked the CPU optimizations,
+and verified prediction parity across 15,972 checks. Packaged the final v7
+model, created the Google Slides presentation, and contributed to the video.
 
 \paragraph{Acknowledgment.}
-AI assistance was used for implementation, statistical readouts, and
-local release packaging.
+We used AI assistance primarily to research candidate models, brainstorm modeling
+approaches, and help write the web-scraping code used to collect the dataset.
 
+\endgroup
+\clearpage
 \begingroup
 \fontsize{9.5}{10.5}\selectfont
 \raggedright
@@ -295,6 +310,5 @@ Ilya Loshchilov and Frank Hutter. 2019.
 Decoupled Weight Decay Regularization. \emph{ICLR}.
 \href{https://openreview.net/forum?id=Bkg6RiCqY7}{OpenReview Bkg6RiCqY7}.
 \end{thebibliography}
-\endgroup
 \endgroup
 \end{document}
