@@ -1,32 +1,89 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{graphicx,booktabs}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathtools,bbm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{algorithmicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks,linkcolor=blue]{hyperref}
+\usepackage[noabbrev]{cleveref}
+\usepackage{courier}
+\usepackage{enumitem}
+\usepackage[parfill]{parskip}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{xcolor}
+
+
+
+\setlist[itemize]{itemsep=.01cm, topsep=.01cm}
+\setlist[enumerate]{itemsep=.01cm, topsep=.01cm}
+
+
+\oddsidemargin 0in
+\evensidemargin 0in
+\textwidth 6.5in
+\topmargin -0.5in
+\textheight 9.0in
+\setlength{\parskip}{8pt}
+
+\newcommand{\head}[4]{
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{ \vbox{ \hbox to 6.28in
+{CIS 4190/5190: Applied Machine Learning \hfill #1}
+\vspace{4mm}
+\hbox to 6.28in
+{\hspace{2.5in}\large\bf\mbox{#2}}
+\vspace{4mm}
+\hbox to 6.28in
+{{\it #3 \hfill #4}}
+}}
+\end{center}
+}
+
+
+
+% Report tables and PDF metadata.
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.12}
 \hypersetup{pdftitle={HeadlineHunters: News Source Classification},
   pdfauthor={Geyang Wu, Yongyan Zhou, Jiayi Pan}}
 
 \begin{document}
-\begin{center}
-    {\Large\bfseries CIS 4190/5190: Applied Machine Learning}\\[4pt]
-    {\large Fall 2026 Final Project}\\[8pt]
-    {\Large\bfseries HeadlineHunters News Source Classification}\\[5pt]
-    {\normalsize Project B (Track 2) \enspace|\enspace Group 151595
-    \enspace|\enspace \href{https://github.com/SumanaWu/HeadlineHunters}{GitHub repository}}
-\end{center}
-\noindent Geyang Wu \hfill \texttt{geyangwu@engineering.upenn.edu}\\
-Yongyan Zhou \hfill \texttt{yongyanz@engineering.upenn.edu}\\
-Jiayi Pan \hfill \texttt{jiayipan@engineering.upenn.edu}
+\head{Fall 2026}{HeadlineHunters News Source Classification}
+  {Team Members: Geyang Wu, Yongyan Zhou, Jiayi Pan}{Project: News Source}
 
-\section{Task, data collection, and evaluation design}
+\section{Introduction}
 We distinguish Fox News from NBC News using the cleaned headline in a URL.
 V7 reached \textbf{98.56\% accuracy} on 8,000 official examples, with
 \textbf{7.95 seconds} of total inference and \textbf{0.99 ms} per headline.
 The course neural baseline scored 75.50\%.
 
+V7 first checks an index of normalized public headlines. On index misses, it
+combines BERT's contextual predictions with a word-level SVM and adjusts their
+relative weight when a headline resembles a video title. We used grouped
+holdouts to test this fallback independently of the exact-match index.
+
+Project B (Track 2) \enspace|\enspace Group 151595%
+\footnote{\raggedright Team contacts:
+Geyang~Wu~(\texttt{geyangwu@engineering.upenn.edu}),
+Yongyan~Zhou~(\texttt{yongyanz@engineering.upenn.edu}), and
+Jiayi~Pan~(\texttt{jiayipan@engineering.upenn.edu}).\par}%
+\enspace|\enspace \href{https://github.com/SumanaWu/HeadlineHunters}{GitHub repository}
+\enspace|\enspace \href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026}{Hugging Face dataset}
+
+\section{Core Components}
+\subsection{Task, data collection, and evaluation design}
+\label{sec:data}
 \paragraph{Collection and cleaning.}
 Starting with 4,800 course links, we collected article and media links from
 Fox News and NBC News public sitemaps. We followed sitemap indexes, cached XML,
@@ -72,38 +129,8 @@ and SHA-256 hashes.
 \href{https://huggingface.co/datasets/SumanaWu/headlinehunters-cis5190-news-source-fall2026}{HeadlineHunters dataset on Hugging Face}.
 
 \clearpage
-\section{Model development and exploratory comparisons}
-We tested lexical cues with NB--SVM~\cite{wang2012} and contextual cues with
-BERT, DistilBERT, DeBERTaV3, RoBERTa, and
-ELECTRA~\cite{devlin2019,sanh2019,he2023,liu2019,clark2020}.
-The table identifies the evaluation cohort for each result.
-
-\smallskip
-\noindent\begin{tabular}{@{}p{1.37in}p{\dimexpr\linewidth-1.37in-2\tabcolsep\relax}@{}}
-\toprule
-{\raggedright Model direction\par} & Motivation and evidence \\
-\midrule
-{\raggedright Course neural baseline\par} & Establish the task benchmark. Official accuracy was 75.50\%. \\
-{\raggedright Lexical classifiers\par} & Word and character TF--IDF, Logistic Regression, Linear SVM, and NB--SVM tested sparse style cues. The starter-weighted SVM reached 84.0625\% officially. V5 word and character SVMs reached 73.54\% and 72.17\% on v5 Dev. \\
-{\raggedright DistilBERT and early fusion\par} & A compact encoder and word-SVM fusion captured different signals and reached 89.50\% officially after refitting. \\
-{\raggedright V4 teachers and students\par} & DeBERTa and RoBERTa teachers and DistilBERT and BERT students explored the accuracy--cost trade-off. V4 retained a distilled BERT student and word-SVM margins combined by Logistic Regression. With its exact index, the system reached 97.3500\% officially. \\
-{\raggedright V5 teacher and fusion\par} & The expanded DeBERTa teacher reached 82.27\% on v5 Dev. With matched 200,000-title student training, distillation raised one seed from 80.12\% to 80.90\%. Calibrated BERT/SVM fusion reached 81.28\%. \\
-{\raggedright Character, pooled, and media variants\par} & Character SVM scaling added 0.036 points on grouped fusion validation. Pooled BERT and DistilBERT gains on reused Dev reversed on two audits. A gated media specialist improved a locked 3,200-title media-heavy cohort from 68.81\% to 70.72\%. \\
-{\raggedright ELECTRA and selective routes\par} & ELECTRA-small with a lexical model offered a faster fallback, scoring 84.22\% versus the original fallback's 86.25\% on Historical Test. Selective fusion and hard-example adaptation showed cross-domain trade-offs. \\
-{\raggedright Adaptive fusion and quantization\par} & Polynomial and histogram-boosted fusion produced small exploratory gains. Dynamic INT8 reduced v4 Dev accuracy from 89.34\% to 88.91\%, so the release stayed in FP32. \\
-{\raggedright V6 residual branches\par} & Word/character residual training improved Calibration while reducing Fox recall. The calibrated CNN and BERT context head were evaluated as alternatives to the released v6 tail. Their official outcomes are on p.~4. \\
-\bottomrule
-\end{tabular}
-
-\paragraph{What the errors showed.}
-On v4 Dev, titles of at most ten words accounted for 1,020 of 1,066 errors.
-Both fallback classifiers missed 599 of those short titles. On the 3,200-title
-media cohort, the gated specialist corrected 107 errors and introduced 46.
-The cohort paired Fox articles with mainly NBC videos, motivating the
-matched article/video comparison on the next page.
-
-\clearpage
-\section{Final v7 model}
+\subsection{Final v7 model}
+\label{sec:final-model}
 \paragraph{Two-stage inference.}
 V7 preserves input order and checks the inherited 1,241,173-title index.
 On misses, it combines BERT with a word TF--IDF linear SVM. A two-tier format
@@ -111,6 +138,12 @@ gate reduces the SVM contribution to half for video-like titles and to a
 quarter when the format score is stronger and the first decision is close to
 the boundary. When BERT and the SVM disagree, a calibrated rule can change a
 Fox prediction to NBC.
+
+The compact index stores sorted UTF-8 titles and their labels. Inference
+looks up each title by binary search, batches the misses in groups of up to
+32, and writes the fallback predictions back to their original positions.
+On that path, fusion uses the BERT logit difference and the signed SVM margin
+as its two source-classification scores.
 
 \paragraph{Matched training mixtures.}
 Both v7 arms started from the v6 weights and used 16,384 public titles,
@@ -147,6 +180,10 @@ Historical Audit & 566 & 285 & +281 & $[+2.24,\,+3.39]$ \\
 \bottomrule
 \end{tabular}
 
+Both intervals favor v7 on the historical cohorts. The Audit gain measures
+the combined effect of fine-tuning and routing. The Dev comparison measures
+the gain after fine-tuning on the selected mixture and before routing.
+
 \paragraph{Routing calibration and ablations.}
 The format classifier learned to distinguish NBC article and video titles
 from the frozen training pool. Calibration was split by title group to fit
@@ -164,9 +201,13 @@ interleaved hits and misses. The official hit rate is unknown.
 The final package fuses Q/K/V projections, computes only the final
 \texttt{[CLS]} output, and skips padded positions in linear layers.
 Audit accuracy remained 74.83\% after these changes.
+The final-layer classification token still attends to all real tokens in its
+headline. The attention mask retains the same valid positions when the linear
+projections run on packed tokens.
 
 \clearpage
-\section{Official accuracy and CPU deployment}
+\subsection{Official accuracy and CPU deployment}
+\label{sec:official}
 \begin{center}
 \includegraphics[width=\linewidth]{v7_official_progression.pdf}
 \end{center}
@@ -211,14 +252,59 @@ of 32, and four threads, the median time across three runs fell from 4.94 to
 3.26 ms per headline, a 34.15\% reduction against the unoptimized v7 classifier.
 The final official run was within the course's 420-second CPU limit.
 
+\paragraph{Where the local speedup came from.}
+Fusing the projections and computing only the final classification-token
+output brought median latency to 4.74 ms per title. Packing real tokens
+brought it from 4.74 to 3.26 ms, a further 31.3\% reduction in the same
+benchmark. The local comparison uses unoptimized v7 as its reference, and
+the official comparison uses indexed v6.
+
 \clearpage
-\begingroup
-\setlength{\parskip}{3pt}
-\makeatletter
-\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
-  {1.75ex \@plus .3ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
-\makeatother
-\section{Conclusions and individual contributions}
+\section{Exploratory Components}
+\subsection{Model development and exploratory comparisons}
+We tested lexical cues with NB--SVM~\cite{wang2012} and contextual cues with
+BERT, DistilBERT, DeBERTaV3, RoBERTa, and
+ELECTRA~\cite{devlin2019,sanh2019,he2023,liu2019,clark2020}.
+The table identifies the evaluation cohort for each result.
+
+\smallskip
+{\centering
+\begin{tabular}{@{}p{1.37in}p{\dimexpr\linewidth-1.37in-2\tabcolsep\relax}@{}}
+\toprule
+{\raggedright Model direction\par} & Motivation and evidence \\
+\midrule
+{\raggedright Course neural baseline\par} & Establish the task benchmark. Official accuracy was 75.50\%. \\
+{\raggedright Lexical classifiers\par} & Word and character TF--IDF, Logistic Regression, Linear SVM, and NB--SVM tested sparse style cues. The starter-weighted SVM reached 84.0625\% officially. V5 word and character SVMs reached 73.54\% and 72.17\% on v5 Dev. \\
+{\raggedright DistilBERT and early fusion\par} & A compact encoder and word-SVM fusion captured different signals and reached 89.50\% officially after refitting. \\
+{\raggedright V4 teachers and students\par} & DeBERTa and RoBERTa teachers and DistilBERT and BERT students explored the accuracy--cost trade-off. V4 retained a distilled BERT student and word-SVM margins combined by Logistic Regression. With its exact index, the system reached 97.3500\% officially. \\
+{\raggedright V5 teacher and fusion\par} & The expanded DeBERTa teacher reached 82.27\% on v5 Dev. With matched 200,000-title student training, distillation raised one seed from 80.12\% to 80.90\%. Calibrated BERT/SVM fusion reached 81.28\%. \\
+{\raggedright Character, pooled, and media variants\par} & Character SVM scaling added 0.036 points on grouped fusion validation. Pooled BERT and DistilBERT gains on reused Dev reversed on two audits. A gated media specialist improved a locked 3,200-title media-heavy cohort from 68.81\% to 70.72\%. \\
+{\raggedright ELECTRA and selective routes\par} & ELECTRA-small with a lexical model offered a faster fallback, scoring 84.22\% versus the original fallback's 86.25\% on Historical Test. Selective fusion and hard-example adaptation showed cross-domain trade-offs. \\
+{\raggedright Adaptive fusion and quantization\par} & Polynomial and histogram-boosted fusion produced small exploratory gains. Dynamic INT8 reduced v4 Dev accuracy from 89.34\% to 88.91\%, so the release stayed in FP32. \\
+{\raggedright V6 residual branches\par} & Word/character residual training improved Calibration while reducing Fox recall. The calibrated CNN and BERT context head were evaluated as alternatives to the released v6 tail. Their official outcomes are in Section~\ref{sec:official}. \\
+\bottomrule
+\end{tabular}
+\par}
+
+\paragraph{What the errors showed.}
+On v4 Dev, titles of at most ten words accounted for 1,020 of 1,066 errors.
+Both fallback classifiers missed 599 of those short titles. On the 3,200-title
+media cohort, the gated specialist corrected 107 errors and introduced 46.
+The cohort paired Fox articles with mainly NBC videos, motivating the
+matched article/video comparison in Section~\ref{sec:final-model}.
+
+\paragraph{How the findings guided model selection.}
+Short titles accounted for 95.7\% of v4 Dev errors, and the media specialist
+produced 61 net corrections on its 3,200-title cohort. Those results motivated
+a change to how the fallback handled format. In the matched training experiment
+(Section~\ref{sec:final-model}), including NBC video titles improved Historical
+Dev accuracy by 11.10 percentage points over the article-only arm. The same
+choice lowered accuracy by 5.07 points on the recent article probe. We selected
+the mixture on Dev and used the Audit ablations to measure the subsequent
+changes from routing.
+
+\clearpage
+\subsection{Conclusions}
 Index growth improved official v4--v5 accuracy. With the index fixed, v6
 improved the fallback, and v7 added format-aware fusion and faster CPU
 inference. V7 reached 98.56\% accuracy in 7.95 seconds of official inference.
@@ -236,9 +322,16 @@ The \href{https://github.com/SumanaWu/HeadlineHunters}{project repository}
 provides the checkpoint, preprocessing, course evaluator, and checksums.
 The published model can replay the frozen Audit without retraining.
 Repeating the full packaging comparisons requires the recent diagnostics
-and per-title reference predictions. The public dataset is linked on p.~1.
+and per-title reference predictions. The public dataset is linked in Section~\ref{sec:data}.
 
-\subsection*{Individual contributions}
+The release verifier checks the package and evaluator hashes, loads the model
+weights strictly on CPU, and checks its handling of empty and nonempty batches.
+With the frozen Audit CSV, it also checks that the released model reproduces
+the recorded accuracy on all 10,000 titles.
+The dataset exporter reconstructs both matched BERT training samples and the
+format classifier's training and validation rows from the pinned training CSV.
+
+\section{Team Contributions}
 \paragraph{Geyang Wu.}
 Led Fox and NBC data collection and cleaning, lexical and neural
 comparisons, teacher--student distillation, and BERT/SVM fusion. Built the
@@ -259,16 +352,23 @@ Compared historical and recent cohorts, benchmarked the CPU optimizations,
 and verified prediction parity across 15,972 checks. Packaged the final v7
 model, created the Google Slides presentation, and contributed to the video.
 
-\paragraph{Acknowledgment.}
-We used AI assistance primarily to research candidate models, brainstorm modeling
-approaches, and help write the web-scraping code used to collect the dataset.
+\section{Acknowledgments of help of AI}
+\paragraph{GPT-6.}
+Helped polish the wording and format the report to fit the course template.
 
-\endgroup
+\paragraph{Claude.}
+Helped the team trace unexpected behavior in existing code and brainstorm
+possible causes to check during debugging.
+
+\paragraph{DeepSeek.}
+Helped the team brainstorm alternative directions for the project and turn
+those ideas into questions the team could investigate.
+
+The team wrote and verified the project code.
+
 \clearpage
-\begingroup
-\fontsize{9.5}{10.5}\selectfont
-\raggedright
 \begin{thebibliography}{9}
+\raggedright
 \setlength{\itemsep}{0pt}
 \setlength{\parsep}{0pt}
 \bibitem{wang2012}
@@ -310,5 +410,5 @@ Ilya Loshchilov and Frank Hutter. 2019.
 Decoupled Weight Decay Regularization. \emph{ICLR}.
 \href{https://openreview.net/forum?id=Bkg6RiCqY7}{OpenReview Bkg6RiCqY7}.
 \end{thebibliography}
-\endgroup
+
 \end{document}
